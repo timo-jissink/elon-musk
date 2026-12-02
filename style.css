@@ -247,7 +247,7 @@ h3{scroll-margin-top:5rem}
   section{display:flow-root;padding-right:calc(var(--gutter) + var(--gap2));position:relative}
   section>*{max-width:var(--measure)}
   /* figures, charts, tables and two-column boxes break out into the margin */
-  section>.figs,section>.table-wrap,section>.chart-fig,section>figure,section>.two-col,section>.more>.table-wrap{max-width:none;margin-right:calc(-1 * (var(--gutter) + var(--gap2)));clear:right}
+  section>.figs,section>.table-wrap,section>.chart-fig,section>figure,section>.two-col,section>.more>.table-wrap,section>.chart-fold{max-width:none;margin-right:calc(-1 * (var(--gutter) + var(--gap2)));clear:right}
   section>.figs{max-width:none}
   /* side notes: per-section sources and pull quotes sit in the right margin */
   section>details.sources:not(.master),section>.pullquote{float:right;clear:right;width:var(--gutter);margin:.3rem calc(-1 * (var(--gutter) + var(--gap2))) 1rem 0;max-width:none}
@@ -447,3 +447,21 @@ table.calc-mini tr.calc-total th,table.calc-mini tr.calc-total td{font-weight:70
 .keyfindings .kf-photo figure{margin:0}
 .keyfindings .kf-photo img{width:100%;height:auto;border-radius:10px;display:block}
 .keyfindings .howto{margin:1rem 0 0;color:var(--muted)}
+
+/* Attention chart: legend above, landscape on every width, closed fold */
+.chart-fold .chart-fig{margin:.6rem 0 0;background:transparent;border:0;padding:0}
+.chart-legend,.chart-ev{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:0 0 .7rem;padding:0 .1rem;align-items:center}
+.chart-ev{margin:.55rem 0 .15rem;color:var(--muted);font-size:.92rem}
+.chart-legend{font-size:.95rem;color:var(--text)}
+.chart-axis{margin:0 0 .25rem;padding:0 .1rem;color:var(--muted);font-size:.88rem}
+.chart-legend span,.chart-ev span{display:inline-flex;align-items:center;gap:.4rem;line-height:1.3}
+.chart-legend i{width:.8rem;height:.8rem;border-radius:3px;flex:0 0 .8rem;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.chart-ev-lead{color:var(--muted);margin-right:.2rem}
+.ev-swatch{width:.8rem;height:.8rem;border-radius:2px;flex:0 0 .8rem;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.ev-hatch{background-image:repeating-linear-gradient(45deg,rgba(11,13,17,.35) 0 2px,transparent 2px 5px)}
+@media (max-width:640px){
+  .chart-scroll.fit .chart-d{display:none}
+  .chart-scroll.fit .chart-m{display:block;min-width:0;width:100%}
+  .chart-scroll.fit::after{display:none}
+  .chart-legend{font-size:.88rem;gap:.3rem .75rem}
+}
