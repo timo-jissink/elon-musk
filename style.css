@@ -510,23 +510,12 @@ table.calc-mini tr.calc-total th,table.calc-mini tr.calc-total td{font-weight:70
 }
 #one-trait-two-sides > .rows{overflow:visible}
 
-/* ---- Round 41: "Made with Grok Bot" standout credit block ---- */
-section.grokbot{
-  position:relative;margin:3rem 0 2rem;padding:1.8rem 1.8rem 1.6rem;border:1px solid rgba(124,196,255,.45);border-radius:20px;
-  background:radial-gradient(120% 140% at 0% 0%,rgba(124,196,255,.14) 0%,rgba(124,196,255,0) 55%),linear-gradient(135deg,#171b22,#12151b);
-  box-shadow:0 0 0 1px rgba(124,196,255,.08),0 0 38px rgba(124,196,255,.16),0 18px 40px rgba(0,0,0,.35);
-  max-width:calc(var(--measure) + 3.6rem);
-}
-section.grokbot::before{content:"";position:absolute;left:1.8rem;right:1.8rem;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.9}
-section.grokbot h2{display:flex;align-items:center;gap:1rem;margin:0 0 .9rem;font-size:clamp(1.7rem,4vw,2.3rem)}
-section.grokbot .gb-icon{width:3.6rem;height:3.6rem;flex:none;border-radius:16px;box-shadow:0 0 0 2px rgba(124,196,255,.35),0 6px 18px rgba(0,0,0,.5)}
-section.grokbot .gb-lead{font-size:1.25rem;line-height:1.6;color:#fff;margin:0 0 .6rem}
-section.grokbot .gb-note{margin:0;color:var(--muted);font-size:1rem}
-@media (min-width:1200px){ section.grokbot{padding-right:1.8rem} }
+/* ---- Round 43: "Made with Grok Bot" credit section, same look as the other sections ---- */
+section.grokbot h2{display:flex;align-items:center;gap:.9rem}
+section.grokbot .gb-icon{width:2.8rem;height:2.8rem;flex:none;border-radius:12px}
+section.grokbot .gb-lead{font-size:1.15rem;line-height:1.6;color:#fff;border-left:3px solid var(--accent);padding:.2rem 0 .2rem .9rem}
+section.grokbot .gb-note{color:var(--muted);font-size:1rem}
 @media (max-width:640px){
-  section.grokbot{margin:2.2rem 0 1.4rem;padding:1.4rem 1.1rem 1.2rem;border-radius:16px}
-  section.grokbot::before{left:1.1rem;right:1.1rem}
-  section.grokbot h2{gap:.75rem}
-  section.grokbot .gb-icon{width:3rem;height:3rem;border-radius:13px}
-  section.grokbot .gb-lead{font-size:1.12rem}
+  section.grokbot h2{gap:.7rem}
+  section.grokbot .gb-icon{width:2.4rem;height:2.4rem;border-radius:10px}
 }
