@@ -477,3 +477,35 @@ table.calc-mini tr.calc-total th,table.calc-mini tr.calc-total td{font-weight:70
   .chart-scroll.fit::after{display:none}
   .chart-legend{font-size:.88rem;gap:.3rem .75rem}
 }
+
+/* Round 40: key-findings photo below the list on phones */
+@media (max-width:900px){
+  .keyfindings{display:flex;flex-direction:column}
+  .keyfindings .kf-photo{order:1;margin:1rem 0 0}
+  .keyfindings .howto,.keyfindings .howmade{order:2}
+}
+/* Round 40: One trait, two sides */
+#one-trait-two-sides .legend{margin:.2rem 0 1.2rem}
+#one-trait-two-sides .row{position:relative;margin-bottom:1.6rem}
+#one-trait-two-sides .trait-pair > dd,#one-trait-two-sides .trait-pair > dd + dd{border-left:0;padding:.7rem 1rem .8rem;border-top:4px solid var(--line);background:var(--bg2);border-radius:0 0 10px 10px}
+#one-trait-two-sides .trait-pair{gap:.8rem}
+#one-trait-two-sides .trait-pair > .tk-ok{border-top-color:var(--ok)}
+#one-trait-two-sides .trait-pair > .tk-bad{border-top-color:var(--bad)}
+#one-trait-two-sides .trait-k::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.45rem;vertical-align:.04em;background:var(--muted)}
+#one-trait-two-sides .tk-ok .trait-k::before{background:var(--ok)}
+#one-trait-two-sides .tk-bad .trait-k::before{background:var(--bad)}
+#one-trait-two-sides .trait-more{margin:.4rem 0 0;max-width:50rem}
+#one-trait-two-sides .trait-more>summary{cursor:pointer;font-weight:700;padding:.6rem 0;color:var(--accent)}
+#one-trait-two-sides .row .story-fig{display:none}
+@media (max-width:900px){
+  #one-trait-two-sides .trait-pair > dd,#one-trait-two-sides .trait-pair > dd + dd{border-top:0;border-left:5px solid var(--line);border-radius:0 10px 10px 0;padding:.6rem .9rem}
+  #one-trait-two-sides .trait-pair > .tk-ok{border-left-color:var(--ok)}
+  #one-trait-two-sides .trait-pair > .tk-bad{border-left-color:var(--bad)}
+}
+@media (min-width:1200px){
+  #one-trait-two-sides .row .story-fig{display:block;position:absolute;top:0;left:calc(100% + 1.4rem);width:13rem;margin:0}
+  #one-trait-two-sides .row .story-fig img{width:100%;height:9.5rem;object-fit:cover;border-radius:10px;display:block}
+  #one-trait-two-sides .row .story-fig figcaption{font-size:.72rem;line-height:1.3;margin-top:.3rem}
+  #one-trait-two-sides .row .story-fig .credit{display:block}
+}
+#one-trait-two-sides > .rows{overflow:visible}

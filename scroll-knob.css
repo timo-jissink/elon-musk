@@ -240,7 +240,7 @@
 
   /* First-visit hint: slow breath on the bubble, small glow tip to its left. */
   .scroll-knob .sk-hint{
-    position:absolute;top:auto;bottom:22%;right:3.6rem;margin:0;
+    position:absolute;top:0;bottom:auto;right:3.6rem;margin:-.95rem 0 0;
     height:1.9rem;display:flex;align-items:center;
     padding:.18rem .7rem .18rem 1.1rem;border-radius:999px;
     font-size:.74rem;font-weight:650;letter-spacing:.01em;white-space:nowrap;
