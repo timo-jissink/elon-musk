@@ -316,3 +316,8 @@ html.sk-scrubbing{scroll-behavior:auto!important}
             mask-image:linear-gradient(to right, #000 14%, rgba(0,0,0,.5) 58%, transparent 100%);
   }
 }
+
+  /* Round 46: OpenAI + xAI pair drawn larger and fully inside its box; desktop menu icons in the lighter mobile colour. */
+  .scroll-knob .sk-logo.is-pair{width:26px;height:16px}
+  .sidenav.sk-side a .sk-logo.is-pair{width:32px;height:20px;flex-basis:32px}
+  .sidenav.sk-side a .sk-logo{color:#d6e7ff}

@@ -63,8 +63,9 @@
     traits: opt(`<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 4v16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/><path d="M12 6.2c2.4 1.8 2.4 9.8 0 11.6" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>`, 1.16)
   };
   // OpenAI + xAI share one section: both marks, side by side.
-  LOGOS.openai_xai = `<g transform="translate(0.05,5.2) scale(0.55)">${LOGOS.openai}</g><g transform="translate(13.15,5.2) scale(0.02553)">${LOGOS.xai}</g>`;
+  LOGOS.openai_xai = `<g transform="translate(0.30,2.10) scale(0.8250)">${LOGOS.openai}</g><g transform="translate(20.90,2.10) scale(0.03830)">${LOGOS.xai}</g>`;
 
+  const ASSET_BASE = /\/nl\/?(index\.html)?$/.test(location.pathname) ? '../' : '';
   const BY_ID = {
     'tesla-and-the-ev-push': LOGOS.tesla,
     'spacex': LOGOS.spacex,
@@ -74,6 +75,7 @@
     'neuralink': LOGOS.neuralink,
     'the-boring-company': LOGOS.boring,
     'openai-and-xai': LOGOS.openai_xai,
+    'grok-bot': `<image href="${ASSET_BASE}img/grok-bot-icon.webp" x="0" y="0" width="24" height="24"/>`,
     'paypal': LOGOS.paypal,
     'free-speech-vs-cancel-culture': LOGOS.x,
     'summary': GENERIC.summary,
@@ -92,7 +94,7 @@
     'image-credits': GENERIC.credits
   };
   const FALLBACK = `<circle cx="12" cy="12" r="3"/>`;
-  const svgFor = id => '<svg class="sk-logo' + (id==='spacex' ? ' is-spacex' : '') + '" viewBox="0 0 24 24" overflow="visible" aria-hidden="true">' + (BY_ID[id] || FALLBACK) + '</svg>';
+  const svgFor = id => '<svg class="sk-logo' + (id==='spacex' ? ' is-spacex' : id==='openai-and-xai' ? ' is-pair' : '') + '" viewBox="0 0 ' + (id==='openai-and-xai' ? '39.05' : '24') + ' 24" overflow="visible" aria-hidden="true">' + (BY_ID[id] || FALLBACK) + '</svg>';
 
   // Desktop (>=901px): icons + glow pill on the "On this page" list. No scroll knob.
   const decorateSidenav = () => {
