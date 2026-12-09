@@ -76,7 +76,7 @@
     'the-boring-company': LOGOS.boring,
     'openai-and-xai': LOGOS.openai_xai,
     // Grok Bot: line drawing of its icon (rounded tile, round face, two eyes), same stroke style as the other marks
-    'grok-bot': `<g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9 9.9v3M15 9.9v3"/></g>`,
+    'grok-bot': `<g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.4"/><path d="M10.1 6.1v3.6M17.3 6.1v3.6"/></g>`,
     'paypal': LOGOS.paypal,
     'free-speech-vs-cancel-culture': LOGOS.x,
     'summary': GENERIC.summary,
