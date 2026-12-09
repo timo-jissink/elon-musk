@@ -543,3 +543,27 @@ section.grokbot .gb-note{color:var(--muted);font-size:1rem}
 @media (min-width:901px){ section>.chart-fig.chart-energy{max-width:38rem;margin-right:0} }
 html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien →"}
 @media (max-width:640px){ .chart-energy .chart-scroll .chart{min-width:0;width:100%} }
+
+/* ---- Round 48 ---- */
+/* soft dark shade behind the headline area, fading out to the right and down so the photo stays clear */
+.hero-in{isolation:isolate}
+.hero-in::before{content:"";position:absolute;z-index:-1;left:-10%;top:0;bottom:-8%;width:95%;
+  background:radial-gradient(ellipse 62% 58% at 28% 58%,rgba(8,10,14,.58) 0%,rgba(8,10,14,.36) 45%,rgba(8,10,14,0) 78%);pointer-events:none}
+/* trust line under the byline */
+.hero .trust{margin:-.35rem 0 .9rem 4.3rem;color:#e3e7ee;font-size:.98rem}
+.hero .trust a{color:#e3e7ee;text-decoration:underline;text-underline-offset:.15em}
+.byline{color:#e3e7ee}
+@media (max-width:900px){
+  .hero .trust{margin-left:0}
+}
+@media (max-width:640px){
+  /* phone: h1 about 9% smaller */
+  .hero h1{font-size:clamp(1.6rem,7.45vw,2.18rem)}
+  .hero-in::before{left:-15%;width:130%;top:-4%;background:radial-gradient(ellipse 70% 55% at 30% 55%,rgba(8,10,14,.55) 0%,rgba(8,10,14,.32) 48%,rgba(8,10,14,0) 80%)}
+}
+/* desktop: portrait below the Key findings list, right-aligned, so the first scroll is just the findings */
+@media (min-width:901px){
+  .keyfindings{display:flex;flex-direction:column}
+  section.keyfindings>.figs.kf-photo{float:none;order:1;align-self:flex-end;width:16rem;margin:1.2rem 0 0}
+  .keyfindings .howto,.keyfindings .howmade{order:2}
+}
