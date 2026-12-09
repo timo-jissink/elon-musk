@@ -519,3 +519,27 @@ section.grokbot .gb-note{color:var(--muted);font-size:1rem}
   section.grokbot h2{gap:.7rem}
   section.grokbot .gb-icon{width:2.4rem;height:2.4rem;border-radius:10px}
 }
+
+/* ---- Round 47 ---- */
+/* hero title: fixed line breaks (page.json titleLines) */
+.hero h1{max-width:none}
+.hero h1 .tl{display:block}
+@media (max-width:640px){ .hero h1{font-size:clamp(1.75rem,8.2vw,2.4rem)} }
+/* phone sticky bar: site name on one line, fluid size with a floor */
+@media (max-width:600px){
+  .topbar-in{gap:.35rem;padding-left:.75rem}
+  .brand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.8rem,3.55vw,.92rem);letter-spacing:0;word-spacing:0}
+  .langswitch a,.langswitch [aria-current]{padding:.2rem .3rem}
+}
+/* phone: move the rocket to the right so the 4-line title sits on sky, not on the rocket */
+@media (max-width:640px){ .hero > img{object-position:6% 35%} }
+/* Starlink in Ukraine: on wide screens the three voices use the photo margin, 1.5x the text width,
+   so the second box ends where the text above ends */
+@media (min-width:1200px){
+  section>.voices{max-width:none;width:min(calc(1.5 * var(--measure) + .4rem), calc(100% + var(--gutter) + var(--gap2)));clear:right;
+    grid-template-columns:repeat(2,calc((var(--measure) - .8rem) / 2)) minmax(0,1fr)}
+}
+/* Energy chart: smaller on wide screens (it filled the whole column) */
+@media (min-width:901px){ section>.chart-fig.chart-energy{max-width:38rem;margin-right:0} }
+html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien →"}
+@media (max-width:640px){ .chart-energy .chart-scroll .chart{min-width:0;width:100%} }
