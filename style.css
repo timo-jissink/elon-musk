@@ -588,3 +588,16 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien â†
   .hero .byline p{letter-spacing:0;word-spacing:0}
 }
 @media (max-width:374px){ .hero .byline p{font-size:.92rem} }
+
+/* ---- Round 49 ---- */
+/* 1. phone: hero photo credit on the bottom edge of the image, small and subtle */
+@media (max-width:640px){
+  .hero{padding-bottom:1.5rem}
+  .hero-credit{position:absolute;right:.7rem;bottom:.3rem;left:auto;margin:0;padding:0;font-size:clamp(.6rem,2.7vw,.68rem);line-height:1.3;text-align:right;max-width:calc(100% - 1.4rem);color:#aeb6c2;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+  .hero-credit a{color:#aeb6c2}
+}
+/* 2. italic titles inside rows stay inline (the rule was meant for the source notes at the end of a row) */
+.row dd em{display:inline;margin-top:0;color:inherit;font-size:inherit}
+.row dd em.note{display:block;margin-top:.4rem;color:var(--muted);font-size:.9rem}
+/* 3. trait cards: both columns the same height, content at the top */
+#one-trait-two-sides .trait-pair{align-items:stretch}
