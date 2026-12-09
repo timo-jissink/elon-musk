@@ -558,7 +558,7 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien â†
 }
 @media (max-width:640px){
   /* phone: h1 about 9% smaller */
-  .hero h1{font-size:clamp(1.6rem,7.45vw,2.18rem)}
+  .hero h1{font-size:clamp(1.68rem,7.83vw,2.29rem)} /* halfway between round 47 (8.2vw) and round 48 (7.45vw) */
   .hero-in::before{left:-15%;width:130%;top:-4%;background:radial-gradient(ellipse 70% 55% at 30% 55%,rgba(8,10,14,.55) 0%,rgba(8,10,14,.32) 48%,rgba(8,10,14,0) 80%)}
 }
 /* desktop: portrait below the Key findings list, right-aligned, so the first scroll is just the findings */
@@ -567,3 +567,24 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien â†
   section.keyfindings>.figs.kf-photo{float:none;order:1;align-self:flex-end;width:16rem;margin:1.2rem 0 0}
   .keyfindings .howto,.keyfindings .howmade{order:2}
 }
+
+/* ---- Round 48b: phone, very light soft shade right behind the byline + trust line ---- */
+@media (max-width:640px){
+  .hero .byline,.hero .trust{position:relative;isolation:isolate}
+  .hero .byline::before,.hero .trust::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+    left:-1.2rem;right:-2.5rem;top:-.9rem;bottom:-.9rem;
+    background:radial-gradient(ellipse 75% 70% at 35% 50%,rgba(8,10,14,.30) 0%,rgba(8,10,14,.18) 50%,rgba(8,10,14,0) 80%)}
+  .hero .trust::before{right:-4rem}
+}
+/* byline sections part: same line on desktop (with a dot), its own line on phone */
+.byline .bysec::before{content:" Â· "}
+@media (max-width:640px){ .byline .bysec{display:block} .byline .bysec::before{content:none} }
+/* phone: portrait above the byline text so the text gets the full width: 2 lines (author + updated / sections) */
+@media (max-width:640px){
+  .hero .byline{display:block}
+  .hero .byline .headshot{display:block;width:44px;height:44px;margin:0 0 .5rem}
+  .hero .byline .bymeta,.hero .byline .bysec{display:block}
+  .hero .byline .bymeta{white-space:nowrap}
+  .hero .byline p{letter-spacing:0;word-spacing:0}
+}
+@media (max-width:374px){ .hero .byline p{font-size:.92rem} }
