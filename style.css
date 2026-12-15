@@ -622,3 +622,15 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien â†
   #one-trait-two-sides .row .story-fig figcaption{font-size:.74rem;line-height:1.3;margin-top:.25rem;color:var(--muted)}
   #one-trait-two-sides .row .story-fig .credit{display:block;font-size:.68rem}
 }
+
+/* ---- Round 50b: opaque Top button, bottom room, carousel dots on phones ---- */
+.totop{background:#151922;opacity:1}
+.fig-dots{display:none}
+@media (max-width:640px){
+  main{padding-bottom:5.5rem}
+  body > footer{padding-bottom:3.2rem}
+  .fig-dots{display:flex;justify-content:center;gap:.4rem;margin:-.6rem 0 1.2rem}
+  .fig-dots span{width:.45rem;height:.45rem;border-radius:50%;background:#4a5566;transition:background .2s}
+  .fig-dots span.on{background:var(--accent)}
+  .figs:not(.single):has(+ .fig-dots) figure{flex-basis:88%}
+}

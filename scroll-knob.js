@@ -517,5 +517,17 @@
     hintEl.hidden = false;
     root.classList.add('is-hint');
     hintTimer = setTimeout(dismissHint, 4000);
+    // Round 50b: also hide the hint for good after the first scroll.
+    const y0 = window.scrollY;
+    const onFirstScroll = () => { if (Math.abs(window.scrollY - y0) > 40) { dismissHint(); window.removeEventListener('scroll', onFirstScroll); } };
+    window.addEventListener('scroll', onFirstScroll, { passive: true });
+  }
+  // Round 50b: on phones the knob only shows while scrolling (or while the menu or scrub is in use).
+  {
+    let idleT = 0;
+    const wake = () => { root.classList.add('is-awake'); clearTimeout(idleT); idleT = setTimeout(() => root.classList.remove('is-awake'), 1400); };
+    window.addEventListener('scroll', wake, { passive: true });
+    root.addEventListener('pointerdown', () => { root.classList.add('is-awake'); clearTimeout(idleT); }, { passive: true });
+    root.addEventListener('pointerup', wake, { passive: true });
   }
 })();

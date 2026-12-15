@@ -321,3 +321,10 @@ html.sk-scrubbing{scroll-behavior:auto!important}
   .scroll-knob .sk-logo.is-pair{width:26px;height:16px}
   .sidenav.sk-side a .sk-logo.is-pair{width:32px;height:20px;flex-basis:32px}
   .sidenav.sk-side a .sk-logo{color:#d6e7ff}
+
+/* Round 50b: phones, knob visible only while scrolling or in use */
+@media (max-width:900px){
+  .scroll-knob{transition:opacity .35s ease}
+  .scroll-knob:not(.is-awake):not(.is-menu):not(.is-hint){opacity:0}
+  .scroll-knob:not(.is-awake):not(.is-menu):not(.is-hint) *{pointer-events:none!important}
+}
