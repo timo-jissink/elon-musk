@@ -634,3 +634,22 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien â†
   .fig-dots span.on{background:var(--accent)}
   .figs:not(.single):has(+ .fig-dots) figure{flex-basis:88%}
 }
+
+/* ---- Round 50d: one card layer; one small label style ---- */
+#one-trait-two-sides .trait-pair > dd,#one-trait-two-sides .trait-pair > dd + dd{background:none;border-radius:0;padding:.2rem 0 .2rem .8rem}
+#one-trait-two-sides .trait-pair > dd{border-top:0;border-left:3px solid var(--ok)}
+#one-trait-two-sides .trait-pair > dd + dd{border-top:0;border-left:3px solid var(--bad)}
+@media (max-width:900px){
+  #one-trait-two-sides .trait-pair > dd,#one-trait-two-sides .trait-pair > dd + dd{border-top:0;border-radius:0;padding:.3rem 0 .3rem .8rem}
+}
+.story-card .callout,.story-card .row{background:none;border:0;padding:0}
+.callout-lead,.callout.plain p.callout-lead,.impact-lead,.story-label,#one-trait-two-sides .trait-k{
+  display:block;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .25rem;
+}
+/* Round 50d: carousel progress bar, no extra room */
+.fig-progress{display:none}
+@media (max-width:640px){
+  .figs:not(.single):has(+ .fig-progress){position:relative}
+  .fig-progress{display:block;position:relative;height:2px;margin:-.4rem 0 .9rem;background:rgba(120,140,170,.18);border-radius:2px;overflow:hidden}
+  .fig-progress span{position:absolute;top:0;bottom:0;left:0;border-radius:2px;background:rgba(140,200,255,.75);box-shadow:0 0 6px rgba(90,175,255,.6)}
+}

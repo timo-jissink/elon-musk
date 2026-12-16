@@ -322,9 +322,7 @@ html.sk-scrubbing{scroll-behavior:auto!important}
   .sidenav.sk-side a .sk-logo.is-pair{width:32px;height:20px;flex-basis:32px}
   .sidenav.sk-side a .sk-logo{color:#d6e7ff}
 
-/* Round 50b: phones, knob visible only while scrolling or in use */
+/* Round 50d: knob always visible again; rest bubble ~85% and nudged right (JS scale multiplies with this) */
 @media (max-width:900px){
-  .scroll-knob{transition:opacity .35s ease}
-  .scroll-knob:not(.is-awake):not(.is-menu):not(.is-hint){opacity:0}
-  .scroll-knob:not(.is-awake):not(.is-menu):not(.is-hint) *{pointer-events:none!important}
+  .scroll-knob .sk-thumb{width:18.7px;height:18.7px;margin-top:-9.35px;right:.35rem;translate:-6px 0}
 }
