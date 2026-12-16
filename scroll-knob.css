@@ -322,7 +322,7 @@ html.sk-scrubbing{scroll-behavior:auto!important}
   .sidenav.sk-side a .sk-logo.is-pair{width:32px;height:20px;flex-basis:32px}
   .sidenav.sk-side a .sk-logo{color:#d6e7ff}
 
-/* Round 50d: knob always visible again; rest bubble ~85% and nudged slightly right (JS scale multiplies with this) */
+/* Round 50d/50e: knob always visible; rest bubble ~85% and nudged slightly right. Round 50e: scale from the right edge, so the large top-of-page bubble no longer runs off the right side of the screen */
 @media (max-width:900px){
-  .scroll-knob .sk-thumb{width:18.7px;height:18.7px;margin-top:-9.35px;right:.35rem;translate:2px 0}
+  .scroll-knob .sk-thumb{width:18.7px;height:18.7px;margin-top:-9.35px;right:.35rem;translate:2px 0;transform-origin:100% 50%}
 }

@@ -653,3 +653,20 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien â†
   .fig-progress{display:block;position:relative;height:2px;margin:-.4rem 0 .9rem;background:rgba(120,140,170,.18);border-radius:2px;overflow:hidden}
   .fig-progress span{position:absolute;top:0;bottom:0;left:0;border-radius:2px;background:rgba(140,200,255,.75);box-shadow:0 0 6px rgba(90,175,255,.6)}
 }
+
+/* ---- Round 50e ---- */
+@media (max-width:640px){
+  /* one line under the photo row: drop the cards' bottom border, pull the progress line up into its place */
+  .figs:not(.single):has(+ .fig-progress){padding-bottom:0;scrollbar-width:none}
+  .figs:not(.single):has(+ .fig-progress)::-webkit-scrollbar{display:none}
+  .figs:not(.single):has(+ .fig-progress) figure{border-bottom-color:transparent;border-bottom-left-radius:0;border-bottom-right-radius:0}
+  .fig-progress{margin:-28px 0 .9rem;height:3px;background:rgba(120,140,170,.28)}
+}
+@media (max-width:900px){
+  /* Round 50e: Top button moved to the bottom-LEFT corner. Body text is left-aligned, so line starts sit at
+     the same x and the button only meets the first letters; on the right it sat on ragged line ends mid-line. */
+  .totop{left:.15rem;right:auto;bottom:.3rem;width:2.1rem;height:2.1rem;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0;line-height:1;opacity:.9}
+  .totop::before{content:"â†‘";font-size:.95rem;line-height:1}
+  .totop::after{content:"Top";font-size:.5rem;line-height:1.1}
+  html[lang="nl"] .totop::after{content:"Boven";font-size:.42rem;letter-spacing:-.01em}
+}
