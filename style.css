@@ -670,3 +670,17 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien â†
   .totop::after{content:"Top";font-size:.5rem;line-height:1.1}
   html[lang="nl"] .totop::after{content:"Boven";font-size:.42rem;letter-spacing:-.01em}
 }
+
+/* ---- Round 50f: "How the cars hold up" fold in Tesla, right after "Owners come back" ---- */
+.holdup{margin:.8rem 0}
+.holdup p{margin:.6rem 0}
+.holdup .hu-k{display:block;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .15rem}
+.holdup .hu-pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.7rem 0 .5rem}
+.holdup .hu-pair > div{border-left:3px solid var(--line);padding:.1rem 0 .1rem .7rem;font-size:.97rem}
+.holdup .hu-note{color:var(--text);font-size:.95rem}
+.holdup .hu-list{list-style:none;padding:0;margin:.6rem 0 .2rem}
+.holdup .hu-list li{margin:.35rem 0;font-size:.97rem}
+.holdup .hu-good,.holdup .hu-bad{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:.02rem .45rem;margin-right:.3rem}
+.holdup .hu-good{color:var(--ok);border:1px solid rgba(95,211,154,.45)}
+.holdup .hu-bad{color:var(--bad);border:1px solid rgba(255,122,122,.45)}
+@media (max-width:560px){ .holdup .hu-pair{gap:.7rem} .holdup .hu-pair > div{font-size:.9rem;padding-left:.55rem} }
