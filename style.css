@@ -834,3 +834,23 @@ html.sf-short .sf-meter{display:block}
     filter:drop-shadow(0 0 2px rgba(20,115,255,.45));
   }
 }
+
+/* ---- Round 50m preview: swipe bubble lighter, in the progress line's blue (fill rgba(140,200,255,.75), glow rgba(90,175,255,.6)) ---- */
+@media (max-width:640px){
+  .swipe-hint .sh-bubble{
+    background:radial-gradient(circle at 50% 50%,
+      rgba(215,238,255,.20) 0 45%,
+      rgba(170,215,255,.32) 68%,
+      rgba(140,200,255,.80) 88%,
+      rgba(140,200,255,.50) 96%,
+      rgba(140,200,255,0) 100%);
+    box-shadow:0 0 3px 1px rgba(120,190,255,.60), 0 0 8px 2px rgba(90,175,255,.30), inset 0 0 2px 1px rgba(170,215,255,.65);
+  }
+  .swipe-hint .sh-lines{
+    background:
+      linear-gradient(90deg, rgba(150,205,255,.86), rgba(150,205,255,0)) 0 0 / 19px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(150,205,255,.66), rgba(150,205,255,0)) 4px 6.5px / 13px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(150,205,255,.78), rgba(150,205,255,0)) 1px 13px / 17px 1.5px no-repeat;
+    filter:drop-shadow(0 0 2px rgba(90,175,255,.45));
+  }
+}
