@@ -268,9 +268,56 @@
     });
   });
   const paintAtt = () => document.querySelectorAll('#attention svg.chart').forEach(svg => { if (svg.dataset.vbShort) svg.setAttribute('viewBox', mode === 'short' ? svg.dataset.vbShort : svg.dataset.vbFull); });
-  if (sw) sw.addEventListener('click', () => setTimeout(paintAtt, 0));
+  if (sw) sw.addEventListener('click', () => setTimeout(() => { paintAtt(); paintScores(); }, 0));
+  // ---- Round 50p: felt reading score = length (words / 200), adjusted modestly by retention, interest, density, visuals and position ----
+  // ratings per section: [retention 1-3, interest 1-3, density 1-3, visuals 1-3]
+  const RATE = {
+    'why-he-does-it': [3, 2, 1, 2], 'kf': [3, 3, 1, 2], 'attention': [2, 2, 3, 3], 'one-trait-two-sides': [3, 3, 1, 3],
+    'tesla-and-the-ev-push': [3, 3, 1, 3], 'spacex': [2, 3, 3, 3], 'starlink': [3, 3, 1, 2], 'energy': [2, 2, 2, 3],
+    'neuralink': [3, 3, 2, 2], 'the-boring-company': [2, 2, 1, 2], 'openai-and-xai': [2, 2, 1, 1], 'grok-bot': [2, 1, 1, 2],
+    'paypal': [2, 2, 1, 1], 'the-rest-in-short': [2, 2, 1, 1], 'the-human-side': [3, 3, 1, 2], 'contested-stories': [3, 3, 1, 3],
+    'free-speech-vs-cancel-culture': [2, 3, 1, 3], 'where-he-falls-short': [2, 2, 3, 1], 'scorecard': [2, 2, 3, 1],
+    'personal-note': [3, 2, 1, 2], 'sources': [1, 1, 2, 1], 'image-credits': [1, 1, 1, 1]
+  };
+  const allSecs = [...document.querySelectorAll('main section')].filter(s => s.id !== 'the-rest-in-short' || true);
+  const wordsShown = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n, c = 0; while ((n = w.nextNode())) { let ok = true; for (let a = n.parentElement; a && a !== root.parentElement; a = a.parentElement) { if (getComputedStyle(a).display === 'none' || a.tagName === 'SCRIPT') { ok = false; break; } } if (ok) c += (n.textContent.match(/\S+/g) || []).length; } return c; };
+  const wordsAll = root => (root.textContent.match(/\S+/g) || []).length;
+  const keyOf = s => s.id || 'kf';
+  const posOf = s => { const list = allSecs.filter(x => x.offsetParent || x.classList.contains('sf-fold')); const i = list.indexOf(s); return list.length > 1 && i >= 0 ? i / (list.length - 1) : 0; };
+  const factor = (s, rate) => { const [r, it, d, v] = rate; const p = posOf(s); return (1 + 0.05 * (2 - r)) * (1 + 0.05 * (2 - it)) * (1 + 0.05 * (d - 2)) * (1 - 0.05 * (v - 2)) * (1 + 0.10 * p); };
+  const score = (mins, s, rate) => Math.max(1, Math.round(mins * factor(s, rate)));
+  const lab = n => NL ? n + ' min lezen' : n + ' min read';
+  const setLab = (host, n, before) => { let t = host.querySelector(':scope > .rm-time.rp-score'); if (!t) { t = document.createElement('span'); t.className = 'rm-time rp-score'; if (before) host.insertBefore(t, before); else host.append(' ', t); } t.textContent = lab(n); };
+  const table = [];
+  const paintScores = () => {
+    table.length = 0;
+    allSecs.forEach(s => {
+      const k = keyOf(s), rate = RATE[k]; if (!rate) return;
+      const h = s.querySelector(':scope > h2'); if (!h) return;
+      const folded = s.classList.contains('sf-fold');
+      // a folded section in Short is scored on its full content (what opening it shows)
+      const w = (mode === 'short' && folded) ? wordsShown(s) + [...s.children].filter(c => getComputedStyle(c).display === 'none' && !c.classList.contains('sf-unfold') && !c.classList.contains('fig-progress')).reduce((a, c) => a + wordsAll(c), 0) : wordsShown(s);
+      const L0 = w / WPM, n = score(L0, s, rate);
+      setLab(h, n);
+      const btn = s.querySelector(':scope > .sf-unfold .rm-time'); if (btn) btn.textContent = lab(n);
+      table.push([k, mode, w, +L0.toFixed(1), ...rate, +posOf(s).toFixed(2), n]);
+    });
+    folds.forEach(d => {
+      const s = d.closest('main section'); const base = RATE[s ? keyOf(s) : 'kf'] || [2, 2, 2, 2];
+      const body = [...d.children].filter(c => c.tagName !== 'SUMMARY');
+      const w = body.reduce((a, c) => a + wordsAll(c), 0);
+      const tb = body.reduce((a, c) => a + (c.matches('table') ? 1 : 0) + c.querySelectorAll('table').length, 0);
+      const vis = body.reduce((a, c) => a + c.querySelectorAll('img, svg, blockquote').length, 0);
+      const rate = [base[0], base[1], tb ? 3 : Math.min(base[2], 2), vis >= 2 ? 3 : vis === 1 ? 2 : 1];
+      const L0 = w / WPM, n = score(L0, s || d, rate);
+      d.dataset.weight = n;
+      const t = d.querySelector(':scope > summary .rm-time'); if (t) t.textContent = '+' + n + ' min';
+    });
+    window.__rpTable = table;
+  };
   setMode(mode);
   paintAtt();
+  paintScores();
   if (mode === 'short' && location.hash.length > 1) {
     const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (t && isClosed(t.closest('section.sf-fold'))) openIn(t, location.hash);

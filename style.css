@@ -930,3 +930,6 @@ html.sf-short #scorecard > .sf-score-full{display:none}
 .sf-score li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .8rem;padding:.38rem .2rem;border-bottom:1px solid var(--line)}
 .sf-score-a{font-weight:700}
 .sf-score-more{margin:.4rem 0 0}
+/* Round 50p: felt reading score on section headings, same small style as the fold labels */
+h2 > .rp-score{font-size:.5em;letter-spacing:0;vertical-align:middle;margin-left:.45rem;white-space:nowrap}
+section.grokbot h2 > .rp-score{font-size:.5em}
