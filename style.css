@@ -684,3 +684,26 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien â†
 .holdup .hu-good{color:var(--ok);border:1px solid rgba(95,211,154,.45)}
 .holdup .hu-bad{color:var(--bad);border:1px solid rgba(255,122,122,.45)}
 @media (max-width:560px){ .holdup .hu-pair{gap:.7rem} .holdup .hu-pair > div{font-size:.9rem;padding-left:.55rem} }
+
+/* ---- Round 50g preview: swipe-hint bubble (soft disc + subtle speed lines to its right), phones only ---- */
+.swipe-imgwrap{display:contents}
+.swipe-hint{display:none}
+@media (max-width:640px){
+  .swipe-imgwrap{display:block;position:relative;line-height:0}
+  .swipe-hint{display:block;position:absolute;right:8px;bottom:11px;width:46px;height:22px;pointer-events:none;z-index:1}
+  .swipe-hint .sh-bubble{
+    position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.40) 0 38%, rgba(255,255,255,.26) 62%, rgba(255,255,255,.08) 84%, rgba(255,255,255,0) 100%);
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0 70%, transparent 100%);
+    mask-image:radial-gradient(circle at 50% 50%, #000 0 70%, transparent 100%);
+  }
+  .swipe-hint .sh-lines{
+    position:absolute;left:26px;top:4px;width:20px;height:14px;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.55), rgba(255,255,255,0)) 0 0 / 18px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(255,255,255,.42), rgba(255,255,255,0)) 4px 6px / 12px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(255,255,255,.50), rgba(255,255,255,0)) 1px 12px / 16px 1.5px no-repeat;
+    filter:blur(.4px) drop-shadow(0 0 1px rgba(0,0,0,.25));
+  }
+}

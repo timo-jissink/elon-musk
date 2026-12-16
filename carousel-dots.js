@@ -24,3 +24,23 @@
   window.addEventListener('load', upd);
   upd();
 })();
+
+// Round 50g preview: soft swipe-hint bubble on the bottom-right of the FIRST photo of each phone swipe row.
+// It lives inside that figure, so it scrolls away with the picture's corner when the reader swipes.
+(() => {
+  const groups = [...document.querySelectorAll('.figs:not(.single)')].filter(g => g.querySelectorAll(':scope > figure').length > 1);
+  for (const g of groups) {
+    const fig = g.querySelector(':scope > figure');
+    const img = fig && fig.querySelector('img');
+    if (!img || fig.querySelector('.swipe-hint')) continue;
+    const wrap = document.createElement('span');
+    wrap.className = 'swipe-imgwrap';
+    img.before(wrap);
+    wrap.appendChild(img);
+    const hint = document.createElement('span');
+    hint.className = 'swipe-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.innerHTML = '<i class="sh-bubble"></i><i class="sh-lines"></i>';
+    wrap.appendChild(hint);
+  }
+})();
