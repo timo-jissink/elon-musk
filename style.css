@@ -783,3 +783,54 @@ html.sf-short .sf-meter{display:block}
     filter:blur(.2px) drop-shadow(0 0 2px rgba(40,130,255,.40));
   }
 }
+
+/* ---- Round 50l preview: quiet idle motion of the swipe bubble: slow-then-faster drift left, gentle bob; style unchanged ---- */
+@media (max-width:640px) and (prefers-reduced-motion: no-preference){
+  .swipe-hint{animation:sh-drift 4.6s linear infinite}
+  .swipe-hint .sh-bubble,.swipe-hint .sh-lines{animation:sh-bob 2.3s ease-in-out infinite}
+  .swipe-hint .sh-lines{transform-origin:100% 50%;animation:sh-bob 2.3s ease-in-out infinite, sh-stretch 4.6s linear infinite}
+  .figs.swipe-used .swipe-hint,.figs.swipe-used .swipe-hint .sh-bubble,.figs.swipe-used .swipe-hint .sh-lines{animation:none}
+}
+@keyframes sh-drift{
+  0%{transform:translateX(0);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  64%{transform:translateX(-7px);opacity:1;animation-timing-function:ease-out}
+  76%{transform:translateX(-8px);opacity:0}
+  82%{transform:translateX(0);opacity:0;animation-timing-function:ease-out}
+  94%,100%{transform:translateX(0);opacity:1}
+}
+@keyframes sh-bob{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(1.5px)}}
+@keyframes sh-stretch{
+  0%{transform:translateY(-1.5px) scaleX(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  16%{transform:translateY(1.5px) scaleX(1)}
+  32%{transform:translateY(-1.5px) scaleX(1.05)}
+  48%{transform:translateY(1.5px) scaleX(1.15)}
+  64%{transform:translateY(-1.5px) scaleX(1.25);animation-timing-function:ease-out}
+  76%,82%{transform:translateY(0) scaleX(1.25)}
+  94%,100%{transform:translateY(-1.5px) scaleX(1)}
+}
+
+/* ---- Round 50l (t3948u): bubble a bit bigger (27px), even more blue, sharper soft edge; still crosses the photo's bottom edge ---- */
+@media (max-width:640px){
+  .swipe-hint{width:52px;height:27px;bottom:-9px}
+  .swipe-hint .sh-bubble{
+    width:27px;height:27px;
+    background:radial-gradient(circle at 50% 50%,
+      rgba(190,222,255,.22) 0 45%,
+      rgba(105,180,255,.36) 68%,
+      rgba(30,130,255,.78) 88%,
+      rgba(20,120,255,.52) 96%,
+      rgba(20,120,255,0) 100%);
+    box-shadow:0 0 3px 1px rgba(20,120,255,.62), 0 0 8px 2px rgba(15,110,255,.28), inset 0 0 2px 1px rgba(70,160,255,.70);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0 91%, transparent 100%);
+    mask-image:radial-gradient(circle at 50% 50%, #000 0 91%, transparent 100%);
+  }
+  .swipe-hint .sh-lines{
+    left:31px;top:6px;width:21px;height:15px;
+    background:
+      linear-gradient(90deg, rgba(70,160,255,.84), rgba(70,160,255,0)) 0 0 / 19px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(70,160,255,.64), rgba(70,160,255,0)) 4px 6.5px / 13px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(70,160,255,.76), rgba(70,160,255,0)) 1px 13px / 17px 1.5px no-repeat;
+    filter:drop-shadow(0 0 2px rgba(20,115,255,.45));
+  }
+}

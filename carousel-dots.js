@@ -44,3 +44,14 @@
     wrap.appendChild(hint);
   }
 })();
+
+// Round 50l preview: stop a row's idle hint animation once the reader has swiped that row.
+(() => {
+  const groups = [...document.querySelectorAll('.figs:not(.single)')].filter(g => g.querySelector('.swipe-hint'));
+  for (const g of groups) {
+    const onScroll = () => {
+      if (g.scrollLeft > 12) { g.classList.add('swipe-used'); g.removeEventListener('scroll', onScroll); }
+    };
+    g.addEventListener('scroll', onScroll, { passive: true });
+  }
+})();
