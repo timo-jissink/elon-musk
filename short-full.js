@@ -184,6 +184,26 @@
     f.addEventListener('toggle', paintMeter);
   });
 
+  // ---- Round 50o: Short Scorecard as one line per item; the full table sits in a closed fold ----
+  const sc = document.getElementById('scorecard');
+  if (sc) {
+    const tw = sc.querySelector(':scope > .table-wrap');
+    if (tw) {
+      const list = document.createElement('ul'); list.className = 'sf-only sf-score';
+      tw.querySelectorAll('tbody tr').forEach(tr => {
+        const li = document.createElement('li');
+        const a = document.createElement('span'); a.className = 'sf-score-a'; a.textContent = tr.querySelector('th').textContent.trim();
+        li.append(a);
+        const tag = tr.querySelector('.tag'); if (tag) li.append(tag.cloneNode(true));
+        list.append(li);
+      });
+      const det = document.createElement('details'); det.className = 'more sf-only sf-score-more';
+      const sum = document.createElement('summary'); sum.textContent = NL ? 'De volledige balans' : 'The full scorecard';
+      det.append(sum, tw.cloneNode(true));
+      tw.after(list, det);
+      tw.classList.add('sf-score-full');
+    }
+  }
   // ---- Round 50n: Short shows names on the attention chart instead of the legend ----
   const attLabels = () => {
     const names = {};
@@ -231,6 +251,22 @@
     });
   };
   attLabels();
+  // ---- Round 50o: phone Short chart labels that would run past the edge go on two lines ----
+  document.querySelectorAll('#attention svg.chart-m .att-lab text').forEach(t => {
+    const vb = t.ownerSVGElement.dataset.vbShort; if (!vb) return;
+    const right = Number(vb.split(/\s+/)[2]) - 4;
+    const bb = t.getBBox();
+    if (bb.x + bb.width <= right) return;
+    const words = t.textContent.trim().split(/\s+/); if (words.length < 2) return;
+    let best = 1, bw = Infinity;
+    for (let k = 1; k < words.length; k++) { const d = Math.abs(words.slice(0, k).join(' ').length - words.slice(k).join(' ').length); if (d < bw) { bw = d; best = k; } }
+    const x = t.getAttribute('x'), y = parseFloat(t.getAttribute('y'));
+    t.textContent = '';
+    [words.slice(0, best).join(' '), words.slice(best).join(' ')].forEach((line, i) => {
+      const sp = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      sp.setAttribute('x', x); sp.setAttribute('y', (y + (i ? 10 : -10)).toFixed(1)); sp.textContent = line; t.append(sp);
+    });
+  });
   const paintAtt = () => document.querySelectorAll('#attention svg.chart').forEach(svg => { if (svg.dataset.vbShort) svg.setAttribute('viewBox', mode === 'short' ? svg.dataset.vbShort : svg.dataset.vbFull); });
   if (sw) sw.addEventListener('click', () => setTimeout(paintAtt, 0));
   setMode(mode);
