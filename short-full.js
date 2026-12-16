@@ -1,32 +1,38 @@
-// Short | Full reading mode and reading weights. Session only (sessionStorage), no user data.
+// Short | Full reading mode (Round 50n: Short keeps the visuals and folds sections in instead of removing them) and reading weights. Session only (sessionStorage), no user data.
 (() => {
   const root = document.documentElement;
   const NL = (root.lang || '').toLowerCase().startsWith('nl');
   const L = NL
-    ? { full: ' · volledig', one: 'Een stuk verderop is voor je geopend', many: n => n + ' stukken verderop zijn voor je geopend', min: n => '+' + n + ' min', read: n => n + ' min' }
-    : { full: ' · Full', one: 'A later fold opened below', many: n => n + ' later folds opened below', min: n => '+' + n + ' min', read: n => n + ' min' };
+    ? { open: 'Open onderdeel', close: 'Inklappen', one: 'Een stuk verderop is voor je geopend', many: n => n + ' stukken verderop zijn voor je geopend', min: n => '+' + n + ' min', read: n => n + ' min' }
+    : { open: 'Open section', close: 'Fold in', one: 'A later fold opened below', many: n => n + ' later folds opened below', min: n => '+' + n + ' min', read: n => n + ' min' };
   const KEY = 'sf-mode';
   const WPM = 200;
   const words = el => (el.textContent.trim().match(/\S+/g) || []).length;
   const mins = n => Math.max(1, Math.ceil(n / WPM));
 
-  // ---- what Short keeps (Critiquito's selection) ----
-  const DROP = ['energy', 'neuralink', 'the-boring-company', 'openai-and-xai', 'grok-bot', 'the-human-side', 'contested-stories', 'free-speech-vs-cancel-culture', 'where-he-falls-short'];
-  const KEEP = {
-    'attention': 'h2, p.inshort, figure.chart-fig',
-    'one-trait-two-sides': 'h2, p, .sf-only, details.sources',
-    'tesla-and-the-ev-push': 'h2, p.inshort, dl.rows, details.sources',
-    'spacex': 'h2, p.inshort, figure.chart-fig:not(.diagram), .sf-only, details.sources',
-    'starlink': 'h2, p.inshort, dl.rows, #starlink-in-ukraine, details.sources'
+  // ---- Round 50n: Short = the same page, with some sections folded in (not removed) ----
+  const FOLD = ['energy', 'neuralink', 'the-boring-company', 'openai-and-xai', 'grok-bot', 'the-human-side', 'contested-stories', 'free-speech-vs-cancel-culture', 'where-he-falls-short'];
+  // text-only extras that Short leaves out in the sections it keeps open; photos, charts, quotes and folds stay
+  const CUT = {
+    'attention': '.chart-legend, figure.chart-fig > figcaption',
+    'one-trait-two-sides': ':scope > .sf-traits, .trait-intro',
+    'tesla-and-the-ev-push': ':scope > p.impact, :scope > p.why-echo',
+    'spacex': ':scope > p.impact, :scope > p.why-echo, :scope > p:not(.inshort):not(.sf-only), :scope > aside, :scope > .table-wrap, :scope > h3, :scope > dl.rows',
+    'starlink': ':scope > p.impact, :scope > p:not(.inshort), :scope > aside, :scope > h4, :scope > .voices'
   };
   const cut = el => el.classList.add('sf-cut');
-  DROP.forEach(id => { const s = document.getElementById(id); if (s) cut(s); });
-  Object.entries(KEEP).forEach(([id, sel]) => {
-    const s = document.getElementById(id); if (!s) return;
-    [...s.children].forEach(c => { if (!c.matches(sel) && c.tagName !== 'SPAN') cut(c); });
+  Object.entries(CUT).forEach(([id, sel]) => { const s = document.getElementById(id); if (s) s.querySelectorAll(sel).forEach(cut); });
+  const foldSecs = FOLD.map(id => document.getElementById(id)).filter(Boolean);
+  foldSecs.forEach(s => {
+    s.classList.add('sf-fold');
+    const h = s.querySelector(':scope > h2');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sf-unfold'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<span class="sf-unfold-t"></span> <span class="rm-time"></span>';
+    b.querySelector('.rm-time').textContent = L.read(mins(words(s)));
+    if (h) h.after(b); else s.prepend(b);
   });
-  // inside the attention chart: drop legend and certainty caption
-  document.querySelectorAll('#attention .chart-legend, #attention figcaption').forEach(cut);
+  const isClosed = s => !!s && s.classList.contains('sf-fold') && !s.classList.contains('sf-open');
   // personal note: label, title, caption, "Where I stand", "The bottom line"
   const pn = document.getElementById('personal-note');
   if (pn) {
@@ -35,7 +41,7 @@
     let grp = null;
     kids.forEach(c => { if (c.tagName === 'H3') grp = c; if (grp && grp !== first && grp !== last) cut(c); });
   }
-  const hidden = el => !!el && !!el.closest('.sf-cut');
+  const hidden = el => !!el && (!!el.closest('.sf-cut') || isClosed(el.closest('section.sf-fold')));
 
   // ---- reading weights on content folds ----
   const folds = [...document.querySelectorAll('main details, details')].filter(d =>
@@ -87,6 +93,27 @@
     requestAnimationFrame(step); auto.add(f);
   };
 
+  // menu: in Short a fully folded section is not listed; once unfolded it is
+  const refreshMenu = () => navLinks.forEach(a => {
+    const t = document.getElementById(a.getAttribute('href').slice(1)); const li = a.closest('li') || a;
+    li.classList.toggle('sf-menu-off', mode === 'short' && !!t && (isClosed(t) || !!t.closest('.sf-cut')));
+  });
+  const setFold = (s, open, quiet) => {
+    s.classList.toggle('sf-open', open);
+    const b = s.querySelector(':scope > .sf-unfold');
+    if (b) { b.setAttribute('aria-expanded', String(open)); b.querySelector('.sf-unfold-t').textContent = open ? L.close : L.open; }
+    if (!quiet) { refreshMenu(); paintMeter(); dispatchEvent(new Event('resize')); }
+  };
+  foldSecs.forEach(s => {
+    s.querySelector(':scope > .sf-unfold').addEventListener('click', () => {
+      const open = !s.classList.contains('sf-open');
+      const top = s.getBoundingClientRect().top;
+      setFold(s, open);
+      if (!open && top < 0) scrollTo({ top: scrollY + s.getBoundingClientRect().top - pad(), behavior: 'instant' });
+    });
+    const h = s.querySelector(':scope > h2');
+    if (h) h.addEventListener('click', () => { if (mode === 'short' && isClosed(s)) setFold(s, true); });
+  });
   const navLinks = [...document.querySelectorAll('.navmenu a[href^="#"], .sidenav a[href^="#"]')];
   const firstInView = () => [...document.querySelectorAll('main section[id], body section[id]')].find(s => s.id && !hidden(s) && s.getBoundingClientRect().bottom > 90);
 
@@ -100,7 +127,8 @@
     auto.forEach(f => f.classList.remove('sf-auto')); auto.clear();
     if (m === 'short') folds.forEach(f => { f.open = false; });
     points = 0; opened = 0; nextAt = 2;
-    navLinks.forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); a.classList.toggle('sf-in-full', m === 'short' && hidden(t)); a.dataset.sfTag = L.full; });
+    if (m === 'short') foldSecs.forEach(s => setFold(s, false, true));
+    refreshMenu();
     if (anchor && !hidden(anchor)) scrollTo({ top: scrollY + anchor.getBoundingClientRect().top - off, behavior: 'instant' });
     paintMeter();
     dispatchEvent(new Event('resize'));
@@ -114,6 +142,12 @@
     const go = () => { const d = t.getBoundingClientRect().top - pad(); if (Math.abs(d) > 3) scrollTo({ top: scrollY + d, behavior: 'instant' }); };
     go(); [120, 450, 1100].forEach(ms => setTimeout(go, ms));
   };
+  const openIn = (t, hash) => {
+    const s = t.closest('section.sf-fold'); if (s) setFold(s, true);
+    const nm = document.querySelector('.navmenu[open]'); if (nm) nm.open = false;
+    try { history.replaceState(null, '', hash); } catch (e) {}
+    jumpTo(t);
+  };
   const goFull = (t, hash) => {
     setMode('full');
     const nm = document.querySelector('.navmenu[open]'); if (nm) nm.open = false;
@@ -125,7 +159,9 @@
     if (!a || mode !== 'short') return;
     const hash = a.getAttribute('href'); if (hash.length < 2) return;
     const t = document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (t && (hidden(t) || a.classList.contains('sf-full-link'))) { e.preventDefault(); e.stopPropagation(); goFull(t, hash); }
+    if (!t) return;
+    if (isClosed(t.closest('section.sf-fold'))) { e.preventDefault(); e.stopPropagation(); openIn(t, hash); }
+    else if (t.closest('.sf-cut')) { e.preventDefault(); e.stopPropagation(); goFull(t, hash); }
   }, true);
 
   // gradual opening in Short, only for folds that stay in Short, only below the reader
@@ -148,9 +184,60 @@
     f.addEventListener('toggle', paintMeter);
   });
 
+  // ---- Round 50n: Short shows names on the attention chart instead of the legend ----
+  const attLabels = () => {
+    const names = {};
+    document.querySelectorAll('#attention .chart-legend span').forEach(sp => { const i = sp.querySelector('i'); if (i) names[i.style.background.replace(/\s/g, '')] = sp.textContent.trim(); });
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, at) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+    const rgb = hex => { const n = parseInt(hex.slice(1), 16); return 'rgb(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ')'; };
+    document.querySelectorAll('#attention svg.chart').forEach(svg => {
+      if (svg.querySelector('.att-lab')) return;
+      const desk = svg.classList.contains('chart-d');
+      const vb = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+      const have = new Set([...svg.querySelectorAll('text')].map(t => t.textContent.trim()));
+      const bands = [...svg.querySelectorAll('polygon')].map(pg => {
+        const pts = pg.getAttribute('points').trim().split(/\s+/).map(p => p.split(',').map(Number));
+        const n = pts.length / 2, up = pts.slice(0, n), lo = pts.slice(n).reverse();
+        const fill = pg.getAttribute('fill');
+        return { name: names[rgb(fill).replace(/\s/g, '')] || '', fill, up, lo, n };
+      }).filter(b => b.name);
+      const g = mk('g', { class: 'att-lab', 'pointer-events': 'none' });
+      {
+        // names at the right end of each band that is still there in the last year; the chart grows to the right to fit
+        const fs = desk ? 17 : 19, gap = desk ? 24 : 23, ext = desk ? 175 : 118;
+        const nm = n => desk ? n : n.replace(' (OpenAI, xAI)', '').replace('Other ventures', 'Other').replace('Politics & DOGE', 'Politics').replace('Twitter / X', 'Twitter/X');
+        const x0 = Math.max(...bands.map(b => b.up[b.n - 1][0]));
+        const items = bands.map(b => {
+          // the last year in which the band is still visible (bands that ended earlier, like PayPal, keep their name inside the chart)
+          let i = b.n - 1; while (i > 0 && Math.abs(b.lo[i][1] - b.up[i][1]) <= 1) i--;
+          const a = b.up[i][1], z = b.lo[i][1];
+          return { b, x: b.up[i][0], th: Math.abs(z - a), y: (a + z) / 2, late: i >= b.n * 0.7 };
+        }).filter(o => o.th > 1 && o.late).sort((p, q) => p.y - q.y);
+        items.forEach((o, i) => { o.ly = i ? Math.max(o.y, items[i - 1].ly + gap) : o.y; });
+        const yMax = Math.max(...bands.map(b => Math.max(...b.lo.map(p => p[1])))) - 6;
+        const over = items.length ? items[items.length - 1].ly - yMax : 0; if (over > 0) items.forEach(o => { o.ly -= over; });
+        for (let i = items.length - 2; i >= 0; i--) items[i].ly = Math.min(items[i].ly, items[i + 1].ly - gap);
+        const lx = Math.max(x0, vb[2] - (desk ? 22 : 20)) + (desk ? 34 : 28);
+        items.forEach(o => {
+          g.append(mk('path', { d: 'M' + (o.x + 3) + ' ' + o.y.toFixed(1) + ' L' + (lx - 14) + ' ' + o.ly.toFixed(1), stroke: '#6b7686', 'stroke-width': '1', fill: 'none' }));
+          g.append(mk('rect', { x: lx - 11, y: (o.ly - 6).toFixed(1), width: 12, height: 12, rx: 2, fill: o.b.fill, stroke: '#0b0d11', 'stroke-width': '.8' }));
+          const t = mk('text', { x: lx + 6, y: (o.ly + fs * 0.35).toFixed(1), 'font-size': String(fs), fill: '#c9cfda' }); t.textContent = nm(o.b.name); g.append(t);
+        });
+        svg.dataset.vbFull = vb.join(' ');
+        svg.dataset.vbShort = [vb[0], vb[1], vb[2] + ext, vb[3]].join(' ');
+      }
+      svg.append(g);
+    });
+  };
+  attLabels();
+  const paintAtt = () => document.querySelectorAll('#attention svg.chart').forEach(svg => { if (svg.dataset.vbShort) svg.setAttribute('viewBox', mode === 'short' ? svg.dataset.vbShort : svg.dataset.vbFull); });
+  if (sw) sw.addEventListener('click', () => setTimeout(paintAtt, 0));
   setMode(mode);
+  paintAtt();
   if (mode === 'short' && location.hash.length > 1) {
     const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (hidden(t)) goFull(t, location.hash);
+    if (t && isClosed(t.closest('section.sf-fold'))) openIn(t, location.hash);
+    else if (t && t.closest('.sf-cut')) goFull(t, location.hash);
   }
 })();

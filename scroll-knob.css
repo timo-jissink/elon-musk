@@ -326,3 +326,5 @@ html.sk-scrubbing{scroll-behavior:auto!important}
 @media (max-width:900px){
   .scroll-knob .sk-thumb{width:18.7px;height:18.7px;margin-top:-9.35px;right:.35rem;translate:2px 0;transform-origin:100% 50%}
 }
+/* Round 50n: sections folded in by Short are not listed */
+.scroll-knob .sk-icon.sk-off{display:none!important}

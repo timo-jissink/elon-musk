@@ -854,3 +854,57 @@ html.sf-short .sf-meter{display:block}
     filter:drop-shadow(0 0 2px rgba(90,175,255,.45));
   }
 }
+
+/* ---- Round 50n preview (t3952u) ---- */
+/* Swipe bubble: the bubble itself now travels ~30px left, slow then fast, speed lines trailing; then fades and comes back. Bob, look, size and spot unchanged. */
+@media (max-width:640px) and (prefers-reduced-motion: no-preference){
+  .swipe-hint{animation:sh-swipe 4.2s linear infinite}
+  .swipe-hint .sh-bubble{animation:sh-bob 2.1s ease-in-out infinite}
+  .swipe-hint .sh-lines{transform-origin:0 50%;animation:sh-trail 4.2s linear infinite}
+  .figs.swipe-used .swipe-hint,.figs.swipe-used .swipe-hint .sh-bubble,.figs.swipe-used .swipe-hint .sh-lines{animation:none}
+}
+@keyframes sh-swipe{
+  0%{transform:translateX(0);opacity:1}
+  14%{transform:translateX(0);opacity:1;animation-timing-function:cubic-bezier(.65,0,.95,.5)}
+  62%{transform:translateX(-30px);opacity:1;animation-timing-function:linear}
+  70%{transform:translateX(-40px);opacity:0}
+  80%{transform:translateX(0);opacity:0;animation-timing-function:ease-out}
+  92%,100%{transform:translateX(0);opacity:1}
+}
+@keyframes sh-trail{
+  0%,14%{transform:translateY(-1px) scaleX(.85);opacity:.7;animation-timing-function:cubic-bezier(.65,0,.95,.5)}
+  62%{transform:translateY(1px) scaleX(1.9);opacity:1;animation-timing-function:linear}
+  70%{transform:translateY(0) scaleX(2.3);opacity:.6}
+  80%{transform:translateY(0) scaleX(.85);opacity:.7}
+  100%{transform:translateY(-1px) scaleX(.85);opacity:.7}
+}
+
+/* Short: sections are folded in, not removed */
+html:not(.sf-short) .sf-unfold{display:none}
+html.sf-short section.sf-fold:not(.sf-open) > :not(h2):not(.sf-unfold){display:none!important}
+html.sf-short section.sf-fold:not(.sf-open) > h2{cursor:pointer;margin-bottom:.5rem}
+.sf-unfold{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 .9rem;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--accent);font:inherit;font-size:.9rem;font-weight:700;line-height:1.2;padding:.32rem .85rem;cursor:pointer}
+.sf-unfold::before{content:"▸";font-size:.85em}
+section.sf-open > .sf-unfold::before{content:"▾"}
+.sf-unfold:hover,.sf-unfold:focus-visible{border-color:var(--accent)}
+.sf-unfold .rm-time{color:var(--muted);font-weight:400}
+html.sf-short section.sf-fold:not(.sf-open){padding-top:1.6rem;padding-bottom:1.1rem}
+/* menu: a fully folded section is not listed in Short */
+html.sf-short .sf-menu-off{display:none!important}
+html.sf-short .navmenu a.sf-in-full::after,html.sf-short .sidenav a.sf-in-full::after{content:none}
+/* a photo row's progress line never shows without its row */
+html.sf-short .sf-cut + .fig-progress{display:none!important}
+html.sf-short .pq-trait{display:none!important}
+/* attention chart: names instead of the legend, Short only */
+#attention .att-lab{display:none}
+html.sf-short #attention .att-lab{display:inline}
+
+/* Revised quotes: side quotes for the empty desktop right column; not on phones/tablets */
+.pullquote.pq-side{display:none}
+@media (min-width:1200px){
+  .pullquote.pq-side{display:block}
+  #contested-stories>.pullquote.pq-side{float:right;clear:right;width:var(--gutter);margin:.3rem calc(-1 * (var(--gutter) + var(--gap2))) 1rem 0;max-width:none;border-left:3px solid var(--accent2);padding:.2rem 0 .2rem 1rem}
+  #contested-stories>.pullquote.pq-side p{font-size:1.15rem}
+  #one-trait-two-sides .row > .pq-trait{position:absolute;left:calc(100% + 1.4rem);top:16.2rem;width:13rem;margin:0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent2);max-width:none}
+  #one-trait-two-sides .row > .pq-trait p{font-size:1.1rem}
+}

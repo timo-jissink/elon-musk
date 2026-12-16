@@ -184,7 +184,12 @@
     return ARC_X * (0.72 * circ + 0.28 * cos);
   };
 
+  // Round 50n: in Short, sections that are folded in (or not shown) are left out of the rail and the list, so the spacing stays even
+  const shown = it => { const s = it.sec; if (s.closest('.sf-cut')) return false; if (docEl.classList.contains('sf-short') && s.classList.contains('sf-fold') && !s.classList.contains('sf-open')) return false; return s.getClientRects().length > 0; };
+  const markShown = () => icons.forEach(it => it.el.classList.toggle('sk-off', !shown(it)));
   const layoutMap = () => {
+    markShown();
+    const railIcons = icons.filter(it => it.rail && shown(it));
     railIcons.forEach(it => {
       const top = it.sec.getBoundingClientRect().top + scrollY;
       it.t = Math.min(1, Math.max(0, top / docH));
@@ -204,13 +209,16 @@
   };
 
   const layoutList = p => {
-    const n = icons.length, row = 34;
-    const cur = currentAt(p), ci = Math.max(0, icons.indexOf(cur));
+    markShown();
+    const vis = icons.filter(shown);
+    const n = vis.length, row = 34;
+    const cur = currentAt(p), ci = Math.max(0, vis.indexOf(cur));
     const thumbY = padTop + p * track;
     let start = thumbY - ci * row;
     const total = Math.max(0, (n - 1) * row);
     start = Math.min(Math.max(start, padTop), Math.max(padTop, padTop + track - total));
-    icons.forEach((it, i) => { it.listY = start + i * row; });
+    icons.forEach(it => { it.listY = start; });
+    vis.forEach((it, i) => { it.listY = start + i * row; });
   };
 
   const measure = () => {
@@ -264,7 +272,7 @@
   };
   const currentAt = p => {
     let cur = railIcons[0] || icons[0];
-    for (const it of railIcons) if (p + 0.012 >= it.t) cur = it;
+    for (const it of railIcons) if (!it.el.classList.contains('sk-off') && p + 0.012 >= it.t) cur = it;
     return cur;
   };
 
