@@ -3,8 +3,8 @@
   const root = document.documentElement;
   const NL = (root.lang || '').toLowerCase().startsWith('nl');
   const L = NL
-    ? { open: 'Open onderdeel', close: 'Inklappen', one: 'Een stuk verderop is voor je geopend', many: n => n + ' stukken verderop zijn voor je geopend', min: n => '+' + n + ' min', read: n => n + ' min' }
-    : { open: 'Open section', close: 'Fold in', one: 'A later fold opened below', many: n => n + ' later folds opened below', min: n => '+' + n + ' min', read: n => n + ' min' };
+    ? { open: 'Open onderdeel', close: 'Inklappen', back: 'Weer inklappen', one: 'Een stuk verderop is voor je geopend', many: n => n + ' stukken verderop zijn voor je geopend', min: n => '+' + n + ' min', read: n => n + ' min' }
+    : { open: 'Open section', close: 'Fold in', back: 'Fold back up', one: 'A later fold opened below', many: n => n + ' later folds opened below', min: n => '+' + n + ' min', read: n => n + ' min' };
   const KEY = 'sf-mode';
   const WPM = 200;
   const words = el => (el.textContent.trim().match(/\S+/g) || []).length;
@@ -32,6 +32,13 @@
     if (h) h.after(b); else s.prepend(b);
   });
   // Round 50s: the fold summaries are written into each folded section in the HTML ("The rest, in short" is gone)
+  foldSecs.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sf-foldback';
+    b.innerHTML = '<span aria-hidden="true">▴</span> ';
+    b.append(L.back);
+    s.append(b);
+  });
   const isClosed = s => !!s && s.classList.contains('sf-fold') && !s.classList.contains('sf-open');
   // personal note in Short (Round 50s): keep "Where I stand", "Why he resonates with me", the Cybercab visit with Timo's photo, and "The bottom line"
   const pn = document.getElementById('personal-note');
@@ -59,6 +66,24 @@
     const t = document.getElementById(a.getAttribute('href').slice(1));
     if (t && !a.querySelector('.rm-time')) { const sp = document.createElement('span'); sp.className = 'rm-time'; sp.textContent = L.read(mins(words(t))); a.append(' ', sp); }
   });
+
+
+  // ---- Round 50u: silky motion helpers ----
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionOK = () => !REDUCED.matches;
+  const anims = new WeakMap();
+  const runAnim = (el, frames, opts, done) => {
+    const prev = anims.get(el); if (prev) { try { prev.cancel(); } catch (e) {} }
+    const a = el.animate(frames, opts); anims.set(el, a);
+    a.onfinish = () => { if (anims.get(el) === a) anims.delete(el); if (done) done(); };
+    a.oncancel = () => { if (anims.get(el) === a) anims.delete(el); };
+    return a;
+  };
+  const EASE = 'cubic-bezier(.22,.7,.25,1)';
+  const barBottom = () => { let b = 0; document.querySelectorAll('#preview-bar, .topbar').forEach(e => { const cs = getComputedStyle(e); if (cs.position === 'sticky' || cs.position === 'fixed') b = Math.max(b, e.getBoundingClientRect().bottom); }); return b; };
+  const vis = el => !!el && el.getClientRects().length > 0;
+  // keep an element at the same viewport position (anchor)
+  const keepAt = (el, top) => { if (!el || !vis(el)) return; const d = el.getBoundingClientRect().top - top; if (Math.abs(d) > 0.5) scrollTo({ top: scrollY + d, behavior: 'instant' }); };
 
   // ---- switch, meter, toast ----
   const sw = document.querySelector('.sf-switch');
@@ -105,22 +130,86 @@
     if (b) { b.setAttribute('aria-expanded', String(open)); b.querySelector('.sf-unfold-t').textContent = open ? L.close : L.open; }
     if (!quiet) { refreshMenu(); paintMeter(); dispatchEvent(new Event('resize')); }
   };
+  // Round 50u: open/close a folded Short section with a smooth height + opacity glide, keeping the heading in place
+  const foldAnims = new WeakMap();
+  const foldSection = (s, open, backToHeading) => {
+    const h = s.querySelector(':scope > h2');
+    const prev = foldAnims.get(s); if (prev) prev();
+    const anchor = backToHeading && h ? h : (h || s);
+    const top0 = anchor.getBoundingClientRect().top;
+    const h0 = s.getBoundingClientRect().height;
+    const kids = [...s.children];
+    const wasShown = new Set(kids.filter(vis));
+    const baseOv = s.style.overflow;
+    const clear = () => { s.style.height = ''; s.style.overflow = baseOv; s.classList.remove('sf-folding-shut'); foldAnims.delete(s); };
+    if (open) {
+      setFold(s, true);
+      keepAt(anchor, top0);
+      const h1 = s.getBoundingClientRect().height;
+      if (!motionOK() || Math.abs(h1 - h0) < 2) return;
+      s.style.overflow = 'hidden';
+      const a = s.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 280, easing: EASE });
+      foldAnims.set(s, () => { a.cancel(); clear(); });
+      a.onfinish = () => { clear(); dispatchEvent(new Event('resize')); };
+      kids.filter(k => vis(k) && !wasShown.has(k)).forEach(k => k.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: EASE }));
+      return;
+    }
+    // closing: measure the folded height first, then shrink while the content is still drawn, then fold
+    setFold(s, false, true);
+    const h1 = s.getBoundingClientRect().height;
+    setFold(s, true, true);
+    const shut = () => {
+      setFold(s, false);
+      clear();
+      if (backToHeading && h) scrollTo({ top: scrollY + h.getBoundingClientRect().top - barBottom() - 12, behavior: motionOK() ? 'smooth' : 'instant' });
+      else keepAt(anchor, top0);
+    };
+    if (!motionOK() || Math.abs(h1 - h0) < 2) { shut(); return; }
+    s.classList.add('sf-folding-shut');
+    s.style.overflow = 'hidden';
+    kids.filter(k => wasShown.has(k) && k !== h && !k.classList.contains('sf-unfold')).forEach(k => k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease', fill: 'forwards' }));
+    const a = s.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 280, easing: EASE });
+    foldAnims.set(s, () => { a.cancel(); s.getAnimations({ subtree: true }).forEach(x => x.cancel()); clear(); });
+    a.onfinish = () => { s.getAnimations({ subtree: true }).forEach(x => { if (x !== a) x.cancel(); }); shut(); };
+  };
   foldSecs.forEach(s => {
     s.querySelector(':scope > .sf-unfold').addEventListener('click', () => {
       const open = !s.classList.contains('sf-open');
       const top = s.getBoundingClientRect().top;
-      setFold(s, open);
-      if (!open && top < 0) scrollTo({ top: scrollY + s.getBoundingClientRect().top - pad(), behavior: 'instant' });
+      foldSection(s, open, !open && top < 0);
     });
+    s.querySelector(':scope > .sf-foldback').addEventListener('click', () => { if (s.classList.contains('sf-open')) foldSection(s, false, true); });
     const h = s.querySelector(':scope > h2');
-    if (h) h.addEventListener('click', () => { if (mode === 'short' && isClosed(s)) setFold(s, true); });
+    if (h) h.addEventListener('click', () => { if (mode === 'short' && isClosed(s)) foldSection(s, true, false); });
   });
   const navLinks = [...document.querySelectorAll('.navmenu a[href^="#"], .sidenav a[href^="#"]')];
   const firstInView = () => [...document.querySelectorAll('main section[id], body section[id]')].find(s => s.id && !hidden(s) && s.getBoundingClientRect().bottom > 90);
 
+  // Round 50u: zero-jump switch. Anchor = the visible block on the reader's eye line (just below the sticky bars).
+  const BLOCK = 'p, h2, h3, h4, li, figure, blockquote, aside, summary, dt, dd, tr, .row';
+  const eyeAnchor = () => {
+    const line = barBottom() + 10;
+    const blocks = [...document.querySelectorAll('main *')].filter(e => e.matches(BLOCK) && vis(e) && !e.closest('.sf-fold-sum'));
+    let hit = null;
+    for (const e of blocks) { const r = e.getBoundingClientRect(); if (r.top <= line && r.bottom > line) hit = e; } // innermost/last crossing block
+    if (!hit) hit = blocks.find(e => e.getBoundingClientRect().top > line) || null;
+    if (!hit) return null;
+    blocks.forEach(e => e.__sfTop = e.getBoundingClientRect().top);
+    return { el: hit, top: hit.getBoundingClientRect().top, line, order: blocks };
+  };
+  const fallbackFor = a => {
+    // Round 50u: anchor hidden in the new mode -> nearest block of the same section that is still visible and in normal flow
+    // (floated side sources / side quotes sit in the margin, not on the reading line)
+    const sec = a.el.closest('main section');
+    const i = a.order.indexOf(a.el);
+    const ok = e => (!sec || e.closest('main section') === sec) && vis(e) && !e.closest('details.sources') && getComputedStyle(e.closest('blockquote, aside, figure') || e).float === 'none' && getComputedStyle(e).float === 'none';
+    for (let k = i - 1; k >= 0; k--) { const e = a.order[k]; if (ok(e)) return e; }
+    for (let k = i + 1; k < a.order.length; k++) { const e = a.order[k]; if (ok(e)) return e; }
+    const h = sec && sec.querySelector(':scope > h2');
+    return h && vis(h) ? h : null;
+  };
   const setMode = (m, keep) => {
-    const anchor = keep ? firstInView() : null;
-    const off = anchor ? anchor.getBoundingClientRect().top : 0;
+    const a = keep && m !== mode ? eyeAnchor() : null;
     mode = m;
     try { sessionStorage.setItem(KEY, m); } catch (e) {}
     root.classList.toggle('sf-short', m === 'short');
@@ -131,7 +220,30 @@
     points = 0; opened = 0; nextAt = 2;
     if (m === 'short') foldSecs.forEach(s => setFold(s, false, true));
     refreshMenu();
-    if (anchor && !hidden(anchor)) scrollTo({ top: scrollY + anchor.getBoundingClientRect().top - off, behavior: 'instant' });
+    if (a) {
+      if (vis(a.el)) keepAt(a.el, a.top);
+      else {
+        const f = fallbackFor(a);
+        if (f) {
+          // anchor hidden: keep the nearest still-visible neighbour where it was, unless it was off-screen or does not reach the eye line;
+          // then bring that neighbour onto the eye line so the reader stays in the same spot of the section
+          const t0 = f.__sfTop, r = f.getBoundingClientRect();
+          const onScreen = typeof t0 === 'number' && t0 > barBottom() - 4 && t0 < innerHeight - 8;
+          if (onScreen && r.top <= a.line + 4) keepAt(f, t0);
+          else scrollTo({ top: scrollY + r.top - (a.line - 6), behavior: 'instant' });
+        }
+      }
+    }
+    if (a && motionOK()) {
+      // silky settle: blocks that were hidden before the switch fade in
+      const wasVis = new Set(a.order);
+      [...document.querySelectorAll('main *')].filter(e => e.matches(BLOCK) && vis(e) && !wasVis.has(e) && !e.closest('.sf-settle')).slice(0, 80)
+        .forEach(e => { e.classList.add('sf-settle'); setTimeout(() => e.classList.remove('sf-settle'), 340); });
+    }
+    if (keep && motionOK()) {
+      root.classList.add('sf-knob-glide');
+      clearTimeout(setMode.gt); setMode.gt = setTimeout(() => root.classList.remove('sf-knob-glide'), 420);
+    }
     paintMeter();
     dispatchEvent(new Event('resize'));
   };
@@ -317,6 +429,49 @@
     });
     window.__rpTable = table;
   };
+  // ---- Round 50u: silky <details> fold-outs (height + opacity), scroll kept in place ----
+  (() => {
+    const list = [...document.querySelectorAll('details')].filter(d => !d.closest('.scroll-knob'));
+    list.forEach(d => {
+      const sum = d.querySelector(':scope > summary'); if (!sum) return;
+      let busy = false;
+      sum.addEventListener('click', e => {
+        if (!motionOK() || busy) { if (busy) e.preventDefault(); return; }
+        if (d.classList.contains('gb-more') && !root.classList.contains('sf-short')) return;
+        e.preventDefault();
+        busy = true;
+        const isNav = d.classList.contains('navmenu');
+        const anchorTop = sum.getBoundingClientRect().top;
+        const h0 = d.getBoundingClientRect().height;
+        const body = isNav ? d.querySelector(':scope > ol') : null;
+        const opening = !d.open;
+        const finish = () => { busy = false; d.style.height = ''; d.style.overflow = ''; };
+        if (opening) {
+          d.open = true;
+          const h1 = d.getBoundingClientRect().height;
+          if (!isNav) keepAt(sum, anchorTop);
+          d.style.overflow = 'hidden';
+          const target = body || d;
+          runAnim(d, [{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 270, easing: EASE }, finish);
+          [...d.children].filter(c => c !== sum).forEach(c => runAnim(c, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 270, easing: EASE }));
+          if (body) runAnim(body, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EASE });
+        } else {
+          const closeNow = () => {
+            d.open = false;
+            if (!isNav) keepAt(sum, anchorTop);
+            finish();
+          };
+          d.style.overflow = 'hidden';
+          const hClosed = (() => { d.open = false; const h = d.getBoundingClientRect().height; d.open = true; return h; })();
+          [...d.children].filter(c => c !== sum).forEach(c => runAnim(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease' }));
+          if (body) runAnim(body, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 180, easing: 'ease' }, closeNow);
+          const a = runAnim(d, [{ height: h0 + 'px' }, { height: hClosed + 'px' }], { duration: 250, easing: EASE }, body ? null : closeNow);
+          if (body) a.onfinish = () => {};
+        }
+      });
+    });
+  })();
+
   setMode(mode);
   paintAtt();
   paintScores();

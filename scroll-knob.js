@@ -140,6 +140,58 @@
   const rail = root.querySelector('.sk-rail');
   const thumb = root.querySelector('.sk-thumb');
   const hintEl = root.querySelector('.sk-hint');
+  // Round 50u: floating read-out pill shown while the knob is dragged
+  const NLK = (document.documentElement.lang || '').toLowerCase().startsWith('nl') || /\/nl(\/|$)/.test(location.pathname);
+  const pill = document.createElement('div');
+  pill.className = 'sk-pill'; pill.setAttribute('aria-hidden', 'true');
+  pill.innerHTML = '<span class="sk-pill-ch"></span><span class="sk-pill-min"></span>';
+  root.append(pill);
+  const pillCh = pill.querySelector('.sk-pill-ch'), pillMin = pill.querySelector('.sk-pill-min');
+  const pillSecs = [...document.querySelectorAll('main section')];
+  const cleanTitle = sec => {
+    const a = document.querySelector('.sidenav a[href="#' + sec.id + '"], .navmenu a[href="#' + sec.id + '"]');
+    const src = (sec.id && a) || sec.querySelector('h2');
+    if (!src) return sec.id || '';
+    const c = src.cloneNode(true);
+    c.querySelectorAll('.rp-score, .rm-time').forEach(e => e.remove());
+    return c.textContent.trim().replace(/\s+/g, ' ').replace(/\s*·?\s*\+?\d+\s*min(uten)?( lezen| read)?\s*$/i, '');
+  };
+  const totalMins = () => {
+    const el = document.querySelector(document.documentElement.classList.contains('sf-short') ? '.rs-short' : '.rs-full');
+    const m = el && el.textContent.match(/\d+/);
+    return m ? +m[0] : 0;
+  };
+  let pillSec = null, lastTick = 0;
+  const pillUpdate = (p, allowTick) => {
+    const eye = scrollY + ((document.querySelector('.topbar') || {}).getBoundingClientRect?.().bottom || 80) + 12;
+    let cur = null;
+    for (const sec of pillSecs) {
+      if (!sec.getClientRects().length) continue;
+      if (sec.getBoundingClientRect().top + scrollY <= eye) cur = sec;
+    }
+    if (!cur) cur = pillSecs.find(x => x.getClientRects().length) || null;
+    if (cur !== pillSec) {
+      if (pillSec && allowTick) {
+        pill.classList.remove('sk-tick'); void pill.offsetWidth; pill.classList.add('sk-tick');
+        thumb.classList.remove('sk-tick'); void thumb.offsetWidth; thumb.classList.add('sk-tick');
+        const now = performance.now();
+        if (now - lastTick > 60) { lastTick = now; try { navigator.vibrate?.(8); } catch (_) {} } // once per chapter crossing
+      }
+      pillSec = cur;
+      pillCh.textContent = cur ? cleanTitle(cur) : '';
+    }
+    const total = totalMins();
+    const rest = scrollY >= maxY - 24 ? 0 : Math.max(1, Math.round(total * (1 - p)));
+    pillMin.textContent = rest === 0 ? (NLK ? 'Onderaan' : 'At the end') : (NLK ? '~' + rest + ' min te gaan' : '~' + rest + ' min left');
+    // place: left of the knob, vertically centred on it, clamped inside the viewport
+    const tr = thumb.getBoundingClientRect();
+    const pw = pill.offsetWidth, ph = pill.offsetHeight;
+    let left = tr.left - 12 - pw;
+    if (left < 8) left = 8;
+    let top = tr.top + tr.height / 2 - ph / 2;
+    top = Math.max(8, Math.min(innerHeight - ph - 8, top));
+    pill.style.transform = `translate3d(${Math.round(left)}px,${Math.round(top)}px,0)`;
+  };
 
   const titleOf = sec => {
     const a = document.querySelector('.sidenav a[href="#' + sec.id + '"], .navmenu a[href="#' + sec.id + '"]');
@@ -174,7 +226,7 @@
 
   let padTop = 0, padBot = 0, track = 1, docH = 1, viewH = 1, maxY = 1;
   const docEl = document.documentElement;
-  let pendingY = null, scrubRaf = 0;
+  let pendingY = null, scrubRaf = 0, glideT = 0;
   let dismissHint = () => {};
   let holding = false, menuOpen = false, holdTimer = 0, foldTimer = 0, moved = false, startY = 0, startX = 0;
 
@@ -323,8 +375,8 @@
     if (fromIntro) thumb.style.transition = 'none';
     holding = on;
     docEl.classList.toggle('sk-scrubbing', on);
-    if (on) { closeMenu(true); measure(); rail.hidden = false; }
-    else { pendingY = null; }
+    if (on) { closeMenu(true); measure(); rail.hidden = false; pillSec = null; pill.classList.remove('sk-tick'); thumb.classList.remove('sk-tick'); pill.classList.add('is-on'); pillUpdate(progress(), false); }
+    else { pendingY = null; pill.classList.remove('is-on', 'sk-tick'); thumb.classList.remove('sk-tick'); }
     root.classList.toggle('is-held', on);
     if (fromIntro) requestAnimationFrame(() => { thumb.style.transition = ''; });
     if (!on && !menuOpen) {
@@ -460,6 +512,7 @@
     const p = yToProgress(pendingY);
     scrollTo({ top: p * maxY, behavior: 'instant' });
     paint(p);
+    pillUpdate(p, true);
   };
   const scrub = clientY => {
     pendingY = clientY;
@@ -508,7 +561,12 @@
   addEventListener('pointerdown', e => { if (menuOpen && !root.contains(e.target)) closeMenu(); }, true);
 
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { measure(); if (menuOpen) layoutList(progress()); paint(progress()); }, { passive: true });
+  addEventListener('resize', () => {
+    const glide = docEl.classList.contains('sf-knob-glide') && !holding && !reduce;
+    if (glide) thumb.classList.add('sk-glide');
+    measure(); if (menuOpen) layoutList(progress()); paint(progress());
+    if (glide) { clearTimeout(glideT); glideT = setTimeout(() => thumb.classList.remove('sk-glide'), 400); }
+  }, { passive: true });
   addEventListener('load', () => { measure(); paint(progress()); });
   measure(); paint(progress());
 
