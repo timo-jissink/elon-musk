@@ -73,6 +73,7 @@
   };
   addEventListener('load', paintMeter);
 
+  const gbMore = [...document.querySelectorAll('#grok-bot > details.gb-more')];
   let mode = 'full';
   try { mode = sessionStorage.getItem(KEY) === 'short' ? 'short' : 'full'; } catch (e) {}
   let points = 0, opened = 0, nextAt = 2;
@@ -126,6 +127,7 @@
     if (sw) sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     auto.forEach(f => f.classList.remove('sf-auto')); auto.clear();
     if (m === 'short') folds.forEach(f => { f.open = false; });
+    gbMore.forEach(d => { d.open = m !== 'short'; }); // Round 50t: Grok Bot details open in Full, folded in Short
     points = 0; opened = 0; nextAt = 2;
     if (m === 'short') foldSecs.forEach(s => setFold(s, false, true));
     refreshMenu();

@@ -1017,3 +1017,11 @@ html.sf-short section.sf-fold:not(.sf-open) > .sf-fold-quote.pullquote{display:b
 @media (min-width:1200px){
   .sf-kf-quote{position:absolute;left:calc(100% + 1.2rem);right:0;top:3.4rem;float:none;width:12.5rem!important;right:auto;margin:0!important}
 }
+
+/* Round 50t: Made with Grok Bot detail paragraphs fold out in Short; in Full they show open without the fold box */
+html:not(.sf-short) #grok-bot > details.gb-more{background:none;border:0;border-radius:0;padding:0;margin:0;overflow:visible}
+html:not(.sf-short) #grok-bot > details.gb-more > summary{display:none}
+html:not(.sf-short) #grok-bot > details.gb-more::details-content{content-visibility:visible;display:block}
+html:not(.sf-short) #grok-bot > details.gb-more > :not(summary){display:block}
+html:not(.sf-short) #grok-bot > details.gb-more > p{display:flow-root}
+html.sf-short #grok-bot > details.gb-more{margin:1rem 0 1.2rem}
