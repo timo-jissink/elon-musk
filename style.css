@@ -945,3 +945,15 @@ html.sf-short section.sf-fold.sf-open > .sf-fold-sum{display:none!important}
 /* Short: one self-critical quote in "The rest, in short" */
 .sf-rest-quote{margin:1rem 0 .8rem}
 .sf-rest-quote p{font-size:1.15rem}
+
+/* ---- Round 50r preview ---- */
+/* Swipe bubble: the 3 trailing speed-line stripes are removed; the clean bubble keeps its look, size, spot and slow-then-fast leftward motion */
+.swipe-hint .sh-lines{display:none!important}
+/* Phone scroll knob at the top: the preview bar's bottom line showed through the see-through bubble; stop that line before the knob */
+@media (max-width:640px){
+  #preview-bar{border-bottom-color:transparent!important}
+  #preview-bar::after{content:"";position:absolute;left:0;right:4.6rem;bottom:-1px;height:1px;background:#2c3442;pointer-events:none}
+}
+/* Short: entries in "The rest, in short" whose section is open are hidden; the section itself hides when all are open */
+html.sf-short #the-rest-in-short .sf-rest-gone{display:none!important}
+html.sf-short #the-rest-in-short.sf-rest-empty{display:none!important}

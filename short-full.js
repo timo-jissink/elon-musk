@@ -104,14 +104,28 @@
   };
 
   // menu: in Short a fully folded section is not listed; once unfolded it is
+  const rest = document.getElementById('the-rest-in-short');
   const refreshMenu = () => navLinks.forEach(a => {
     const t = document.getElementById(a.getAttribute('href').slice(1)); const li = a.closest('li') || a;
-    li.classList.toggle('sf-menu-off', mode === 'short' && !!t && (isClosed(t) || !!t.closest('.sf-cut')));
+    li.classList.toggle('sf-menu-off', mode === 'short' && !!t && (isClosed(t) || !!t.closest('.sf-cut') || (t === rest && rest.classList.contains('sf-rest-empty'))));
   });
+  // Round 50r: an opened section drops its entry from "The rest, in short"; folding it again brings the entry back.
+  // When every entry is gone, "The rest, in short" itself is hidden (and leaves the menu and knob list).
+  const syncRest = () => {
+    if (!rest) return;
+    let shown = 0;
+    rest.querySelectorAll('.sf-rest-list > li').forEach(li => {
+      const a = li.querySelector('a[href^="#"]'); const t = a && document.getElementById(a.getAttribute('href').slice(1));
+      const gone = mode === 'short' && !!t && t.classList.contains('sf-fold') && t.classList.contains('sf-open');
+      li.classList.toggle('sf-rest-gone', gone); if (!gone) shown++;
+    });
+    rest.classList.toggle('sf-rest-empty', mode === 'short' && shown === 0);
+  };
   const setFold = (s, open, quiet) => {
     s.classList.toggle('sf-open', open);
     const b = s.querySelector(':scope > .sf-unfold');
     if (b) { b.setAttribute('aria-expanded', String(open)); b.querySelector('.sf-unfold-t').textContent = open ? L.close : L.open; }
+    syncRest();
     if (!quiet) { refreshMenu(); paintMeter(); dispatchEvent(new Event('resize')); }
   };
   foldSecs.forEach(s => {
@@ -138,6 +152,7 @@
     if (m === 'short') folds.forEach(f => { f.open = false; });
     points = 0; opened = 0; nextAt = 2;
     if (m === 'short') foldSecs.forEach(s => setFold(s, false, true));
+    syncRest();
     refreshMenu();
     if (anchor && !hidden(anchor)) scrollTo({ top: scrollY + anchor.getBoundingClientRect().top - off, behavior: 'instant' });
     paintMeter();
