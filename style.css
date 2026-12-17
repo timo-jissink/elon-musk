@@ -601,3 +601,651 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien �
 .row dd em.note{display:block;margin-top:.4rem;color:var(--muted);font-size:.9rem}
 /* 3. trait cards: both columns the same height, content at the top */
 #one-trait-two-sides .trait-pair{align-items:stretch}
+
+/* ---- Round 50: "Why he does it" block between hero and Key findings ---- */
+.why{max-width:var(--measure);margin:0 0 1.8rem;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent)}
+.why h2{margin:0 0 .5rem;font-size:1.3rem}
+.why p{margin:.5rem 0}
+.why q{font-style:italic}
+.why .why-src{font-size:.85em;color:var(--muted)}
+.why-echo{font-size:.97rem}
+.kf-lead{margin:.2rem 0 .8rem}
+.keyfindings li strong{color:var(--text)}
+
+/* ---- Round 50: trait photos as slim full-width banners below 1200px ---- */
+@media (max-width:1199px){
+  #one-trait-two-sides .rows > .row{display:flex;flex-direction:column}
+  #one-trait-two-sides .rows > .row > dt{order:0}
+  #one-trait-two-sides .row .story-fig{display:block;position:static;width:100%;margin:.1rem 0 .8rem;order:1}
+  #one-trait-two-sides .rows > .row > *:not(dt):not(.story-fig){order:2}
+  #one-trait-two-sides .row .story-fig img{width:100%;height:8rem;object-fit:cover;border-radius:10px;display:block}
+  #one-trait-two-sides .row .story-fig figcaption{font-size:.74rem;line-height:1.3;margin-top:.25rem;color:var(--muted)}
+  #one-trait-two-sides .row .story-fig .credit{display:block;font-size:.68rem}
+}
+
+/* ---- Round 50b: opaque Top button, bottom room, carousel dots on phones ---- */
+.totop{background:#151922;opacity:1}
+.fig-dots{display:none}
+@media (max-width:640px){
+  main{padding-bottom:5.5rem}
+  body > footer{padding-bottom:3.2rem}
+  .fig-dots{display:flex;justify-content:center;gap:.4rem;margin:-.6rem 0 1.2rem}
+  .fig-dots span{width:.45rem;height:.45rem;border-radius:50%;background:#4a5566;transition:background .2s}
+  .fig-dots span.on{background:var(--accent)}
+  .figs:not(.single):has(+ .fig-dots) figure{flex-basis:88%}
+}
+
+/* ---- Round 50d: one card layer; one small label style ---- */
+#one-trait-two-sides .trait-pair > dd,#one-trait-two-sides .trait-pair > dd + dd{background:none;border-radius:0;padding:.2rem 0 .2rem .8rem}
+#one-trait-two-sides .trait-pair > dd{border-top:0;border-left:3px solid var(--ok)}
+#one-trait-two-sides .trait-pair > dd + dd{border-top:0;border-left:3px solid var(--bad)}
+@media (max-width:900px){
+  #one-trait-two-sides .trait-pair > dd,#one-trait-two-sides .trait-pair > dd + dd{border-top:0;border-radius:0;padding:.3rem 0 .3rem .8rem}
+}
+.story-card .callout,.story-card .row{background:none;border:0;padding:0}
+.callout-lead,.callout.plain p.callout-lead,.impact-lead,.story-label,#one-trait-two-sides .trait-k{
+  display:block;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .25rem;
+}
+/* Round 50d: carousel progress bar, no extra room */
+.fig-progress{display:none}
+@media (max-width:640px){
+  .figs:not(.single):has(+ .fig-progress){position:relative}
+  .fig-progress{display:block;position:relative;height:2px;margin:-.4rem 0 .9rem;background:rgba(120,140,170,.18);border-radius:2px;overflow:hidden}
+  .fig-progress span{position:absolute;top:0;bottom:0;left:0;border-radius:2px;background:rgba(140,200,255,.75);box-shadow:0 0 6px rgba(90,175,255,.6)}
+}
+
+/* ---- Round 50e ---- */
+@media (max-width:640px){
+  /* one line under the photo row: drop the cards' bottom border, pull the progress line up into its place */
+  .figs:not(.single):has(+ .fig-progress){padding-bottom:0;scrollbar-width:none}
+  .figs:not(.single):has(+ .fig-progress)::-webkit-scrollbar{display:none}
+  .figs:not(.single):has(+ .fig-progress) figure{border-bottom-color:transparent;border-bottom-left-radius:0;border-bottom-right-radius:0}
+  .fig-progress{margin:-28px 0 .9rem;height:3px;background:rgba(120,140,170,.28)}
+}
+@media (max-width:900px){
+  /* Round 50e: Top button moved to the bottom-LEFT corner. Body text is left-aligned, so line starts sit at
+     the same x and the button only meets the first letters; on the right it sat on ragged line ends mid-line. */
+  .totop{left:.15rem;right:auto;bottom:.3rem;width:2.1rem;height:2.1rem;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0;line-height:1;opacity:.9}
+  .totop::before{content:"↑";font-size:.95rem;line-height:1}
+  .totop::after{content:"Top";font-size:.5rem;line-height:1.1}
+  html[lang="nl"] .totop::after{content:"Boven";font-size:.42rem;letter-spacing:-.01em}
+}
+
+/* ---- Round 50f: "How the cars hold up" fold in Tesla, right after "Owners come back" ---- */
+.holdup{margin:.8rem 0}
+.holdup p{margin:.6rem 0}
+.holdup .hu-k{display:block;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .15rem}
+.holdup .hu-pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.7rem 0 .5rem}
+.holdup .hu-pair > div{border-left:3px solid var(--line);padding:.1rem 0 .1rem .7rem;font-size:.97rem}
+.holdup .hu-note{color:var(--text);font-size:.95rem}
+.holdup .hu-list{list-style:none;padding:0;margin:.6rem 0 .2rem}
+.holdup .hu-list li{margin:.35rem 0;font-size:.97rem}
+.holdup .hu-good,.holdup .hu-bad{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:.02rem .45rem;margin-right:.3rem}
+.holdup .hu-good{color:var(--ok);border:1px solid rgba(95,211,154,.45)}
+.holdup .hu-bad{color:var(--bad);border:1px solid rgba(255,122,122,.45)}
+@media (max-width:560px){ .holdup .hu-pair{gap:.7rem} .holdup .hu-pair > div{font-size:.9rem;padding-left:.55rem} }
+
+/* ---- Round 50g preview: swipe-hint bubble (soft disc + subtle speed lines to its right), phones only ---- */
+.swipe-imgwrap{display:contents}
+.swipe-hint{display:none}
+@media (max-width:640px){
+  .swipe-imgwrap{display:block;position:relative;line-height:0}
+  .swipe-hint{display:block;position:absolute;right:8px;bottom:11px;width:46px;height:22px;pointer-events:none;z-index:1}
+  .swipe-hint .sh-bubble{
+    position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.40) 0 38%, rgba(255,255,255,.26) 62%, rgba(255,255,255,.08) 84%, rgba(255,255,255,0) 100%);
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0 70%, transparent 100%);
+    mask-image:radial-gradient(circle at 50% 50%, #000 0 70%, transparent 100%);
+  }
+  .swipe-hint .sh-lines{
+    position:absolute;left:26px;top:4px;width:20px;height:14px;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.55), rgba(255,255,255,0)) 0 0 / 18px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(255,255,255,.42), rgba(255,255,255,0)) 4px 6px / 12px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(255,255,255,.50), rgba(255,255,255,0)) 1px 12px / 16px 1.5px no-repeat;
+    filter:blur(.4px) drop-shadow(0 0 1px rgba(0,0,0,.25));
+  }
+}
+
+
+/* Round 50i: Short | Full reading mode, reading weights. Session only. */
+.sf-switch{display:inline-flex;align-items:center;flex-shrink:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.78rem;font-weight:700;letter-spacing:.02em;line-height:1}
+.langswitch + .sf-switch{margin-left:.1rem}
+.sf-switch + .navmenu{margin-left:.4rem}
+.sf-switch button{background:transparent;color:var(--muted);border:0;padding:.32rem .6rem;font:inherit;cursor:pointer}
+.sf-switch button:hover,.sf-switch button:focus-visible{color:var(--accent)}
+.sf-switch button[aria-pressed="true"]{background:#1d2a3d;color:#e8f2ff}
+@media (max-width:600px){ .sf-switch{font-size:.72rem} .sf-switch button{padding:.3rem .42rem} }
+@media (max-width:380px){ .sf-switch button{padding:.3rem .32rem} }
+.rm-time{font-weight:400;color:#9cc8ff;margin-left:.15rem;font-size:.85em;white-space:nowrap}
+html:not(.sf-short) .sf-only{display:none!important}
+html.sf-short .sf-cut{display:none!important}
+html.sf-short .navmenu a.sf-in-full::after,html.sf-short .sidenav a.sf-in-full::after{content:attr(data-sf-tag);color:var(--muted);font-size:.85em}
+details.sf-auto > summary .rm-time::after{content:" · opened for you"}
+html[lang^="nl"] details.sf-auto > summary .rm-time::after{content:" · voor je geopend"}
+.sf-traits{list-style:none;padding:0;margin:1rem 0 1.2rem;display:grid;gap:.7rem}
+.sf-traits li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;line-height:1.5}
+.tk-ok-t{color:var(--ok);font-weight:700}
+.tk-bad-t{color:var(--bad);font-weight:700}
+.sf-rest-list{padding-left:1.1rem;margin:.8rem 0;display:grid;gap:.75rem;line-height:1.55}
+.sf-rest-list ul{padding-left:1.1rem;margin:.35rem 0 0;display:grid;gap:.3rem}
+.sf-full-link{white-space:nowrap;font-size:.9em;color:var(--accent)}
+.sf-rest-note{color:var(--muted);font-size:.95rem}
+.sf-meter{position:absolute;left:50%;bottom:-3px;width:26px;height:3px;margin-left:-13px;border-radius:3px;background:rgba(120,140,170,.35);overflow:hidden;pointer-events:none;display:none}
+.sf-meter span{display:block;height:100%;width:0;background:rgba(140,200,255,.9)}
+html.sf-short .sf-meter{display:block}
+.sf-toast{position:fixed;left:.6rem;bottom:3.4rem;z-index:55;background:#151922;border:1px solid #2c3442;color:#c5cdd8;border-radius:10px;padding:.35rem .6rem;font-size:.78rem;opacity:0;transition:opacity .4s;pointer-events:none}
+.sf-toast.on{opacity:1}
+
+
+/* ---- Round 50j preview: swipe bubble a bit more foreground, soft blue edge glow, sits across the photo's bottom edge ---- */
+@media (max-width:640px){
+  .swipe-hint{bottom:-8px}
+  .swipe-hint .sh-bubble{
+    background:radial-gradient(circle at 50% 50%,
+      rgba(235,245,255,.26) 0 45%,
+      rgba(205,230,255,.34) 66%,
+      rgba(150,205,255,.52) 84%,
+      rgba(120,190,255,.30) 94%,
+      rgba(120,190,255,0) 100%);
+    box-shadow:0 0 5px 1px rgba(90,175,255,.42), 0 0 11px 3px rgba(70,150,255,.18), inset 0 0 3px 1px rgba(170,215,255,.45);
+    -webkit-backdrop-filter:blur(1.5px) saturate(1.1);backdrop-filter:blur(1.5px) saturate(1.1);
+  }
+  .swipe-hint .sh-lines{
+    background:
+      linear-gradient(90deg, rgba(175,220,255,.68), rgba(175,220,255,0)) 0 0 / 18px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(175,220,255,.52), rgba(175,220,255,0)) 4px 6px / 12px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(175,220,255,.62), rgba(175,220,255,0)) 1px 12px / 16px 1.5px no-repeat;
+    filter:blur(.4px) drop-shadow(0 0 2px rgba(80,160,255,.35));
+  }
+}
+
+/* ---- Round 50k preview: swipe bubble a little sharper (crisper soft edge, less blur) and a fuller, more saturated blue ---- */
+@media (max-width:640px){
+  .swipe-hint .sh-bubble{
+    background:radial-gradient(circle at 50% 50%,
+      rgba(215,235,255,.24) 0 45%,
+      rgba(150,205,255,.34) 68%,
+      rgba(70,160,255,.66) 86%,
+      rgba(50,145,255,.42) 95%,
+      rgba(50,145,255,0) 100%);
+    box-shadow:0 0 3px 1px rgba(40,140,255,.55), 0 0 8px 2px rgba(30,125,255,.24), inset 0 0 2px 1px rgba(110,185,255,.60);
+    -webkit-backdrop-filter:blur(.6px) saturate(1.15);backdrop-filter:blur(.6px) saturate(1.15);
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0 84%, transparent 100%);
+    mask-image:radial-gradient(circle at 50% 50%, #000 0 84%, transparent 100%);
+  }
+  .swipe-hint .sh-lines{
+    background:
+      linear-gradient(90deg, rgba(110,185,255,.78), rgba(110,185,255,0)) 0 0 / 18px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(110,185,255,.60), rgba(110,185,255,0)) 4px 6px / 12px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(110,185,255,.72), rgba(110,185,255,0)) 1px 12px / 16px 1.5px no-repeat;
+    filter:blur(.2px) drop-shadow(0 0 2px rgba(40,130,255,.40));
+  }
+}
+
+/* ---- Round 50l preview: quiet idle motion of the swipe bubble: slow-then-faster drift left, gentle bob; style unchanged ---- */
+@media (max-width:640px) and (prefers-reduced-motion: no-preference){
+  .swipe-hint{animation:sh-drift 4.6s linear infinite}
+  .swipe-hint .sh-bubble,.swipe-hint .sh-lines{animation:sh-bob 2.3s ease-in-out infinite}
+  .swipe-hint .sh-lines{transform-origin:100% 50%;animation:sh-bob 2.3s ease-in-out infinite, sh-stretch 4.6s linear infinite}
+  .figs.swipe-used .swipe-hint,.figs.swipe-used .swipe-hint .sh-bubble,.figs.swipe-used .swipe-hint .sh-lines{animation:none}
+}
+@keyframes sh-drift{
+  0%{transform:translateX(0);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  64%{transform:translateX(-7px);opacity:1;animation-timing-function:ease-out}
+  76%{transform:translateX(-8px);opacity:0}
+  82%{transform:translateX(0);opacity:0;animation-timing-function:ease-out}
+  94%,100%{transform:translateX(0);opacity:1}
+}
+@keyframes sh-bob{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(1.5px)}}
+@keyframes sh-stretch{
+  0%{transform:translateY(-1.5px) scaleX(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  16%{transform:translateY(1.5px) scaleX(1)}
+  32%{transform:translateY(-1.5px) scaleX(1.05)}
+  48%{transform:translateY(1.5px) scaleX(1.15)}
+  64%{transform:translateY(-1.5px) scaleX(1.25);animation-timing-function:ease-out}
+  76%,82%{transform:translateY(0) scaleX(1.25)}
+  94%,100%{transform:translateY(-1.5px) scaleX(1)}
+}
+
+/* ---- Round 50l (t3948u): bubble a bit bigger (27px), even more blue, sharper soft edge; still crosses the photo's bottom edge ---- */
+@media (max-width:640px){
+  .swipe-hint{width:52px;height:27px;bottom:-9px}
+  .swipe-hint .sh-bubble{
+    width:27px;height:27px;
+    background:radial-gradient(circle at 50% 50%,
+      rgba(190,222,255,.22) 0 45%,
+      rgba(105,180,255,.36) 68%,
+      rgba(30,130,255,.78) 88%,
+      rgba(20,120,255,.52) 96%,
+      rgba(20,120,255,0) 100%);
+    box-shadow:0 0 3px 1px rgba(20,120,255,.62), 0 0 8px 2px rgba(15,110,255,.28), inset 0 0 2px 1px rgba(70,160,255,.70);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0 91%, transparent 100%);
+    mask-image:radial-gradient(circle at 50% 50%, #000 0 91%, transparent 100%);
+  }
+  .swipe-hint .sh-lines{
+    left:31px;top:6px;width:21px;height:15px;
+    background:
+      linear-gradient(90deg, rgba(70,160,255,.84), rgba(70,160,255,0)) 0 0 / 19px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(70,160,255,.64), rgba(70,160,255,0)) 4px 6.5px / 13px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(70,160,255,.76), rgba(70,160,255,0)) 1px 13px / 17px 1.5px no-repeat;
+    filter:drop-shadow(0 0 2px rgba(20,115,255,.45));
+  }
+}
+
+/* ---- Round 50m preview: swipe bubble lighter, in the progress line's blue (fill rgba(140,200,255,.75), glow rgba(90,175,255,.6)) ---- */
+@media (max-width:640px){
+  .swipe-hint .sh-bubble{
+    background:radial-gradient(circle at 50% 50%,
+      rgba(215,238,255,.20) 0 45%,
+      rgba(170,215,255,.32) 68%,
+      rgba(140,200,255,.80) 88%,
+      rgba(140,200,255,.50) 96%,
+      rgba(140,200,255,0) 100%);
+    box-shadow:0 0 3px 1px rgba(120,190,255,.60), 0 0 8px 2px rgba(90,175,255,.30), inset 0 0 2px 1px rgba(170,215,255,.65);
+  }
+  .swipe-hint .sh-lines{
+    background:
+      linear-gradient(90deg, rgba(150,205,255,.86), rgba(150,205,255,0)) 0 0 / 19px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(150,205,255,.66), rgba(150,205,255,0)) 4px 6.5px / 13px 1.5px no-repeat,
+      linear-gradient(90deg, rgba(150,205,255,.78), rgba(150,205,255,0)) 1px 13px / 17px 1.5px no-repeat;
+    filter:drop-shadow(0 0 2px rgba(90,175,255,.45));
+  }
+}
+
+/* ---- Round 50n preview (t3952u) ---- */
+/* Swipe bubble: the bubble itself now travels ~30px left, slow then fast, speed lines trailing; then fades and comes back. Bob, look, size and spot unchanged. */
+@media (max-width:640px) and (prefers-reduced-motion: no-preference){
+  .swipe-hint{animation:sh-swipe 4.2s linear infinite}
+  .swipe-hint .sh-bubble{animation:sh-bob 2.1s ease-in-out infinite}
+  .swipe-hint .sh-lines{transform-origin:0 50%;animation:sh-trail 4.2s linear infinite}
+  .figs.swipe-used .swipe-hint,.figs.swipe-used .swipe-hint .sh-bubble,.figs.swipe-used .swipe-hint .sh-lines{animation:none}
+}
+@keyframes sh-swipe{
+  0%{transform:translateX(0);opacity:1}
+  14%{transform:translateX(0);opacity:1;animation-timing-function:cubic-bezier(.65,0,.95,.5)}
+  62%{transform:translateX(-30px);opacity:1;animation-timing-function:linear}
+  70%{transform:translateX(-40px);opacity:0}
+  80%{transform:translateX(0);opacity:0;animation-timing-function:ease-out}
+  92%,100%{transform:translateX(0);opacity:1}
+}
+@keyframes sh-trail{
+  0%,14%{transform:translateY(-1px) scaleX(.85);opacity:.7;animation-timing-function:cubic-bezier(.65,0,.95,.5)}
+  62%{transform:translateY(1px) scaleX(1.9);opacity:1;animation-timing-function:linear}
+  70%{transform:translateY(0) scaleX(2.3);opacity:.6}
+  80%{transform:translateY(0) scaleX(.85);opacity:.7}
+  100%{transform:translateY(-1px) scaleX(.85);opacity:.7}
+}
+
+/* Short: sections are folded in, not removed */
+html:not(.sf-short) .sf-unfold{display:none}
+html.sf-short section.sf-fold:not(.sf-open) > :not(h2):not(.sf-unfold){display:none!important}
+html.sf-short section.sf-fold:not(.sf-open) > h2{cursor:pointer;margin-bottom:.5rem}
+.sf-unfold{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 .9rem;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--accent);font:inherit;font-size:.9rem;font-weight:700;line-height:1.2;padding:.32rem .85rem;cursor:pointer}
+.sf-unfold::before{content:"▸";font-size:.85em}
+section.sf-open > .sf-unfold::before{content:"▾"}
+.sf-unfold:hover,.sf-unfold:focus-visible{border-color:var(--accent)}
+.sf-unfold .rm-time{color:var(--muted);font-weight:400}
+html.sf-short section.sf-fold:not(.sf-open){padding-top:1.6rem;padding-bottom:1.1rem}
+/* menu: a fully folded section is not listed in Short */
+html.sf-short .sf-menu-off{display:none!important}
+html.sf-short .navmenu a.sf-in-full::after,html.sf-short .sidenav a.sf-in-full::after{content:none}
+/* a photo row's progress line never shows without its row */
+html.sf-short .sf-cut + .fig-progress{display:none!important}
+html.sf-short .pq-trait{display:none!important}
+/* attention chart: names instead of the legend, Short only */
+#attention .att-lab{display:none}
+html.sf-short #attention .att-lab{display:inline}
+
+/* Revised quotes: side quotes for the empty desktop right column; not on phones/tablets */
+.pullquote.pq-side{display:none}
+@media (min-width:1200px){
+  .pullquote.pq-side{display:block}
+  #contested-stories>.pullquote.pq-side{float:right;clear:right;width:var(--gutter);margin:.3rem calc(-1 * (var(--gutter) + var(--gap2))) 1rem 0;max-width:none;border-left:3px solid var(--accent2);padding:.2rem 0 .2rem 1rem}
+  #contested-stories>.pullquote.pq-side p{font-size:1.15rem}
+  #one-trait-two-sides .row > .pq-trait{position:absolute;left:calc(100% + 1.4rem);top:16.2rem;width:13rem;margin:0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent2);max-width:none}
+  #one-trait-two-sides .row > .pq-trait p{font-size:1.1rem}
+}
+
+/* ---- Round 50o preview (t3957u) ---- */
+/* header: how big the read is, per mode; original wording kept in the HTML */
+.rs-full,.rs-short{display:none}
+html:not(.sf-short) .rs-orig,html.sf-short .rs-orig{display:none}
+html:not(.sf-short) .rs-full{display:inline}
+html.sf-short .rs-short{display:inline}
+/* Short: shorter intros */
+html.sf-short #why-he-does-it > p:not(.sf-only){display:none}
+html.sf-short .keyfindings > p.kf-lead:not(.sf-only){display:none}
+.sf-why-quote,.sf-kf-quote{margin:1rem 0 1.1rem}
+.sf-why-quote p,.sf-kf-quote p{font-size:1.2rem}
+.sf-kf-quote{order:2}
+/* Short: revised side quotes also show on phones and tablets, in the text flow */
+@media (max-width:1199px){ html.sf-short .pullquote.pq-side{display:block} }
+@media (min-width:641px) and (max-width:1199px){ html.sf-short #one-trait-two-sides .row > .pq-trait{display:block!important;margin:1rem 0;max-width:var(--measure)} }
+/* Short: compact Scorecard */
+html.sf-short #scorecard > .sf-score-full{display:none}
+.sf-score{list-style:none;margin:.6rem 0 .8rem;padding:0;display:grid;gap:.35rem}
+.sf-score li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .8rem;padding:.38rem .2rem;border-bottom:1px solid var(--line)}
+.sf-score-a{font-weight:700}
+.sf-score-more{margin:.4rem 0 0}
+/* Round 50p: felt reading score on section headings, same small style as the fold labels */
+h2 > .rp-score{font-size:.5em;letter-spacing:0;vertical-align:middle;margin-left:0;white-space:nowrap} /* v15.3.1: the space before it is the gap, so a wrapped badge sits flush left */
+section.grokbot h2 > .rp-score{font-size:.5em}
+
+/* ---- Round 50q preview ---- */
+/* Short, desktop: the Short quote in Why he does it sits in the same right column as the other side quotes (the box has no right padding of its own) */
+@media (min-width:1200px){ html.sf-short #why-he-does-it{max-width:none;padding-right:calc(var(--gutter) + var(--gap2))} }
+/* Short: each folded section shows its summary from "The rest, in short" under its heading */
+html.sf-short section.sf-fold:not(.sf-open) > .sf-fold-sum.sf-only{display:block!important}
+html.sf-short section.sf-fold.sf-open > .sf-fold-sum{display:none!important}
+.sf-fold-sum{color:#c9cfda;margin:.1rem 0 .2rem;line-height:1.5;max-width:var(--measure)}
+.sf-fold-sum ul{margin:.3rem 0 0;padding-left:1.1rem;display:grid;gap:.25rem}
+/* Short: one self-critical quote in "The rest, in short" */
+.sf-rest-quote{margin:1rem 0 .8rem}
+.sf-rest-quote p{font-size:1.15rem}
+
+/* ---- Round 50r preview ---- */
+/* Swipe bubble: the 3 trailing speed-line stripes are removed; the clean bubble keeps its look, size, spot and slow-then-fast leftward motion */
+/* Phone scroll knob at the top: the preview bar's bottom line showed through the see-through bubble; stop that line before the knob */
+@media (max-width:640px){
+  #preview-bar{border-bottom-color:transparent!important}
+  #preview-bar::after{content:"";position:absolute;left:0;right:4.6rem;bottom:-1px;height:1px;background:#2c3442;pointer-events:none}
+}
+/* Short: entries in "The rest, in short" whose section is open are hidden; the section itself hides when all are open */
+html.sf-short #the-rest-in-short .sf-rest-gone{display:none!important}
+html.sf-short #the-rest-in-short.sf-rest-empty{display:none!important}
+
+/* ---- Round 50s preview ---- */
+/* Swipe bubble: the 3 trailing speed-line stripes are back (the 50r removal is undone above) */
+/* Phone scroll knob: the grey pill under the bubble was the Short fold-progress meter (.sf-meter); the grey line beside it is the
+   right border of the boxed content (What stands out box, chart figures, cards, folds) running through the knob column */
+.sf-meter{display:none!important}
+@media (max-width:900px){
+  .keyfindings,.chart-fig,details.more,.rows > .row,section.personal{border-right-color:transparent}
+}
+/* Short: the self-critical quote sits under the folded Contested stories summary; hidden once that section is open, and in Full */
+.sf-fold-quote{display:none}
+html.sf-short section.sf-fold:not(.sf-open) > .sf-fold-quote{display:block!important;margin:.7rem 0 .2rem;max-width:var(--measure)}
+.sf-fold-quote p{font-size:1.1rem}
+/* Opening quotes in both Short and Full; on desktop in the right column, like the other side quotes */
+@media (min-width:1200px){
+  #why-he-does-it{max-width:none;padding-right:calc(var(--gutter) + var(--gap2))}
+  .keyfindings{position:relative}
+  .sf-kf-quote{float:right;clear:right;width:15rem;margin:.4rem 0 1rem 1.6rem!important;max-width:none;border-left:3px solid var(--accent2);padding:.2rem 0 .2rem 1rem}
+  .sf-kf-quote p{font-size:1.15rem}
+}
+/* Side quotes also show on phones and tablets in Full, as they do in Short */
+@media (max-width:1199px){ .pullquote.pq-side{display:block} }
+/* Personal note in Short: Timo's photo back, a bit smaller */
+html.sf-short #personal-note > .figs.single{max-width:26rem}
+@media (max-width:640px){ html.sf-short #personal-note > .figs.single{max-width:15rem;margin-left:auto;margin-right:auto} }
+/* Made with Grok Bot: code-drawn flow diagram */
+.gb-flow{margin:1.4rem 0 1.2rem;max-width:none}
+.gb-flow svg{display:block;width:100%;height:auto;max-width:46rem}
+.gb-flow .gb-h{font:700 19px var(--font)}
+.gb-flow .gb-t{font:400 15px var(--font);fill:#c9cfda}
+.gb-flow .gb-s{font:400 14px var(--font);fill:#9aa3b2}
+.gb-flow figcaption{color:var(--muted);font-size:.92rem;margin-top:.5rem}
+.gb-flow-m{display:none}
+@media (max-width:640px){
+  .gb-flow svg{display:none}
+  .gb-flow-m{display:grid;gap:0;list-style:none;margin:0;padding:0}
+  .gb-flow-m li{position:relative;background:#171b22;border:1px solid #2c3442;border-radius:14px;padding:.7rem .95rem;margin:0 0 1.5rem;display:grid;gap:.15rem}
+  .gb-flow-m li:last-child{margin-bottom:0}
+  .gb-flow-m li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-1.5rem;width:2px;height:1.5rem;background:linear-gradient(#7cc4ff,#7cc4ff 60%,transparent 60%);opacity:.8}
+  .gb-flow-m strong{font-size:1.05rem}
+  .gb-flow-m span{color:#c9cfda;font-size:.95rem}
+  .gb-flow-m span::before{content:"· ";color:var(--muted)}
+  .gb-flow-m .gbm-bot{border-left:3px solid var(--accent)}
+  .gb-flow-m .gbm-bot strong{color:var(--accent)}
+  .gb-flow-m .gbm-me{background:#1a1610;border-color:#3a2f1f;border-left:3px solid var(--accent2)}
+  .gb-flow-m .gbm-me strong{color:var(--accent2)}
+  .gb-flow-m .gbm-rounds{background:#121a26;border-color:rgba(124,196,255,.6);border-radius:999px;text-align:center;margin-left:1.5rem;margin-right:1.5rem}
+  .gb-flow-m .gbm-site{border-top:4px solid var(--accent)}
+  .gb-flow-m .gbm-site strong{color:#fff}
+}
+/* SpaceX in Short on desktop: the first-principles quote moves into the left column under the Flight 15 line, so no empty gap beside it */
+@media (min-width:1200px){
+  html.sf-short #spacex > .pullquote.pq-side{float:none;clear:both;width:auto;max-width:var(--measure);margin:1.2rem 0}
+}
+/* Full: the Why-he-does-it quote now sits right after the heading, so on desktop it lands in the right column beside the text */
+#contested-stories > .sf-fold-quote{display:none}
+html.sf-short section.sf-fold:not(.sf-open) > .sf-fold-quote.pullquote{display:block!important}
+/* Desktop: "What stands out" is a flex column, so its quote is placed in the right margin beside the box */
+@media (min-width:1200px){
+  .sf-kf-quote{position:absolute;left:calc(100% + 1.2rem);right:0;top:3.4rem;float:none;width:12.5rem!important;right:auto;margin:0!important}
+}
+
+/* Round 50t: Made with Grok Bot detail paragraphs fold out in Short; in Full they show open without the fold box */
+html:not(.sf-short) #grok-bot > details.gb-more{background:none;border:0;border-radius:0;padding:0;margin:0;overflow:visible}
+html:not(.sf-short) #grok-bot > details.gb-more > summary{display:none}
+html:not(.sf-short) #grok-bot > details.gb-more::details-content{content-visibility:visible;display:block}
+html:not(.sf-short) #grok-bot > details.gb-more > :not(summary){display:block}
+html:not(.sf-short) #grok-bot > details.gb-more > p{display:flow-root}
+html.sf-short #grok-bot > details.gb-more{margin:1rem 0 1.2rem}
+
+/* ---- Round 50u preview: interactive magic (zero-jump Short/Full, knob read-out pill, silky fold-outs) ---- */
+/* Short section folded back: content stays drawn while the section shrinks */
+html.sf-short section.sf-fold.sf-folding-shut:not(.sf-open) > :not(h2):not(.sf-unfold){display:revert!important}
+html.sf-short section.sf-fold.sf-folding-shut:not(.sf-open) > .sf-fold-sum,
+html.sf-short section.sf-fold.sf-folding-shut:not(.sf-open) > .sf-fold-quote{display:none!important}
+html.sf-short section.sf-fold.sf-folding-shut{overflow:hidden}
+/* bottom collapse button at the end of a folded chapter opened in Short */
+.sf-foldback{display:none}
+html.sf-short section.sf-fold.sf-open > .sf-foldback{display:inline-flex;align-items:center;gap:.35rem;clear:both;margin:1.2rem 0 .2rem;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--accent);font:inherit;font-size:.9rem;font-weight:700;line-height:1.3;padding:.35rem .9rem;cursor:pointer}
+.sf-foldback:hover,.sf-foldback:focus-visible{border-color:var(--accent)}
+/* newly revealed blocks settle in */
+@media (prefers-reduced-motion: no-preference){
+  .sf-settle{animation:sf-settle .26s cubic-bezier(.22,.7,.25,1) both}
+  @keyframes sf-settle{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  /* scroll knob glides to its new spot after a Short/Full switch */
+  .scroll-knob .sk-thumb.sk-glide{transition:transform .3s cubic-bezier(.22,.7,.25,1)!important}
+}
+/* knob read-out pill (while dragging) */
+.scroll-knob .sk-pill{position:fixed;left:0;top:0;z-index:45;pointer-events:none;max-width:min(15.5rem,calc(100vw - 84px));padding:.42rem .75rem .4rem;border-radius:12px;background:#0b1220;color:#f3f7ff;border:1px solid rgba(170,220,255,.9);box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 14px rgba(60,150,255,.35);font:600 .86rem/1.25 Atkinson Hyperlegible,system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s;will-change:transform}
+.scroll-knob .sk-pill.is-on{opacity:1;visibility:visible;transition:opacity .12s ease}
+.scroll-knob .sk-pill-ch{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.scroll-knob .sk-pill-min{display:block;margin-top:.08rem;color:#a9d4ff;font-weight:500;font-size:.78rem}
+@media (prefers-reduced-motion: no-preference){
+  .scroll-knob .sk-pill.sk-tick{animation:sk-pill-tick .22s ease-out}
+  .scroll-knob .sk-thumb.sk-tick{animation:sk-thumb-tick .22s ease-out}
+  @keyframes sk-pill-tick{0%{box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 0 0 rgba(170,220,255,.8)}45%{box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 0 4px rgba(170,220,255,.45)}100%{box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 14px rgba(60,150,255,.35)}}
+  @keyframes sk-thumb-tick{0%{filter:brightness(1)}45%{filter:brightness(1.55)}100%{filter:brightness(1)}}
+}
+
+
+/* ==== v15.3.0 preview: attention timeline scrubber ==== */
+#attention .chart-scroll.fit svg{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.as-hit{cursor:ew-resize}
+.as-ph{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.as-band{fill:#fff;fill-opacity:.09}
+.as-line{stroke:#fff;stroke-width:2;stroke-opacity:.95}
+.as-knob{fill:var(--accent);stroke:#0b0d11;stroke-width:1.5}
+.as-lbg{fill:var(--bg2);stroke:var(--accent);stroke-opacity:.55;stroke-width:1}
+.as-lt{fill:var(--accent)}
+.att-scrub{margin:.4rem 0 .6rem;max-width:none}
+.as-prompt{margin:.1rem 0 .2rem;color:var(--muted);font-size:.88rem;line-height:1.3;transition:opacity .4s}
+.as-hand{color:var(--accent);font-weight:700;margin-right:.15rem}
+.att-scrub.used .as-prompt{opacity:.55}
+.as-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:.15rem 0 .35rem;background:transparent;cursor:pointer;--p:100%}
+.as-range:focus{outline:none}
+.as-range::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--accent) 0 var(--p),#2a313c var(--p) 100%)}
+.as-range::-moz-range-track{height:6px;border-radius:99px;background:#2a313c}
+.as-range::-moz-range-progress{height:6px;border-radius:99px;background:var(--accent)}
+.as-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 0 0 4px rgba(124,196,255,.18),0 2px 6px rgba(0,0,0,.5);transition:transform .15s}
+.as-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.as-range:active::-webkit-slider-thumb{transform:scale(1.15)}
+.as-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(124,196,255,.45)}
+.as-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .6rem}
+.as-chip{font:inherit;font-size:.85rem;font-weight:700;line-height:1;padding:.42rem .62rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.as-chip:hover,.as-chip:focus-visible{border-color:var(--accent);color:var(--text)}
+.as-chip.on{background:var(--accent);border-color:var(--accent);color:#0b0d11}
+.as-read{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:.75rem .9rem .8rem}
+.as-rhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .8rem}
+.as-year{font-size:1.6rem;font-weight:700;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}
+.as-ylab{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:.2rem}
+.as-sure{font-size:.82rem;color:var(--muted);line-height:1.3}
+.as-sure i,.as-shares i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:.35rem;vertical-align:-.05rem}
+.as-stack{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:.55rem 0 .5rem;background:#222831}
+.as-stack span{display:block;height:100%;width:0;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.as-shares{list-style:none;margin:0 0 .4rem;padding:0;display:flex;flex-wrap:wrap;gap:.25rem .9rem;font-size:.92rem;line-height:1.4}
+.as-shares li{white-space:nowrap}
+.as-shares b{margin-left:.3rem;color:var(--text);font-variant-numeric:tabular-nums}
+.as-ctx{margin:0;font-size:.95rem;line-height:1.5;color:#c9d0db;max-width:none}
+
+/* ==== v15.3.0 preview: cost per kg to orbit, bars that fit, Full scale / Zoom toggle ==== */
+.ck{margin:0 0 .4rem}
+.ck-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0 0 .7rem}
+.ck-title{margin:0;color:var(--muted);font-size:.92rem;line-height:1.3;max-width:none}
+.ck-toggle{display:inline-flex;background:#0f1217;border:1px solid var(--line);border-radius:999px;padding:3px}
+.ck-toggle button{font:inherit;font-size:.86rem;font-weight:700;line-height:1;padding:.5rem .85rem;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
+.ck-toggle button[aria-pressed="true"]{background:var(--accent);color:#0b0d11}
+.ck-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ck-bars{list-style:none;margin:0;padding:0}
+.ck-row{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.ck-row.ck-gone{grid-template-rows:0fr;opacity:0}
+.ck-in{min-height:0;overflow:hidden}
+.ck-hit{all:unset;box-sizing:border-box;display:grid;grid-template-columns:13.5rem 1fr 6.2rem;align-items:center;gap:.8rem;width:100%;padding:.42rem .5rem;border-radius:8px;cursor:pointer;transition:background .2s}
+.ck-hit:hover,.ck-row.sel .ck-hit{background:rgba(124,196,255,.08)}
+.ck-hit:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ck-name{font-size:.98rem;line-height:1.25;color:var(--text)}
+.ck-yr{color:var(--muted);font-size:.82rem;margin-left:.2rem}
+.ck-track{position:relative;display:block;height:16px;border-radius:4px;background:linear-gradient(90deg,#1b2029,#161a21)}
+.ck-bar{position:absolute;left:0;top:0;bottom:0;width:max(4px,var(--w));border-radius:4px;background:#7cc4ff;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.ck-new .ck-bar{background:#5fd39a}
+.ck-proj .ck-bar{background:repeating-linear-gradient(45deg,#ffb86b 0 4px,#d9934a 4px 8px);box-shadow:0 0 0 1px rgba(255,184,107,.5)}
+.ck-row[data-lo] .ck-bar{background:linear-gradient(90deg,#ffb86b 0 var(--lw,0),rgba(255,184,107,.45) var(--lw,0))}
+.ck-val{font-size:.95rem;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+.ck-proj .ck-val,.ck-proj .ck-name{color:#ffe2bf}
+.ck-proj .ck-yr{color:#ffb86b}
+.ck-scale{margin:.5rem .5rem 0;color:var(--muted);font-size:.82rem;max-width:none}
+.ck-detail{margin:.5rem 0 0;min-height:3.2em;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem;font-size:.92rem;line-height:1.45;color:var(--muted);max-width:none}
+.ck-detail b{color:var(--text)}
+.ck-detail .ck-dv{color:var(--accent);font-weight:700}
+.ck-detail .ck-dn{display:block;color:#c9d0db}
+@media (max-width:640px){
+  .ck-toggle{width:100%}
+  .ck-toggle button{flex:1 1 0;padding:.55rem .4rem;font-size:.82rem}
+  .ck-hit{grid-template-columns:1fr auto;grid-template-areas:"n v" "t t";gap:.25rem .6rem;padding:.38rem .35rem}
+  .ck-name{grid-area:n;font-size:.92rem}
+  .ck-val{grid-area:v;font-size:.9rem}
+  .ck-track{grid-area:t;height:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  .as-ph,.as-stack span,.ck-row,.ck-bar,.as-range::-webkit-slider-thumb{transition:none!important}
+}
+
+/* ==== v15.3.0 preview: swipe bubble at the photo 1–2 seam, lead-and-follow tug ==== */
+@media (max-width:640px){
+  .figs:not(.single){position:relative}
+  .figs .swipe-hint{position:absolute;left:var(--sh-x,70%);top:var(--sh-y,55%);right:auto;bottom:auto;z-index:2}
+  .figs .swipe-hint,.figs .swipe-hint .sh-bubble,.figs .swipe-hint .sh-lines{animation:none}
+}
+@media (max-width:640px) and (prefers-reduced-motion: no-preference){
+  .figs.sh-on:not(.swipe-used) .swipe-hint{animation:sh-lead 4.4s infinite}
+  .figs.sh-on:not(.swipe-used) .swipe-hint .sh-bubble{animation:sh-bob 2.2s ease-in-out infinite}
+  .figs.sh-on:not(.swipe-used) .swipe-hint .sh-lines{transform-origin:0 50%;animation:sh-trail2 4.4s infinite}
+  .figs.sh-on:not(.swipe-used) > figure{animation:sh-tug 4.4s infinite}
+}
+/* bubble leads: quick snap ~38px left, holds, eases back */
+@keyframes sh-lead{
+  0%,16%{transform:translateX(0);animation-timing-function:cubic-bezier(.55,0,.15,1)}
+  32%{transform:translateX(-38px)}
+  50%{transform:translateX(-38px);animation-timing-function:cubic-bezier(.45,0,.35,1)}
+  70%,100%{transform:translateX(0)}
+}
+/* photos follow a beat later, ~20px, softer */
+@keyframes sh-tug{
+  0%,22%{transform:translateX(0);animation-timing-function:cubic-bezier(.4,0,.25,1)}
+  44%{transform:translateX(-20px)}
+  54%{transform:translateX(-20px);animation-timing-function:cubic-bezier(.45,0,.35,1)}
+  78%,100%{transform:translateX(0)}
+}
+@keyframes sh-trail2{
+  0%,16%{transform:scaleX(.85);opacity:.7;animation-timing-function:cubic-bezier(.55,0,.15,1)}
+  28%{transform:scaleX(2.1);opacity:1}
+  40%{transform:scaleX(1);opacity:.8}
+  70%,100%{transform:scaleX(.85);opacity:.7}
+}
+
+
+#attention svg text.as-dim{opacity:0;transition:opacity .2s}
+@media (max-width:640px){
+  .as-chips{flex-wrap:nowrap;gap:.3rem}
+  .as-chip{flex:1 1 0;padding:.42rem .2rem;font-size:.8rem;text-align:center}
+}
+@media (min-width:641px){ .ck-hit{grid-template-columns:15.5rem 1fr 6.2rem} }
+
+
+@media (max-width:640px){ .att-scrub{padding:0 .25rem} }
+
+
+/* ==== v15.3.1 preview: swipe bubble near the photo's bottom edge by the 1–2 seam, brighter rim/glow/lines,
+   flies off ahead of the photos on swipe (JS sets translate/opacity), idle tug runs 3 cycles then rests ==== */
+@media (max-width:640px){
+  .figs .swipe-hint{width:54px;height:28px;will-change:translate,opacity}
+  .figs .swipe-hint .sh-bubble{
+    width:28px;height:28px;
+    -webkit-mask-image:none;mask-image:none;
+    background:
+      radial-gradient(circle at 34% 30%, rgba(255,255,255,.75) 0 6%, rgba(255,255,255,0) 20%),
+      radial-gradient(circle at 50% 50%, rgba(220,240,255,.10) 0 50%, rgba(160,212,255,.36) 70%, rgba(120,196,255,.9) 88%, rgba(205,234,255,1) 96%, rgba(205,234,255,1) 100%);
+    box-shadow:
+      0 0 0 1px rgba(8,24,52,.45),
+      0 0 5px 1px rgba(130,200,255,.95),
+      0 0 14px 4px rgba(70,160,255,.55),
+      inset 0 0 4px 1px rgba(200,232,255,.75);
+  }
+  .figs .swipe-hint .sh-lines{
+    left:33px;top:6px;width:21px;height:16px;
+    background:
+      linear-gradient(90deg, rgba(215,238,255,1), rgba(150,210,255,0)) 0 0 / 20px 2px no-repeat,
+      linear-gradient(90deg, rgba(215,238,255,.85), rgba(150,210,255,0)) 4px 7px / 14px 2px no-repeat,
+      linear-gradient(90deg, rgba(215,238,255,.95), rgba(150,210,255,0)) 1px 14px / 18px 2px no-repeat;
+    filter:drop-shadow(0 0 2px rgba(90,175,255,.95)) drop-shadow(0 1px 1px rgba(0,12,30,.55));
+  }
+  .figs.sh-gone .swipe-hint{opacity:0!important;visibility:hidden}
+}
+@media (max-width:640px) and (prefers-reduced-motion: no-preference){
+  .figs.sh-on:not(.swipe-used):not(.sh-done) .swipe-hint{animation:sh-lead 4.4s 3}
+  .figs.sh-on:not(.swipe-used):not(.sh-done) .swipe-hint .sh-bubble{animation:sh-bob 2.2s ease-in-out 6}
+  .figs.sh-on:not(.swipe-used):not(.sh-done) .swipe-hint .sh-lines{transform-origin:0 50%;animation:sh-trail2 4.4s 3}
+  .figs.sh-on:not(.swipe-used):not(.sh-done) > figure{animation:sh-tug 4.4s 3}
+  .figs.sh-done .swipe-hint,.figs.sh-done .swipe-hint .sh-bubble,.figs.sh-done .swipe-hint .sh-lines,.figs.sh-done > figure{animation:none}
+}
+
+/* v15.3.2: soft, slow, warm glow on related folded section buttons in Short */
+@keyframes sf-glow-pulse {
+  0%, 100% {
+    border-color: rgba(255, 184, 107, .55);
+    box-shadow: 0 0 0 0 rgba(255, 184, 107, 0), 0 0 10px rgba(255, 184, 107, .16);
+  }
+  50% {
+    border-color: rgba(255, 184, 107, .95);
+    box-shadow: 0 0 0 3px rgba(255, 184, 107, .14), 0 0 18px rgba(255, 184, 107, .36);
+  }
+}
+.sf-unfold.sf-suggest {
+  color: #ffd7a6;
+  border-color: rgba(255, 184, 107, .68);
+  background: rgba(255, 184, 107, .07);
+  animation: sf-glow-pulse 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-unfold.sf-suggest {
+    animation: none;
+    box-shadow: 0 0 10px rgba(255, 184, 107, .22);
+  }
+}
+/* v15.3.2: 3-bullet core list in Where he falls short (Short mode) */
+.sf-fold-sum.sf-core-list ul {
+  margin: .35rem 0 .45rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: .45rem;
+}
+.sf-fold-sum.sf-core-list li strong {
+  color: var(--text);
+}

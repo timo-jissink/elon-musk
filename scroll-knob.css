@@ -225,8 +225,7 @@
   .scroll-knob[data-bubble="d"].is-unfolding .sk-thumb .sk-flare-a{opacity:.5}
   .scroll-knob.is-held .sk-thumb,
   .scroll-knob.is-menu .sk-thumb,
-  .scroll-knob.is-folding .sk-thumb,
-  .scroll-knob.is-unfolding .sk-thumb{
+  .scroll-knob.is-unfolding .sk-thumb{ /* v15.3.1: not while folding shut, so a menu jump shrinks straight back to rest size */
     width:52px;height:52px;margin-top:-26px;right:.2rem;cursor:grabbing;
     box-shadow:
       0 0 0 var(--sk-rim-w) rgba(var(--sk-rim),.95),
@@ -240,7 +239,7 @@
 
   /* First-visit hint: slow breath on the bubble, small glow tip to its left. */
   .scroll-knob .sk-hint{
-    position:absolute;top:0;bottom:auto;right:3.6rem;margin:-.95rem 0 0;
+    position:absolute;top:0;bottom:auto;right:3.6rem;margin:-.3rem 0 0;
     height:1.9rem;display:flex;align-items:center;
     padding:.18rem .7rem .18rem 1.1rem;border-radius:999px;
     font-size:.74rem;font-weight:650;letter-spacing:.01em;white-space:nowrap;
@@ -321,3 +320,10 @@ html.sk-scrubbing{scroll-behavior:auto!important}
   .scroll-knob .sk-logo.is-pair{width:26px;height:16px}
   .sidenav.sk-side a .sk-logo.is-pair{width:32px;height:20px;flex-basis:32px}
   .sidenav.sk-side a .sk-logo{color:#d6e7ff}
+
+/* Round 50d/50e: knob always visible; rest bubble ~85% and nudged slightly right. Round 50e: scale from the right edge, so the large top-of-page bubble no longer runs off the right side of the screen */
+@media (max-width:900px){
+  .scroll-knob .sk-thumb{width:18.7px;height:18.7px;margin-top:-9.35px;right:.35rem;translate:2px 0;transform-origin:100% 50%}
+}
+/* Round 50n: sections folded in by Short are not listed */
+.scroll-knob .sk-icon.sk-off{display:none!important}

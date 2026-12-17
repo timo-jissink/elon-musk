@@ -76,7 +76,7 @@
     'the-boring-company': LOGOS.boring,
     'openai-and-xai': LOGOS.openai_xai,
     // Grok Bot: line drawing of its icon (rounded tile, round face, two eyes), same stroke style as the other marks
-    'grok-bot': `<g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12.2" r="5.4"/><path d="M10.1 10.9v1.9M13.9 10.9v1.9"/></g>`,
+    'grok-bot': `<g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.4"/><path d="M10.1 6.1v3.6M17.3 6.1v3.6"/></g>`,
     'paypal': LOGOS.paypal,
     'free-speech-vs-cancel-culture': LOGOS.x,
     'summary': GENERIC.summary,
@@ -140,10 +140,58 @@
   const rail = root.querySelector('.sk-rail');
   const thumb = root.querySelector('.sk-thumb');
   const hintEl = root.querySelector('.sk-hint');
+  // Round 50u: floating read-out pill shown while the knob is dragged
+  const NLK = (document.documentElement.lang || '').toLowerCase().startsWith('nl') || /\/nl(\/|$)/.test(location.pathname);
+  const pill = document.createElement('div');
+  pill.className = 'sk-pill'; pill.setAttribute('aria-hidden', 'true');
+  pill.innerHTML = '<span class="sk-pill-ch"></span>';
+  root.append(pill);
+  const pillCh = pill.querySelector('.sk-pill-ch');
+  const pillSecs = [...document.querySelectorAll('main section')];
+  const cleanTitle = sec => {
+    const a = document.querySelector('.sidenav a[href="#' + sec.id + '"], .navmenu a[href="#' + sec.id + '"]');
+    const src = (sec.id && a) || sec.querySelector('h2');
+    if (!src) return sec.id || '';
+    const c = src.cloneNode(true);
+    c.querySelectorAll('.rp-score, .rm-time').forEach(e => e.remove());
+    return c.textContent.trim().replace(/\s+/g, ' ').replace(/\s*·?\s*\+?\d+\s*min(uten)?( lezen| read)?\s*$/i, '');
+  };
+  let pillSec = null, lastTick = 0;
+  const pillUpdate = (p, allowTick) => {
+    const eye = scrollY + innerHeight * 0.67; // v15.3.1: a chapter is active once its heading crosses ~2/3 down the screen (pill label + haptic)
+    let cur = null;
+    for (const sec of pillSecs) {
+      if (!sec.getClientRects().length) continue;
+      if (sec.getBoundingClientRect().top + scrollY <= eye) cur = sec;
+    }
+    if (!cur) cur = pillSecs.find(x => x.getClientRects().length) || null;
+    if (cur !== pillSec) {
+      if (pillSec && allowTick) {
+        pill.classList.remove('sk-tick'); void pill.offsetWidth; pill.classList.add('sk-tick');
+        thumb.classList.remove('sk-tick'); void thumb.offsetWidth; thumb.classList.add('sk-tick');
+        const now = performance.now();
+        if (now - lastTick > 60) { lastTick = now; try { navigator.vibrate?.(4); } catch (_) {} } // once per chapter crossing
+      }
+      pillSec = cur;
+      pillCh.textContent = cur ? cleanTitle(cur) : '';
+    }
+    // place: left of the knob, vertically centred on it, clamped inside the viewport
+    const tr = thumb.getBoundingClientRect();
+    const pw = pill.offsetWidth, ph = pill.offsetHeight;
+    let left = tr.left - 12 - pw;
+    if (left < 8) left = 8;
+    let top = tr.top + tr.height / 2 - ph / 2;
+    top = Math.max(8, Math.min(innerHeight - ph - 8, top));
+    pill.style.transform = `translate3d(${Math.round(left)}px,${Math.round(top)}px,0)`;
+  };
 
   const titleOf = sec => {
     const a = document.querySelector('.sidenav a[href="#' + sec.id + '"], .navmenu a[href="#' + sec.id + '"]');
-    return ((a && a.textContent) || (sec.querySelector('h2') || {}).textContent || sec.id).trim();
+    const src = a || sec.querySelector('h2');
+    if (!src) return sec.id;
+    const c = src.cloneNode(true);
+    c.querySelectorAll('.rp-score, .rm-time').forEach(e => e.remove()); // Round 50s: no reading score in the menu labels
+    return c.textContent.trim().replace(/\s+/g, ' ');
   };
   const icons = sections.map(sec => {
     const a = document.createElement('a');
@@ -170,7 +218,7 @@
 
   let padTop = 0, padBot = 0, track = 1, docH = 1, viewH = 1, maxY = 1;
   const docEl = document.documentElement;
-  let pendingY = null, scrubRaf = 0;
+  let pendingY = null, scrubRaf = 0, glideT = 0;
   let dismissHint = () => {};
   let holding = false, menuOpen = false, holdTimer = 0, foldTimer = 0, moved = false, startY = 0, startX = 0;
 
@@ -184,7 +232,12 @@
     return ARC_X * (0.72 * circ + 0.28 * cos);
   };
 
+  // Round 50n: in Short, sections that are folded in (or not shown) are left out of the rail and the list, so the spacing stays even
+  const shown = it => { const s = it.sec; if (s.closest('.sf-cut')) return false; if (docEl.classList.contains('sf-short') && s.classList.contains('sf-fold') && !s.classList.contains('sf-open')) return false; return s.getClientRects().length > 0; };
+  const markShown = () => icons.forEach(it => it.el.classList.toggle('sk-off', !shown(it)));
   const layoutMap = () => {
+    markShown();
+    const railIcons = icons.filter(it => it.rail && shown(it));
     railIcons.forEach(it => {
       const top = it.sec.getBoundingClientRect().top + scrollY;
       it.t = Math.min(1, Math.max(0, top / docH));
@@ -203,14 +256,20 @@
     }
   };
 
+  // Round 50s: the tap menu is centred vertically in the space below the sticky top bar, with about 44px rows
+  // (less only when the list would not fit), the same in Short and Full.
   const layoutList = p => {
-    const n = icons.length, row = 34;
-    const cur = currentAt(p), ci = Math.max(0, icons.indexOf(cur));
-    const thumbY = padTop + p * track;
-    let start = thumbY - ci * row;
+    markShown();
+    const vis = icons.filter(shown);
+    const n = vis.length;
+    const tb = document.querySelector('.topbar');
+    const top = Math.max(padTop, (tb ? tb.getBoundingClientRect().bottom : 0) + 30);
+    const bottom = innerHeight - padBot - 14;
+    const row = n > 1 ? Math.max(30, Math.min(44, (bottom - top) / (n - 1))) : 44;
     const total = Math.max(0, (n - 1) * row);
-    start = Math.min(Math.max(start, padTop), Math.max(padTop, padTop + track - total));
-    icons.forEach((it, i) => { it.listY = start + i * row; });
+    const start = top + Math.max(0, (bottom - top - total) / 2);
+    icons.forEach(it => { it.listY = start; });
+    vis.forEach((it, i) => { it.listY = start + i * row; });
   };
 
   const measure = () => {
@@ -243,7 +302,9 @@
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
   let introEndY = 1;
   const introScale = () => {
-    if (holding || menuOpen) return 1;
+    // v15.3.1: also 1 while the tap menu unfolds (CSS holds 52px then). While it folds shut the CSS size is back to 22px,
+    // so the intro scale applies to 22px only; before, it scaled the 52px menu size and swelled to ~123px on menu jumps.
+    if (holding || menuOpen || root.classList.contains('is-unfolding')) return 1;
     const t = easeInOutCubic(Math.min(1, Math.max(0, scrollY / introEndY)));
     return 1 + (INTRO_SCALE - 1) * (1 - t);
   };
@@ -264,7 +325,7 @@
   };
   const currentAt = p => {
     let cur = railIcons[0] || icons[0];
-    for (const it of railIcons) if (p + 0.012 >= it.t) cur = it;
+    for (const it of railIcons) if (!it.el.classList.contains('sk-off') && p + 0.012 >= it.t) cur = it;
     return cur;
   };
 
@@ -292,7 +353,10 @@
   };
 
   let scrollRaf = 0;
+  // Round 50s: scrolling the page while the tap menu is open closes it
+  let menuScrollY = 0;
   const onScroll = () => {
+    if (menuOpen && Math.abs(scrollY - menuScrollY) > 24) closeMenu();
     if (holding || scrollRaf) return;
     scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; if (!holding) paint(progress()); });
   };
@@ -305,8 +369,8 @@
     if (fromIntro) thumb.style.transition = 'none';
     holding = on;
     docEl.classList.toggle('sk-scrubbing', on);
-    if (on) { closeMenu(true); measure(); rail.hidden = false; }
-    else { pendingY = null; }
+    if (on) { closeMenu(true); measure(); rail.hidden = false; pillSec = null; pill.classList.remove('sk-tick'); thumb.classList.remove('sk-tick'); pill.classList.add('is-on'); pillUpdate(progress(), false); }
+    else { pendingY = null; pill.classList.remove('is-on', 'sk-tick'); thumb.classList.remove('sk-tick'); }
     root.classList.toggle('is-held', on);
     if (fromIntro) requestAnimationFrame(() => { thumb.style.transition = ''; });
     if (!on && !menuOpen) {
@@ -336,7 +400,7 @@
     const thumbY = padTop + p * track;
     rail.hidden = false;
     layoutList(p);
-    menuOpen = true;
+    menuOpen = true; menuScrollY = scrollY;
     root.classList.add('is-menu', 'is-unfolding');
     root.classList.remove('is-folding');
     thumb.setAttribute('aria-expanded', 'true');
@@ -411,6 +475,9 @@
       st.opacity = '0.92';
     });
     root.classList.remove('is-menu', 'is-unfolding');
+    // v15.3.1: near the top the rest size is intro-scaled; snap 52px -> 22px x scale in one frame (no width transition
+    // under the scale, which briefly swelled the bubble to ~123px on menu jumps)
+    if (introScale() > 1.05) { thumb.style.transition = 'none'; placeThumb(progress()); void thumb.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { thumb.style.transition = ''; })); }
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         if (menuOpen || !root.classList.contains('is-folding')) return;
@@ -442,6 +509,7 @@
     const p = yToProgress(pendingY);
     scrollTo({ top: p * maxY, behavior: 'instant' });
     paint(p);
+    pillUpdate(p, true);
   };
   const scrub = clientY => {
     pendingY = clientY;
@@ -490,7 +558,12 @@
   addEventListener('pointerdown', e => { if (menuOpen && !root.contains(e.target)) closeMenu(); }, true);
 
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { measure(); if (menuOpen) layoutList(progress()); paint(progress()); }, { passive: true });
+  addEventListener('resize', () => {
+    const glide = docEl.classList.contains('sf-knob-glide') && !holding && !reduce;
+    if (glide) thumb.classList.add('sk-glide');
+    measure(); if (menuOpen) layoutList(progress()); paint(progress());
+    if (glide) { clearTimeout(glideT); glideT = setTimeout(() => thumb.classList.remove('sk-glide'), 400); }
+  }, { passive: true });
   addEventListener('load', () => { measure(); paint(progress()); });
   measure(); paint(progress());
 
@@ -517,5 +590,9 @@
     hintEl.hidden = false;
     root.classList.add('is-hint');
     hintTimer = setTimeout(dismissHint, 4000);
+    // Round 50b: also hide the hint for good after the first scroll.
+    const y0 = window.scrollY;
+    const onFirstScroll = () => { if (Math.abs(window.scrollY - y0) > 40) { dismissHint(); window.removeEventListener('scroll', onFirstScroll); } };
+    window.addEventListener('scroll', onFirstScroll, { passive: true });
   }
 })();
