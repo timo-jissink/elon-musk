@@ -170,7 +170,7 @@
         pill.classList.remove('sk-tick'); void pill.offsetWidth; pill.classList.add('sk-tick');
         thumb.classList.remove('sk-tick'); void thumb.offsetWidth; thumb.classList.add('sk-tick');
         const now = performance.now();
-        if (now - lastTick > 60) { lastTick = now; try { navigator.vibrate?.(4); } catch (_) {} } // once per chapter crossing
+        if (now - lastTick > 60) { lastTick = now; try { navigator.vibrate?.(7); } catch (_) {} } // once per chapter crossing
       }
       pillSec = cur;
       pillCh.textContent = cur ? cleanTitle(cur) : '';
