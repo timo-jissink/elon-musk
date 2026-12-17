@@ -25,33 +25,48 @@
   upd();
 })();
 
-// Round 50g preview: soft swipe-hint bubble on the bottom-right of the FIRST photo of each phone swipe row.
-// It lives inside that figure, so it scrolls away with the picture's corner when the reader swipes.
+// v15.3.0 preview: swipe-hint bubble sits near the seam between photo 1 and photo 2 (a little off-centre, ~60% down),
+// and while idle it tugs the row: the bubble shoots ~38px left with a quick snap, the photos trail a beat behind ~20px.
+// The idle hint runs only while the row is on screen, and stops for good on the first touch, pointerdown, wheel or swipe.
 (() => {
   const groups = [...document.querySelectorAll('.figs:not(.single)')].filter(g => g.querySelectorAll(':scope > figure').length > 1);
+  const phone = window.matchMedia('(max-width:640px)');
+  const place = (g, hint) => {
+    const f1 = g.querySelector(':scope > figure'), f2 = f1 && f1.nextElementSibling;
+    const img = f1 && f1.querySelector('img');
+    if (!f1 || !f2 || !img || !phone.matches) return;
+    const seam = (f1.offsetLeft + f1.offsetWidth + f2.offsetLeft) / 2;
+    const bw = hint.querySelector('.sh-bubble').offsetWidth || 27;
+    // off-centre: the bubble's centre sits ~7px left of the seam, so it reads as resting on photo 1 and reaching into photo 2
+    hint.style.setProperty('--sh-x', (seam - bw / 2 - 7).toFixed(1) + 'px');
+    hint.style.setProperty('--sh-y', (f1.offsetTop + img.offsetTop + img.offsetHeight * 0.6 - bw / 2).toFixed(1) + 'px');
+  };
   for (const g of groups) {
-    const fig = g.querySelector(':scope > figure');
-    const img = fig && fig.querySelector('img');
-    if (!img || fig.querySelector('.swipe-hint')) continue;
-    const wrap = document.createElement('span');
-    wrap.className = 'swipe-imgwrap';
-    img.before(wrap);
-    wrap.appendChild(img);
+    if (g.querySelector(':scope > .swipe-hint')) continue;
     const hint = document.createElement('span');
     hint.className = 'swipe-hint';
     hint.setAttribute('aria-hidden', 'true');
     hint.innerHTML = '<i class="sh-bubble"></i><i class="sh-lines"></i>';
-    wrap.appendChild(hint);
-  }
-})();
-
-// Round 50l preview: stop a row's idle hint animation once the reader has swiped that row.
-(() => {
-  const groups = [...document.querySelectorAll('.figs:not(.single)')].filter(g => g.querySelector('.swipe-hint'));
-  for (const g of groups) {
-    const onScroll = () => {
-      if (g.scrollLeft > 12) { g.classList.add('swipe-used'); g.removeEventListener('scroll', onScroll); }
+    g.appendChild(hint);
+    const doPlace = () => place(g, hint);
+    doPlace();
+    const img = g.querySelector(':scope > figure img');
+    if (img && !img.complete) img.addEventListener('load', doPlace, { once: true });
+    window.addEventListener('resize', doPlace, { passive: true });
+    window.addEventListener('load', doPlace);
+    const stop = () => {
+      if (g.classList.contains('swipe-used')) return;
+      g.classList.add('swipe-used'); g.classList.remove('sh-on');
+      ['touchstart', 'pointerdown', 'wheel'].forEach(t => g.removeEventListener(t, stop));
+      g.removeEventListener('scroll', onScroll);
+      if (io) io.disconnect();
     };
+    const onScroll = () => { if (g.scrollLeft > 2) stop(); };
+    ['touchstart', 'pointerdown', 'wheel'].forEach(t => g.addEventListener(t, stop, { passive: true }));
     g.addEventListener('scroll', onScroll, { passive: true });
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+      es.forEach(e => { if (!g.classList.contains('swipe-used')) g.classList.toggle('sh-on', e.intersectionRatio >= 0.6); });
+    }, { threshold: [0, 0.6] }) : null;
+    if (io) io.observe(g); else g.classList.add('sh-on');
   }
 })();
