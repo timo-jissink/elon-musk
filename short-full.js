@@ -17,8 +17,8 @@
     'attention': '.chart-legend, figure.chart-fig > figcaption',
     'one-trait-two-sides': ':scope > .sf-traits, .trait-intro',
     'tesla-and-the-ev-push': ':scope > p.impact, :scope > p.why-echo',
-    'spacex': ':scope > p.impact, :scope > p.why-echo, :scope > .table-wrap, :scope > h3, :scope > dl.rows, :scope > aside.calc-note, :scope > p.caption',
-    'starlink': ':scope > p.impact, :scope > p:not(.inshort), :scope > aside, :scope > h4, :scope > .voices'
+    'spacex': ':scope > p.impact, :scope > p.why-echo, :scope > .table-wrap, :scope > h3, :scope > dl.rows, :scope > aside.calc-note, :scope > p.caption, .ck-row[data-k="xl18"], details.chart-data',
+    'starlink': ':scope > p.impact, :scope > p:not(.inshort), :scope > aside, :scope > h3, :scope > h3 ~ :not(details.sources)'
   };
   const cut = el => el.classList.add('sf-cut');
   Object.entries(CUT).forEach(([id, sel]) => { const s = document.getElementById(id); if (s) s.querySelectorAll(sel).forEach(cut); });
@@ -126,10 +126,41 @@
     const t = document.getElementById(a.getAttribute('href').slice(1)); const li = a.closest('li') || a;
     li.classList.toggle('sf-menu-off', mode === 'short' && !!t && (isClosed(t) || !!t.closest('.sf-cut')));
   });
+  const RELATED = {
+    'attention': ['the-human-side', 'where-he-falls-short'],
+    'one-trait-two-sides': ['the-human-side', 'where-he-falls-short'],
+    'tesla-and-the-ev-push': ['energy', 'where-he-falls-short'],
+    'spacex': ['energy', 'neuralink'],
+    'starlink': ['contested-stories', 'energy'],
+    'energy': ['the-boring-company', 'openai-and-xai'],
+    'neuralink': ['openai-and-xai', 'the-boring-company'],
+    'the-boring-company': ['energy', 'neuralink'],
+    'openai-and-xai': ['neuralink', 'free-speech-vs-cancel-culture'],
+    'the-human-side': ['contested-stories', 'free-speech-vs-cancel-culture'],
+    'contested-stories': ['free-speech-vs-cancel-culture', 'where-he-falls-short'],
+    'free-speech-vs-cancel-culture': ['contested-stories', 'where-he-falls-short'],
+    'where-he-falls-short': ['contested-stories', 'free-speech-vs-cancel-culture']
+  };
+  const suggestRelated = fromId => {
+    if (mode !== 'short' || !fromId) return;
+    (RELATED[fromId] || []).forEach(id => {
+      const sec = document.getElementById(id);
+      if (isClosed(sec)) {
+        const btn = sec.querySelector(':scope > .sf-unfold');
+        if (btn) btn.classList.add('sf-suggest');
+      }
+    });
+  };
+  const clearSuggestions = () => document.querySelectorAll('.sf-unfold.sf-suggest').forEach(b => b.classList.remove('sf-suggest'));
   const setFold = (s, open, quiet) => {
     s.classList.toggle('sf-open', open);
     const b = s.querySelector(':scope > .sf-unfold');
-    if (b) { b.setAttribute('aria-expanded', String(open)); b.querySelector('.sf-unfold-t').textContent = open ? L.close : L.open; }
+    if (b) {
+      b.setAttribute('aria-expanded', String(open));
+      b.querySelector('.sf-unfold-t').textContent = open ? L.close : L.open;
+      if (open) b.classList.remove('sf-suggest');
+    }
+    if (open && !quiet) suggestRelated(s.id);
     if (!quiet) { refreshMenu(); paintMeter(); dispatchEvent(new Event('resize')); }
   };
   // Round 50u: open/close a folded Short section with a smooth height + opacity glide, keeping the heading in place
@@ -246,6 +277,7 @@
       root.classList.add('sf-knob-glide');
       clearTimeout(setMode.gt); setMode.gt = setTimeout(() => root.classList.remove('sf-knob-glide'), 420);
     }
+    if (mode !== 'short') clearSuggestions();
     paintMeter();
     dispatchEvent(new Event('resize'));
   };
@@ -280,20 +312,13 @@
     else if (t.closest('.sf-cut')) { e.preventDefault(); e.stopPropagation(); goFull(t, hash); }
   }, true);
 
-  // gradual opening in Short, only for folds that stay in Short, only below the reader
+  // v15.3.2: no silent auto-open; opening a fold in Short softly glows related folded sections
   folds.forEach(f => {
     f.querySelector(':scope > summary').addEventListener('click', () => {
       if (mode !== 'short' || f.open) return;
-      const gain = 1 + Math.floor(((+f.dataset.weight || 1) - 1) / 2);
+      const sec = f.closest('main section');
       setTimeout(() => {
-        points += gain; let n = 0;
-        while (points >= nextAt) {
-          nextAt += 2 + opened;
-          const below = live().find(g => g !== f && !g.open && g.getBoundingClientRect().top > innerHeight * 0.6);
-          if (!below) break;
-          openSlow(below); opened++; n++;
-        }
-        if (n) say(n === 1 ? L.one : L.many(n));
+        if (sec) suggestRelated(sec.id);
         paintMeter();
       }, 0);
     });
@@ -415,7 +440,7 @@
       // a folded section in Short is scored on its full content (what opening it shows)
       const w = (mode === 'short' && folded) ? wordsShown(s) + [...s.children].filter(c => getComputedStyle(c).display === 'none' && !c.classList.contains('sf-unfold') && !c.classList.contains('fig-progress')).reduce((a, c) => a + wordsAll(c), 0) : wordsShown(s);
       const L0 = w / WPM, n = score(L0, s, rate);
-      setLab(h, n);
+      const old = h.querySelector(':scope > .rm-time.rp-score'); if (old) old.remove();
       table.push([k, mode, w, +L0.toFixed(1), ...rate, +posOf(s).toFixed(2), n]);
     });
     folds.forEach(d => {

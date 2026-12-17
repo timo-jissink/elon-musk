@@ -144,9 +144,9 @@
   const NLK = (document.documentElement.lang || '').toLowerCase().startsWith('nl') || /\/nl(\/|$)/.test(location.pathname);
   const pill = document.createElement('div');
   pill.className = 'sk-pill'; pill.setAttribute('aria-hidden', 'true');
-  pill.innerHTML = '<span class="sk-pill-ch"></span><span class="sk-pill-min"></span>';
+  pill.innerHTML = '<span class="sk-pill-ch"></span>';
   root.append(pill);
-  const pillCh = pill.querySelector('.sk-pill-ch'), pillMin = pill.querySelector('.sk-pill-min');
+  const pillCh = pill.querySelector('.sk-pill-ch');
   const pillSecs = [...document.querySelectorAll('main section')];
   const cleanTitle = sec => {
     const a = document.querySelector('.sidenav a[href="#' + sec.id + '"], .navmenu a[href="#' + sec.id + '"]');
@@ -155,11 +155,6 @@
     const c = src.cloneNode(true);
     c.querySelectorAll('.rp-score, .rm-time').forEach(e => e.remove());
     return c.textContent.trim().replace(/\s+/g, ' ').replace(/\s*·?\s*\+?\d+\s*min(uten)?( lezen| read)?\s*$/i, '');
-  };
-  const totalMins = () => {
-    const el = document.querySelector(document.documentElement.classList.contains('sf-short') ? '.rs-short' : '.rs-full');
-    const m = el && el.textContent.match(/\d+/);
-    return m ? +m[0] : 0;
   };
   let pillSec = null, lastTick = 0;
   const pillUpdate = (p, allowTick) => {
@@ -180,9 +175,6 @@
       pillSec = cur;
       pillCh.textContent = cur ? cleanTitle(cur) : '';
     }
-    const total = totalMins();
-    const rest = scrollY >= maxY - 24 ? 0 : Math.max(1, Math.round(total * (1 - p)));
-    pillMin.textContent = rest === 0 ? (NLK ? 'Onderaan' : 'At the end') : (NLK ? '~' + rest + ' min te gaan' : '~' + rest + ' min left');
     // place: left of the knob, vertically centred on it, clamped inside the viewport
     const tr = thumb.getBoundingClientRect();
     const pw = pill.offsetWidth, ph = pill.offsetHeight;
