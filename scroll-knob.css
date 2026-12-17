@@ -225,8 +225,7 @@
   .scroll-knob[data-bubble="d"].is-unfolding .sk-thumb .sk-flare-a{opacity:.5}
   .scroll-knob.is-held .sk-thumb,
   .scroll-knob.is-menu .sk-thumb,
-  .scroll-knob.is-folding .sk-thumb,
-  .scroll-knob.is-unfolding .sk-thumb{
+  .scroll-knob.is-unfolding .sk-thumb{ /* v15.3.1: not while folding shut, so a menu jump shrinks straight back to rest size */
     width:52px;height:52px;margin-top:-26px;right:.2rem;cursor:grabbing;
     box-shadow:
       0 0 0 var(--sk-rim-w) rgba(var(--sk-rim),.95),

@@ -163,7 +163,7 @@
   };
   let pillSec = null, lastTick = 0;
   const pillUpdate = (p, allowTick) => {
-    const eye = scrollY + ((document.querySelector('.topbar') || {}).getBoundingClientRect?.().bottom || 80) + 12;
+    const eye = scrollY + innerHeight * 0.67; // v15.3.1: a chapter is active once its heading crosses ~2/3 down the screen (pill label + haptic)
     let cur = null;
     for (const sec of pillSecs) {
       if (!sec.getClientRects().length) continue;
@@ -175,7 +175,7 @@
         pill.classList.remove('sk-tick'); void pill.offsetWidth; pill.classList.add('sk-tick');
         thumb.classList.remove('sk-tick'); void thumb.offsetWidth; thumb.classList.add('sk-tick');
         const now = performance.now();
-        if (now - lastTick > 60) { lastTick = now; try { navigator.vibrate?.(8); } catch (_) {} } // once per chapter crossing
+        if (now - lastTick > 60) { lastTick = now; try { navigator.vibrate?.(4); } catch (_) {} } // once per chapter crossing
       }
       pillSec = cur;
       pillCh.textContent = cur ? cleanTitle(cur) : '';
@@ -310,7 +310,9 @@
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
   let introEndY = 1;
   const introScale = () => {
-    if (holding || menuOpen) return 1;
+    // v15.3.1: also 1 while the tap menu unfolds (CSS holds 52px then). While it folds shut the CSS size is back to 22px,
+    // so the intro scale applies to 22px only; before, it scaled the 52px menu size and swelled to ~123px on menu jumps.
+    if (holding || menuOpen || root.classList.contains('is-unfolding')) return 1;
     const t = easeInOutCubic(Math.min(1, Math.max(0, scrollY / introEndY)));
     return 1 + (INTRO_SCALE - 1) * (1 - t);
   };
@@ -481,6 +483,9 @@
       st.opacity = '0.92';
     });
     root.classList.remove('is-menu', 'is-unfolding');
+    // v15.3.1: near the top the rest size is intro-scaled; snap 52px -> 22px x scale in one frame (no width transition
+    // under the scale, which briefly swelled the bubble to ~123px on menu jumps)
+    if (introScale() > 1.05) { thumb.style.transition = 'none'; placeThumb(progress()); void thumb.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { thumb.style.transition = ''; })); }
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         if (menuOpen || !root.classList.contains('is-folding')) return;

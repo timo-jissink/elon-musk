@@ -29,7 +29,9 @@
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sf-unfold'; b.setAttribute('aria-expanded', 'false');
     b.innerHTML = '<span class="sf-unfold-t"></span>'; // Round 50q: no reading time on the fold button; it stays beside the heading
-    if (h) h.after(b); else s.prepend(b);
+    // v15.3.1: heading, then the summary line, then the Open section button
+    const sum = h && h.nextElementSibling && h.nextElementSibling.classList.contains('sf-fold-sum') ? h.nextElementSibling : null;
+    if (sum) sum.after(b); else if (h) h.after(b); else s.prepend(b);
   });
   // Round 50s: the fold summaries are written into each folded section in the HTML ("The rest, in short" is gone)
   foldSecs.forEach(s => {

@@ -931,7 +931,7 @@ html.sf-short #scorecard > .sf-score-full{display:none}
 .sf-score-a{font-weight:700}
 .sf-score-more{margin:.4rem 0 0}
 /* Round 50p: felt reading score on section headings, same small style as the fold labels */
-h2 > .rp-score{font-size:.5em;letter-spacing:0;vertical-align:middle;margin-left:.45rem;white-space:nowrap}
+h2 > .rp-score{font-size:.5em;letter-spacing:0;vertical-align:middle;margin-left:0;white-space:nowrap} /* v15.3.1: the space before it is the gap, so a wrapped badge sits flush left */
 section.grokbot h2 > .rp-score{font-size:.5em}
 
 /* ---- Round 50q preview ---- */
@@ -1181,3 +1181,37 @@ html.sf-short section.sf-fold.sf-open > .sf-foldback{display:inline-flex;align-i
 
 @media (max-width:640px){ .att-scrub{padding:0 .25rem} }
 
+
+/* ==== v15.3.1 preview: swipe bubble near the photo's bottom edge by the 1–2 seam, brighter rim/glow/lines,
+   flies off ahead of the photos on swipe (JS sets translate/opacity), idle tug runs 3 cycles then rests ==== */
+@media (max-width:640px){
+  .figs .swipe-hint{width:54px;height:28px;will-change:translate,opacity}
+  .figs .swipe-hint .sh-bubble{
+    width:28px;height:28px;
+    -webkit-mask-image:none;mask-image:none;
+    background:
+      radial-gradient(circle at 34% 30%, rgba(255,255,255,.75) 0 6%, rgba(255,255,255,0) 20%),
+      radial-gradient(circle at 50% 50%, rgba(220,240,255,.10) 0 50%, rgba(160,212,255,.36) 70%, rgba(120,196,255,.9) 88%, rgba(205,234,255,1) 96%, rgba(205,234,255,1) 100%);
+    box-shadow:
+      0 0 0 1px rgba(8,24,52,.45),
+      0 0 5px 1px rgba(130,200,255,.95),
+      0 0 14px 4px rgba(70,160,255,.55),
+      inset 0 0 4px 1px rgba(200,232,255,.75);
+  }
+  .figs .swipe-hint .sh-lines{
+    left:33px;top:6px;width:21px;height:16px;
+    background:
+      linear-gradient(90deg, rgba(215,238,255,1), rgba(150,210,255,0)) 0 0 / 20px 2px no-repeat,
+      linear-gradient(90deg, rgba(215,238,255,.85), rgba(150,210,255,0)) 4px 7px / 14px 2px no-repeat,
+      linear-gradient(90deg, rgba(215,238,255,.95), rgba(150,210,255,0)) 1px 14px / 18px 2px no-repeat;
+    filter:drop-shadow(0 0 2px rgba(90,175,255,.95)) drop-shadow(0 1px 1px rgba(0,12,30,.55));
+  }
+  .figs.sh-gone .swipe-hint{opacity:0!important;visibility:hidden}
+}
+@media (max-width:640px) and (prefers-reduced-motion: no-preference){
+  .figs.sh-on:not(.swipe-used):not(.sh-done) .swipe-hint{animation:sh-lead 4.4s 3}
+  .figs.sh-on:not(.swipe-used):not(.sh-done) .swipe-hint .sh-bubble{animation:sh-bob 2.2s ease-in-out 6}
+  .figs.sh-on:not(.swipe-used):not(.sh-done) .swipe-hint .sh-lines{transform-origin:0 50%;animation:sh-trail2 4.4s 3}
+  .figs.sh-on:not(.swipe-used):not(.sh-done) > figure{animation:sh-tug 4.4s 3}
+  .figs.sh-done .swipe-hint,.figs.sh-done .swipe-hint .sh-bubble,.figs.sh-done .swipe-hint .sh-lines,.figs.sh-done > figure{animation:none}
+}
