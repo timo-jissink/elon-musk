@@ -28,9 +28,19 @@
     const h = s.querySelector(':scope > h2');
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sf-unfold'; b.setAttribute('aria-expanded', 'false');
-    b.innerHTML = '<span class="sf-unfold-t"></span> <span class="rm-time"></span>';
-    b.querySelector('.rm-time').textContent = L.read(mins(words(s)));
+    b.innerHTML = '<span class="sf-unfold-t"></span>'; // Round 50q: no reading time on the fold button; it stays beside the heading
     if (h) h.after(b); else s.prepend(b);
+  });
+  // Round 50q: each folded section shows its one-line summary from "The rest, in short" under its heading
+  foldSecs.forEach(s => {
+    if (s.querySelector(':scope > .sf-fold-sum')) return;
+    const li = [...document.querySelectorAll('#the-rest-in-short .sf-rest-list > li')].find(l => l.querySelector('a[href="#' + s.id + '"]'));
+    if (!li) return;
+    const c = li.cloneNode(true);
+    c.querySelectorAll('a.sf-full-link, :scope > strong').forEach(e => e.remove());
+    const d = document.createElement('div'); d.className = 'sf-fold-sum sf-only';
+    while (c.firstChild) d.append(c.firstChild);
+    const b = s.querySelector(':scope > .sf-unfold'); (b || s.querySelector(':scope > h2')).after(d);
   });
   const isClosed = s => !!s && s.classList.contains('sf-fold') && !s.classList.contains('sf-open');
   // personal note: label, title, caption, "Where I stand", "The bottom line"
@@ -280,8 +290,8 @@
     'personal-note': [3, 2, 1, 2], 'sources': [1, 1, 2, 1], 'image-credits': [1, 1, 1, 1]
   };
   const allSecs = [...document.querySelectorAll('main section')].filter(s => s.id !== 'the-rest-in-short' || true);
-  const wordsShown = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n, c = 0; while ((n = w.nextNode())) { let ok = true; for (let a = n.parentElement; a && a !== root.parentElement; a = a.parentElement) { if (getComputedStyle(a).display === 'none' || a.tagName === 'SCRIPT') { ok = false; break; } } if (ok) c += (n.textContent.match(/\S+/g) || []).length; } return c; };
-  const wordsAll = root => (root.textContent.match(/\S+/g) || []).length;
+  const wordsShown = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n, c = 0; while ((n = w.nextNode())) { let ok = true; for (let a = n.parentElement; a && a !== root.parentElement; a = a.parentElement) { if (getComputedStyle(a).display === 'none' || a.tagName === 'SCRIPT' || a.classList.contains('sf-fold-sum')) { ok = false; break; } } if (ok) c += (n.textContent.match(/\S+/g) || []).length; } return c; };
+  const wordsAll = root => { const c = root.cloneNode(true); c.querySelectorAll('.sf-fold-sum').forEach(e => e.remove()); return (c.textContent.match(/\S+/g) || []).length; };
   const keyOf = s => s.id || 'kf';
   const posOf = s => { const list = allSecs.filter(x => x.offsetParent || x.classList.contains('sf-fold')); const i = list.indexOf(s); return list.length > 1 && i >= 0 ? i / (list.length - 1) : 0; };
   const factor = (s, rate) => { const [r, it, d, v] = rate; const p = posOf(s); return (1 + 0.05 * (2 - r)) * (1 + 0.05 * (2 - it)) * (1 + 0.05 * (d - 2)) * (1 - 0.05 * (v - 2)) * (1 + 0.10 * p); };
@@ -294,12 +304,14 @@
     allSecs.forEach(s => {
       const k = keyOf(s), rate = RATE[k]; if (!rate) return;
       const h = s.querySelector(':scope > h2'); if (!h) return;
+      if (k === 'sources' || k === 'image-credits') return; // Round 50q: reference lists carry no reading score
       const folded = s.classList.contains('sf-fold');
       // a folded section in Short is scored on its full content (what opening it shows)
       const w = (mode === 'short' && folded) ? wordsShown(s) + [...s.children].filter(c => getComputedStyle(c).display === 'none' && !c.classList.contains('sf-unfold') && !c.classList.contains('fig-progress')).reduce((a, c) => a + wordsAll(c), 0) : wordsShown(s);
       const L0 = w / WPM, n = score(L0, s, rate);
       setLab(h, n);
-      const btn = s.querySelector(':scope > .sf-unfold .rm-time'); if (btn) btn.textContent = lab(n);
+      // Round 50q: the "Open section" links in "The rest, in short" use the same number as the heading
+      document.querySelectorAll('#the-rest-in-short a.sf-full-link[href="#' + s.id + '"] .rm-time').forEach(t => { t.textContent = n + ' min'; });
       table.push([k, mode, w, +L0.toFixed(1), ...rate, +posOf(s).toFixed(2), n]);
     });
     folds.forEach(d => {

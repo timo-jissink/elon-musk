@@ -933,3 +933,15 @@ html.sf-short #scorecard > .sf-score-full{display:none}
 /* Round 50p: felt reading score on section headings, same small style as the fold labels */
 h2 > .rp-score{font-size:.5em;letter-spacing:0;vertical-align:middle;margin-left:.45rem;white-space:nowrap}
 section.grokbot h2 > .rp-score{font-size:.5em}
+
+/* ---- Round 50q preview ---- */
+/* Short, desktop: the Short quote in Why he does it sits in the same right column as the other side quotes (the box has no right padding of its own) */
+@media (min-width:1200px){ html.sf-short #why-he-does-it{max-width:none;padding-right:calc(var(--gutter) + var(--gap2))} }
+/* Short: each folded section shows its summary from "The rest, in short" under its heading */
+html.sf-short section.sf-fold:not(.sf-open) > .sf-fold-sum.sf-only{display:block!important}
+html.sf-short section.sf-fold.sf-open > .sf-fold-sum{display:none!important}
+.sf-fold-sum{color:#c9cfda;margin:.1rem 0 .2rem;line-height:1.5;max-width:var(--measure)}
+.sf-fold-sum ul{margin:.3rem 0 0;padding-left:1.1rem;display:grid;gap:.25rem}
+/* Short: one self-critical quote in "The rest, in short" */
+.sf-rest-quote{margin:1rem 0 .8rem}
+.sf-rest-quote p{font-size:1.15rem}
