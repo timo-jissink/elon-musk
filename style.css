@@ -948,7 +948,6 @@ html.sf-short section.sf-fold.sf-open > .sf-fold-sum{display:none!important}
 
 /* ---- Round 50r preview ---- */
 /* Swipe bubble: the 3 trailing speed-line stripes are removed; the clean bubble keeps its look, size, spot and slow-then-fast leftward motion */
-.swipe-hint .sh-lines{display:none!important}
 /* Phone scroll knob at the top: the preview bar's bottom line showed through the see-through bubble; stop that line before the knob */
 @media (max-width:640px){
   #preview-bar{border-bottom-color:transparent!important}
@@ -957,3 +956,64 @@ html.sf-short section.sf-fold.sf-open > .sf-fold-sum{display:none!important}
 /* Short: entries in "The rest, in short" whose section is open are hidden; the section itself hides when all are open */
 html.sf-short #the-rest-in-short .sf-rest-gone{display:none!important}
 html.sf-short #the-rest-in-short.sf-rest-empty{display:none!important}
+
+/* ---- Round 50s preview ---- */
+/* Swipe bubble: the 3 trailing speed-line stripes are back (the 50r removal is undone above) */
+/* Phone scroll knob: the grey pill under the bubble was the Short fold-progress meter (.sf-meter); the grey line beside it is the
+   right border of the boxed content (What stands out box, chart figures, cards, folds) running through the knob column */
+.sf-meter{display:none!important}
+@media (max-width:900px){
+  .keyfindings,.chart-fig,details.more,.rows > .row,section.personal{border-right-color:transparent}
+}
+/* Short: the self-critical quote sits under the folded Contested stories summary; hidden once that section is open, and in Full */
+.sf-fold-quote{display:none}
+html.sf-short section.sf-fold:not(.sf-open) > .sf-fold-quote{display:block!important;margin:.7rem 0 .2rem;max-width:var(--measure)}
+.sf-fold-quote p{font-size:1.1rem}
+/* Opening quotes in both Short and Full; on desktop in the right column, like the other side quotes */
+@media (min-width:1200px){
+  #why-he-does-it{max-width:none;padding-right:calc(var(--gutter) + var(--gap2))}
+  .keyfindings{position:relative}
+  .sf-kf-quote{float:right;clear:right;width:15rem;margin:.4rem 0 1rem 1.6rem!important;max-width:none;border-left:3px solid var(--accent2);padding:.2rem 0 .2rem 1rem}
+  .sf-kf-quote p{font-size:1.15rem}
+}
+/* Side quotes also show on phones and tablets in Full, as they do in Short */
+@media (max-width:1199px){ .pullquote.pq-side{display:block} }
+/* Personal note in Short: Timo's photo back, a bit smaller */
+html.sf-short #personal-note > .figs.single{max-width:26rem}
+@media (max-width:640px){ html.sf-short #personal-note > .figs.single{max-width:15rem;margin-left:auto;margin-right:auto} }
+/* Made with Grok Bot: code-drawn flow diagram */
+.gb-flow{margin:1.4rem 0 1.2rem;max-width:none}
+.gb-flow svg{display:block;width:100%;height:auto;max-width:46rem}
+.gb-flow .gb-h{font:700 19px var(--font)}
+.gb-flow .gb-t{font:400 15px var(--font);fill:#c9cfda}
+.gb-flow .gb-s{font:400 14px var(--font);fill:#9aa3b2}
+.gb-flow figcaption{color:var(--muted);font-size:.92rem;margin-top:.5rem}
+.gb-flow-m{display:none}
+@media (max-width:640px){
+  .gb-flow svg{display:none}
+  .gb-flow-m{display:grid;gap:0;list-style:none;margin:0;padding:0}
+  .gb-flow-m li{position:relative;background:#171b22;border:1px solid #2c3442;border-radius:14px;padding:.7rem .95rem;margin:0 0 1.5rem;display:grid;gap:.15rem}
+  .gb-flow-m li:last-child{margin-bottom:0}
+  .gb-flow-m li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-1.5rem;width:2px;height:1.5rem;background:linear-gradient(#7cc4ff,#7cc4ff 60%,transparent 60%);opacity:.8}
+  .gb-flow-m strong{font-size:1.05rem}
+  .gb-flow-m span{color:#c9cfda;font-size:.95rem}
+  .gb-flow-m span::before{content:"· ";color:var(--muted)}
+  .gb-flow-m .gbm-bot{border-left:3px solid var(--accent)}
+  .gb-flow-m .gbm-bot strong{color:var(--accent)}
+  .gb-flow-m .gbm-me{background:#1a1610;border-color:#3a2f1f;border-left:3px solid var(--accent2)}
+  .gb-flow-m .gbm-me strong{color:var(--accent2)}
+  .gb-flow-m .gbm-rounds{background:#121a26;border-color:rgba(124,196,255,.6);border-radius:999px;text-align:center;margin-left:1.5rem;margin-right:1.5rem}
+  .gb-flow-m .gbm-site{border-top:4px solid var(--accent)}
+  .gb-flow-m .gbm-site strong{color:#fff}
+}
+/* SpaceX in Short on desktop: the first-principles quote moves into the left column under the Flight 15 line, so no empty gap beside it */
+@media (min-width:1200px){
+  html.sf-short #spacex > .pullquote.pq-side{float:none;clear:both;width:auto;max-width:var(--measure);margin:1.2rem 0}
+}
+/* Full: the Why-he-does-it quote now sits right after the heading, so on desktop it lands in the right column beside the text */
+#contested-stories > .sf-fold-quote{display:none}
+html.sf-short section.sf-fold:not(.sf-open) > .sf-fold-quote.pullquote{display:block!important}
+/* Desktop: "What stands out" is a flex column, so its quote is placed in the right margin beside the box */
+@media (min-width:1200px){
+  .sf-kf-quote{position:absolute;left:calc(100% + 1.2rem);right:0;top:3.4rem;float:none;width:12.5rem!important;right:auto;margin:0!important}
+}

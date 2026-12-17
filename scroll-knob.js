@@ -143,7 +143,11 @@
 
   const titleOf = sec => {
     const a = document.querySelector('.sidenav a[href="#' + sec.id + '"], .navmenu a[href="#' + sec.id + '"]');
-    return ((a && a.textContent) || (sec.querySelector('h2') || {}).textContent || sec.id).trim();
+    const src = a || sec.querySelector('h2');
+    if (!src) return sec.id;
+    const c = src.cloneNode(true);
+    c.querySelectorAll('.rp-score, .rm-time').forEach(e => e.remove()); // Round 50s: no reading score in the menu labels
+    return c.textContent.trim().replace(/\s+/g, ' ');
   };
   const icons = sections.map(sec => {
     const a = document.createElement('a');
@@ -208,15 +212,18 @@
     }
   };
 
+  // Round 50s: the tap menu is centred vertically in the space below the sticky top bar, with about 44px rows
+  // (less only when the list would not fit), the same in Short and Full.
   const layoutList = p => {
     markShown();
     const vis = icons.filter(shown);
-    const n = vis.length, row = 34;
-    const cur = currentAt(p), ci = Math.max(0, vis.indexOf(cur));
-    const thumbY = padTop + p * track;
-    let start = thumbY - ci * row;
+    const n = vis.length;
+    const tb = document.querySelector('.topbar');
+    const top = Math.max(padTop, (tb ? tb.getBoundingClientRect().bottom : 0) + 30);
+    const bottom = innerHeight - padBot - 14;
+    const row = n > 1 ? Math.max(30, Math.min(44, (bottom - top) / (n - 1))) : 44;
     const total = Math.max(0, (n - 1) * row);
-    start = Math.min(Math.max(start, padTop), Math.max(padTop, padTop + track - total));
+    const start = top + Math.max(0, (bottom - top - total) / 2);
     icons.forEach(it => { it.listY = start; });
     vis.forEach((it, i) => { it.listY = start + i * row; });
   };
@@ -300,7 +307,10 @@
   };
 
   let scrollRaf = 0;
+  // Round 50s: scrolling the page while the tap menu is open closes it
+  let menuScrollY = 0;
   const onScroll = () => {
+    if (menuOpen && Math.abs(scrollY - menuScrollY) > 24) closeMenu();
     if (holding || scrollRaf) return;
     scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; if (!holding) paint(progress()); });
   };
@@ -344,7 +354,7 @@
     const thumbY = padTop + p * track;
     rail.hidden = false;
     layoutList(p);
-    menuOpen = true;
+    menuOpen = true; menuScrollY = scrollY;
     root.classList.add('is-menu', 'is-unfolding');
     root.classList.remove('is-folding');
     thumb.setAttribute('aria-expanded', 'true');

@@ -11,13 +11,13 @@
   const mins = n => Math.max(1, Math.ceil(n / WPM));
 
   // ---- Round 50n: Short = the same page, with some sections folded in (not removed) ----
-  const FOLD = ['energy', 'neuralink', 'the-boring-company', 'openai-and-xai', 'grok-bot', 'the-human-side', 'contested-stories', 'free-speech-vs-cancel-culture', 'where-he-falls-short'];
+  const FOLD = ['energy', 'neuralink', 'the-boring-company', 'openai-and-xai', 'the-human-side', 'contested-stories', 'free-speech-vs-cancel-culture', 'where-he-falls-short'];
   // text-only extras that Short leaves out in the sections it keeps open; photos, charts, quotes and folds stay
   const CUT = {
     'attention': '.chart-legend, figure.chart-fig > figcaption',
     'one-trait-two-sides': ':scope > .sf-traits, .trait-intro',
     'tesla-and-the-ev-push': ':scope > p.impact, :scope > p.why-echo',
-    'spacex': ':scope > p.impact, :scope > p.why-echo, :scope > p:not(.inshort):not(.sf-only), :scope > aside, :scope > .table-wrap, :scope > h3, :scope > dl.rows',
+    'spacex': ':scope > p.impact, :scope > p.why-echo, :scope > .table-wrap, :scope > h3, :scope > dl.rows, :scope > aside.calc-note, :scope > p.caption',
     'starlink': ':scope > p.impact, :scope > p:not(.inshort), :scope > aside, :scope > h4, :scope > .voices'
   };
   const cut = el => el.classList.add('sf-cut');
@@ -31,25 +31,15 @@
     b.innerHTML = '<span class="sf-unfold-t"></span>'; // Round 50q: no reading time on the fold button; it stays beside the heading
     if (h) h.after(b); else s.prepend(b);
   });
-  // Round 50q: each folded section shows its one-line summary from "The rest, in short" under its heading
-  foldSecs.forEach(s => {
-    if (s.querySelector(':scope > .sf-fold-sum')) return;
-    const li = [...document.querySelectorAll('#the-rest-in-short .sf-rest-list > li')].find(l => l.querySelector('a[href="#' + s.id + '"]'));
-    if (!li) return;
-    const c = li.cloneNode(true);
-    c.querySelectorAll('a.sf-full-link, :scope > strong').forEach(e => e.remove());
-    const d = document.createElement('div'); d.className = 'sf-fold-sum sf-only';
-    while (c.firstChild) d.append(c.firstChild);
-    const b = s.querySelector(':scope > .sf-unfold'); (b || s.querySelector(':scope > h2')).after(d);
-  });
+  // Round 50s: the fold summaries are written into each folded section in the HTML ("The rest, in short" is gone)
   const isClosed = s => !!s && s.classList.contains('sf-fold') && !s.classList.contains('sf-open');
-  // personal note: label, title, caption, "Where I stand", "The bottom line"
+  // personal note in Short (Round 50s): keep "Where I stand", "Why he resonates with me", the Cybercab visit with Timo's photo, and "The bottom line"
   const pn = document.getElementById('personal-note');
   if (pn) {
     const kids = [...pn.children], h3s = kids.filter(c => c.tagName === 'H3');
-    const first = h3s[0], last = h3s[h3s.length - 1];
+    const keep = new Set([h3s[0], h3s[1], h3s[h3s.length - 3], h3s[h3s.length - 1]]); // the Cybercab visit is the third h3 from the end
     let grp = null;
-    kids.forEach(c => { if (c.tagName === 'H3') grp = c; if (grp && grp !== first && grp !== last) cut(c); });
+    kids.forEach(c => { if (c.tagName === 'H3') grp = c; if (grp && !keep.has(grp)) cut(c); });
   }
   const hidden = el => !!el && (!!el.closest('.sf-cut') || isClosed(el.closest('section.sf-fold')));
 
@@ -104,28 +94,14 @@
   };
 
   // menu: in Short a fully folded section is not listed; once unfolded it is
-  const rest = document.getElementById('the-rest-in-short');
   const refreshMenu = () => navLinks.forEach(a => {
     const t = document.getElementById(a.getAttribute('href').slice(1)); const li = a.closest('li') || a;
-    li.classList.toggle('sf-menu-off', mode === 'short' && !!t && (isClosed(t) || !!t.closest('.sf-cut') || (t === rest && rest.classList.contains('sf-rest-empty'))));
+    li.classList.toggle('sf-menu-off', mode === 'short' && !!t && (isClosed(t) || !!t.closest('.sf-cut')));
   });
-  // Round 50r: an opened section drops its entry from "The rest, in short"; folding it again brings the entry back.
-  // When every entry is gone, "The rest, in short" itself is hidden (and leaves the menu and knob list).
-  const syncRest = () => {
-    if (!rest) return;
-    let shown = 0;
-    rest.querySelectorAll('.sf-rest-list > li').forEach(li => {
-      const a = li.querySelector('a[href^="#"]'); const t = a && document.getElementById(a.getAttribute('href').slice(1));
-      const gone = mode === 'short' && !!t && t.classList.contains('sf-fold') && t.classList.contains('sf-open');
-      li.classList.toggle('sf-rest-gone', gone); if (!gone) shown++;
-    });
-    rest.classList.toggle('sf-rest-empty', mode === 'short' && shown === 0);
-  };
   const setFold = (s, open, quiet) => {
     s.classList.toggle('sf-open', open);
     const b = s.querySelector(':scope > .sf-unfold');
     if (b) { b.setAttribute('aria-expanded', String(open)); b.querySelector('.sf-unfold-t').textContent = open ? L.close : L.open; }
-    syncRest();
     if (!quiet) { refreshMenu(); paintMeter(); dispatchEvent(new Event('resize')); }
   };
   foldSecs.forEach(s => {
@@ -152,7 +128,6 @@
     if (m === 'short') folds.forEach(f => { f.open = false; });
     points = 0; opened = 0; nextAt = 2;
     if (m === 'short') foldSecs.forEach(s => setFold(s, false, true));
-    syncRest();
     refreshMenu();
     if (anchor && !hidden(anchor)) scrollTo({ top: scrollY + anchor.getBoundingClientRect().top - off, behavior: 'instant' });
     paintMeter();
@@ -300,11 +275,11 @@
     'why-he-does-it': [3, 2, 1, 2], 'kf': [3, 3, 1, 2], 'attention': [2, 2, 3, 3], 'one-trait-two-sides': [3, 3, 1, 3],
     'tesla-and-the-ev-push': [3, 3, 1, 3], 'spacex': [2, 3, 3, 3], 'starlink': [3, 3, 1, 2], 'energy': [2, 2, 2, 3],
     'neuralink': [3, 3, 2, 2], 'the-boring-company': [2, 2, 1, 2], 'openai-and-xai': [2, 2, 1, 1], 'grok-bot': [2, 1, 1, 2],
-    'paypal': [2, 2, 1, 1], 'the-rest-in-short': [2, 2, 1, 1], 'the-human-side': [3, 3, 1, 2], 'contested-stories': [3, 3, 1, 3],
+    'paypal': [2, 2, 1, 1], 'the-human-side': [3, 3, 1, 2], 'contested-stories': [3, 3, 1, 3],
     'free-speech-vs-cancel-culture': [2, 3, 1, 3], 'where-he-falls-short': [2, 2, 3, 1], 'scorecard': [2, 2, 3, 1],
     'personal-note': [3, 2, 1, 2], 'sources': [1, 1, 2, 1], 'image-credits': [1, 1, 1, 1]
   };
-  const allSecs = [...document.querySelectorAll('main section')].filter(s => s.id !== 'the-rest-in-short' || true);
+  const allSecs = [...document.querySelectorAll('main section')];
   const wordsShown = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n, c = 0; while ((n = w.nextNode())) { let ok = true; for (let a = n.parentElement; a && a !== root.parentElement; a = a.parentElement) { if (getComputedStyle(a).display === 'none' || a.tagName === 'SCRIPT' || a.classList.contains('sf-fold-sum')) { ok = false; break; } } if (ok) c += (n.textContent.match(/\S+/g) || []).length; } return c; };
   const wordsAll = root => { const c = root.cloneNode(true); c.querySelectorAll('.sf-fold-sum').forEach(e => e.remove()); return (c.textContent.match(/\S+/g) || []).length; };
   const keyOf = s => s.id || 'kf';
@@ -325,8 +300,6 @@
       const w = (mode === 'short' && folded) ? wordsShown(s) + [...s.children].filter(c => getComputedStyle(c).display === 'none' && !c.classList.contains('sf-unfold') && !c.classList.contains('fig-progress')).reduce((a, c) => a + wordsAll(c), 0) : wordsShown(s);
       const L0 = w / WPM, n = score(L0, s, rate);
       setLab(h, n);
-      // Round 50q: the "Open section" links in "The rest, in short" use the same number as the heading
-      document.querySelectorAll('#the-rest-in-short a.sf-full-link[href="#' + s.id + '"] .rm-time').forEach(t => { t.textContent = n + ' min'; });
       table.push([k, mode, w, +L0.toFixed(1), ...rate, +posOf(s).toFixed(2), n]);
     });
     folds.forEach(d => {
