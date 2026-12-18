@@ -157,6 +157,8 @@
     return c.textContent.trim().replace(/\s+/g, ' ').replace(/\s*·?\s*\+?\d+\s*min(uten)?( lezen| read)?\s*$/i, '');
   };
   let pillSec = null, lastTick = 0;
+  const _hq = Number(new URLSearchParams(location.search).get('haptic'));
+  const VIBE_MS = (_hq >= 1 && _hq <= 30) ? Math.round(_hq) : 8;
   const pillUpdate = (p, allowTick) => {
     const eye = scrollY + innerHeight * 0.67; // v15.3.1: a chapter is active once its heading crosses ~2/3 down the screen (pill label + haptic)
     let cur = null;
@@ -170,7 +172,7 @@
         pill.classList.remove('sk-tick'); void pill.offsetWidth; pill.classList.add('sk-tick');
         thumb.classList.remove('sk-tick'); void thumb.offsetWidth; thumb.classList.add('sk-tick');
         const now = performance.now();
-        if (now - lastTick > 60) { lastTick = now; try { navigator.vibrate?.(8); } catch (_) {} } // once per chapter crossing
+        if (now - lastTick > 60) { lastTick = now; try { navigator.vibrate?.(VIBE_MS); } catch (_) {} } // once per chapter crossing
       }
       pillSec = cur;
       pillCh.textContent = cur ? cleanTitle(cur) : '';
