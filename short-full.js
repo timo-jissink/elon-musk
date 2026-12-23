@@ -328,6 +328,15 @@
     else if (t.closest('.sf-cut')) { e.preventDefault(); e.stopPropagation(); goFull(t, hash); }
   }, true);
 
+  // v16.1.0: hash jumps open any closed <details> around the target (e.g. #memphis-datacenter)
+  const openAnc = t => { for (let d = t.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) if (!d.open) d.open = true; };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    const h = a.getAttribute('href'); if (h.length < 2) return;
+    const t = document.getElementById(decodeURIComponent(h.slice(1))); if (t) openAnc(t);
+  }, true);
+  if (location.hash.length > 1) { const t0 = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t0) openAnc(t0); }
+
   // v15.3.2: no silent auto-open; opening a fold in Short softly glows related folded sections
   folds.forEach(f => {
     f.querySelector(':scope > summary').addEventListener('click', () => {
