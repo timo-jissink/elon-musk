@@ -32,6 +32,22 @@
     // v15.3.1: heading, then the summary line, then the Open section button
     const sum = h && h.nextElementSibling && h.nextElementSibling.classList.contains('sf-fold-sum') ? h.nextElementSibling : null;
     if (sum) sum.after(b); else if (h) h.after(b); else s.prepend(b);
+    // v16.1.0: desktop preview thumbnail reusing the section's first photo (hidden when unfolded & on mobile)
+    const firstImg = s.querySelector('.figs img, figure img');
+    if (firstImg && firstImg.getAttribute('src')) {
+      const fig = document.createElement('figure');
+      fig.className = 'sf-fold-thumb';
+      fig.setAttribute('aria-hidden', 'true');
+      const im = document.createElement('img');
+      im.src = firstImg.getAttribute('src');
+      im.alt = '';
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      if (firstImg.style && firstImg.style.objectPosition) im.style.objectPosition = firstImg.style.objectPosition;
+      fig.append(im);
+      s.prepend(fig);
+      s.classList.add('sf-has-thumb');
+    }
   });
   // Round 50s: the fold summaries are written into each folded section in the HTML ("The rest, in short" is gone)
   foldSecs.forEach(s => {
@@ -497,6 +513,50 @@
         }
       });
     });
+  })();
+
+  // v16.1.0: Static, dismissible Latest update bar with 30-day auto-hide + manual "+N more" / "Recent updates" fold
+  (() => {
+    const wrap = document.getElementById('latest-update');
+    if (!wrap) return;
+    const bar = wrap.querySelector('.latest-bar');
+    const panel = wrap.querySelector('.latest-panel');
+    const archive = wrap.querySelector('.latest-archive');
+    const moreBtn = wrap.querySelector('.latest-more-btn');
+    const closeBtn = wrap.querySelector('.latest-close');
+    const updated = wrap.getAttribute('data-updated') || '';
+    const dismissKey = 'latest-dismissed-' + updated;
+    const ts = Date.parse(updated + 'T00:00:00Z');
+    const ageDays = Number.isFinite(ts) ? (Date.now() - ts) / 86400000 : 0;
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(dismissKey) === '1'; } catch (e) {}
+
+    const showArchiveOnly = () => {
+      if (bar) bar.hidden = true;
+      if (panel) panel.hidden = true;
+      if (archive) archive.hidden = false;
+    };
+
+    if (ageDays > 30 || dismissed) {
+      showArchiveOnly();
+    } else {
+      if (bar) bar.hidden = false;
+      if (archive) archive.hidden = true;
+    }
+
+    if (moreBtn && panel) {
+      moreBtn.addEventListener('click', () => {
+        const open = panel.hidden;
+        panel.hidden = !open;
+        moreBtn.setAttribute('aria-expanded', String(open));
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        try { sessionStorage.setItem(dismissKey, '1'); } catch (e) {}
+        showArchiveOnly();
+      });
+    }
   })();
 
   setMode(mode);
