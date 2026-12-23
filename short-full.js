@@ -118,7 +118,22 @@
 
   const gbMore = [...document.querySelectorAll('#grok-bot > details.gb-more, #where-he-falls-short > details.wfs-more')];
   let mode = 'full';
-  try { mode = sessionStorage.getItem(KEY) === 'short' ? 'short' : 'full'; } catch (e) {}
+  const qp = new URLSearchParams(location.search), qm = (qp.get('mode') || '').toLowerCase();
+  if (qp.has('short') || qm === 'short') mode = 'short';
+  else if (qp.has('full') || qm === 'full') mode = 'full';
+  else { try { mode = sessionStorage.getItem(KEY) === 'short' ? 'short' : 'full'; } catch (e) {} }
+  // v16.1.1: Short is linkable (?short); the address bar and language switch always carry the active mode
+  const withShort = (q, m) => { q = q.replace(/^\?/, ''); return m === 'short' ? '?' + (q ? q + '&short' : 'short') : (q ? '?' + q : ''); };
+  const syncUrl = (m, hashOverride) => {
+    const p = new URLSearchParams(location.search); ['short', 'full', 'mode'].forEach(k => p.delete(k));
+    const next = location.pathname + withShort(p.toString(), m) + (hashOverride !== undefined ? hashOverride : location.hash);
+    try { history.replaceState(null, '', next); } catch (e) {}
+  };
+  const syncLang = m => document.querySelectorAll('a[data-lang-switch]').forEach(a => {
+    if (!a.dataset.baseHref) a.dataset.baseHref = a.getAttribute('href');
+    const b = a.dataset.baseHref, i = b.indexOf('#'), path = i < 0 ? b : b.slice(0, i), h = i < 0 ? '' : b.slice(i);
+    const j = path.indexOf('?'); a.setAttribute('href', (j < 0 ? path : path.slice(0, j)) + withShort(j < 0 ? '' : path.slice(j + 1), m) + h);
+  });
   let points = 0, opened = 0, nextAt = 2;
   const auto = new Set();
 
@@ -261,6 +276,7 @@
     const a = keep && m !== mode ? eyeAnchor() : null;
     mode = m;
     try { sessionStorage.setItem(KEY, m); } catch (e) {}
+    syncUrl(m); syncLang(m);
     root.classList.toggle('sf-short', m === 'short');
     if (sw) sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     auto.forEach(f => f.classList.remove('sf-auto')); auto.clear();
@@ -309,13 +325,13 @@
   const openIn = (t, hash) => {
     const s = t.closest('section.sf-fold'); if (s) setFold(s, true);
     const nm = document.querySelector('.navmenu[open]'); if (nm) nm.open = false;
-    try { history.replaceState(null, '', hash); } catch (e) {}
+    syncUrl(mode, hash);
     jumpTo(t);
   };
   const goFull = (t, hash) => {
     setMode('full');
     const nm = document.querySelector('.navmenu[open]'); if (nm) nm.open = false;
-    try { history.replaceState(null, '', hash); } catch (e) {}
+    syncUrl('full', hash);
     jumpTo(t);
   };
   document.addEventListener('click', e => {
