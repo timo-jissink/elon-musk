@@ -549,6 +549,9 @@
         const open = panel.hidden;
         panel.hidden = !open;
         moreBtn.setAttribute('aria-expanded', String(open));
+        if (!moreBtn.dataset.label) moreBtn.dataset.label = moreBtn.textContent;
+        const nl = (document.documentElement.lang || '').toLowerCase().startsWith('nl');
+        moreBtn.textContent = open ? (nl ? 'Verberg' : 'Hide') : moreBtn.dataset.label;
       });
     }
     if (closeBtn) {

@@ -321,6 +321,12 @@
     const headerH = document.querySelector('.topbar')?.getBoundingClientRect().height || 0;
     let hintY = +y;
     if (hintY < headerH + 16) hintY = headerH + 22;
+    // v16.1.0: never cover the Latest update bar; sit just below it while it is on screen.
+    const lu = document.getElementById('latest-update');
+    if (lu && lu.offsetParent !== null) {
+      const lb = lu.getBoundingClientRect().bottom - root.getBoundingClientRect().top;
+      if (lb > 0 && hintY < lb + 14) hintY = lb + 20;
+    }
     hintEl.style.transform = extra
       ? `translate3d(${(-extra - 8).toFixed(1)}px,${hintY.toFixed(1)}px,0)`
       : `translate3d(0,${hintY.toFixed(1)}px,0)`;
