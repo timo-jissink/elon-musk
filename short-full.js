@@ -11,7 +11,7 @@
   const mins = n => Math.max(1, Math.ceil(n / WPM));
 
   // ---- Round 50n: Short = the same page, with some sections folded in (not removed) ----
-  const FOLD = ['energy', 'neuralink', 'the-boring-company', 'openai-and-xai', 'the-human-side', 'contested-stories', 'free-speech-vs-cancel-culture', 'where-he-falls-short'];
+  const FOLD = ['energy', 'neuralink', 'the-boring-company', 'openai-and-xai', 'the-human-side', 'contested-stories', 'free-speech-vs-cancel-culture'];
   // text-only extras that Short leaves out in the sections it keeps open; photos, charts, quotes and folds stay
   const CUT = {
     'attention': '.chart-legend, figure.chart-fig > figcaption',
@@ -116,7 +116,7 @@
   };
   addEventListener('load', paintMeter);
 
-  const gbMore = [...document.querySelectorAll('#grok-bot > details.gb-more')];
+  const gbMore = [...document.querySelectorAll('#grok-bot > details.gb-more, #where-he-falls-short > details.wfs-more')];
   let mode = 'full';
   try { mode = sessionStorage.getItem(KEY) === 'short' ? 'short' : 'full'; } catch (e) {}
   let points = 0, opened = 0, nextAt = 2;
@@ -489,7 +489,7 @@
       let busy = false;
       sum.addEventListener('click', e => {
         if (!motionOK() || busy) { if (busy) e.preventDefault(); return; }
-        if (d.classList.contains('gb-more') && !root.classList.contains('sf-short')) return;
+        if ((d.classList.contains('gb-more') || d.classList.contains('wfs-more')) && !root.classList.contains('sf-short')) return;
         e.preventDefault();
         busy = true;
         const isNav = d.classList.contains('navmenu');

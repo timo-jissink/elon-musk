@@ -552,6 +552,8 @@ html[lang="nl"] .chart-scroll::after{content:"Veeg om de hele grafiek te zien â†
 /* trust line under the byline */
 .hero .trust{margin:-.35rem 0 .9rem 4.3rem;color:#e3e7ee;font-size:.98rem}
 .hero .trust a{color:#e3e7ee;text-decoration:underline;text-underline-offset:.15em}
+.hero .trust .trust-disc{display:block;margin-top:.22rem;font-size:.88rem;color:#c5ccd8}
+.hero .trust .trust-disc a{color:#c5ccd8}
 .byline{color:#e3e7ee}
 @media (max-width:900px){
   .hero .trust{margin-left:0}
@@ -1019,12 +1021,19 @@ html.sf-short section.sf-fold:not(.sf-open) > .sf-fold-quote.pullquote{display:b
 }
 
 /* Round 50t: Made with Grok Bot detail paragraphs fold out in Short; in Full they show open without the fold box */
-html:not(.sf-short) #grok-bot > details.gb-more{background:none;border:0;border-radius:0;padding:0;margin:0;overflow:visible}
-html:not(.sf-short) #grok-bot > details.gb-more > summary{display:none}
-html:not(.sf-short) #grok-bot > details.gb-more::details-content{content-visibility:visible;display:block}
-html:not(.sf-short) #grok-bot > details.gb-more > :not(summary){display:block}
-html:not(.sf-short) #grok-bot > details.gb-more > p{display:flow-root}
-html.sf-short #grok-bot > details.gb-more{margin:1rem 0 1.2rem}
+html:not(.sf-short) #grok-bot > details.gb-more,
+html:not(.sf-short) #where-he-falls-short > details.wfs-more{background:none;border:0;border-radius:0;padding:0;margin:0;overflow:visible}
+html:not(.sf-short) #grok-bot > details.gb-more > summary,
+html:not(.sf-short) #where-he-falls-short > details.wfs-more > summary{display:none}
+html:not(.sf-short) #grok-bot > details.gb-more::details-content,
+html:not(.sf-short) #where-he-falls-short > details.wfs-more::details-content{content-visibility:visible;display:block}
+html:not(.sf-short) #grok-bot > details.gb-more > :not(summary),
+html:not(.sf-short) #where-he-falls-short > details.wfs-more > :not(summary){display:block}
+html:not(.sf-short) #grok-bot > details.gb-more > p,
+html:not(.sf-short) #where-he-falls-short > details.wfs-more > p{display:flow-root}
+html:not(.sf-short) #where-he-falls-short > details.wfs-more > .two-col{display:grid}
+html.sf-short #grok-bot > details.gb-more,
+html.sf-short #where-he-falls-short > details.wfs-more{margin:1rem 0 1.2rem}
 
 /* ---- Round 50u preview: interactive magic (zero-jump Short/Full, knob read-out pill, silky fold-outs) ---- */
 /* Short section folded back: content stays drawn while the section shrinks */
@@ -1240,13 +1249,13 @@ html.sf-short section.sf-fold.sf-open > .sf-foldback{display:inline-flex;align-i
   }
 }
 /* v15.3.2: 3-bullet core list in Where he falls short (Short mode) */
-.sf-fold-sum.sf-core-list ul {
-  margin: .35rem 0 .45rem;
+.sf-core-list ul {
+  margin: .35rem 0 .2rem;
   padding-left: 1.15rem;
   display: grid;
-  gap: .45rem;
+  gap: .5rem;
 }
-.sf-fold-sum.sf-core-list li strong {
+.sf-core-list li strong {
   color: var(--text);
 }
 
