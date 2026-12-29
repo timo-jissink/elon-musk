@@ -42,6 +42,16 @@
   .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.95rem;color:var(--muted);margin:.2rem 0 .6rem}
   .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
   .nox .wr{background:#c7a4ff}
+  .cmp .pmseg{height:100%;flex:none}
+  .pmd{margin:1rem 0 .8rem}
+  .pmd .pr{border-bottom:1px solid var(--line);padding:9px 0}
+  .pmd .ph{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .pmd .ph span{font-variant-numeric:tabular-nums} .pmd .ph span+span{font-weight:700}
+  .pmd .pr.mine .ph span:first-child{font-weight:700}
+  .pmd .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.92rem}
+  .pmd .pg.rail{grid-template-columns:repeat(2,1fr)}
+  .pmd .pg small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+  .pmd .pg b{font-weight:400;font-variant-numeric:tabular-nums}
   table.bt{font-size:.98rem} table.bt td.n,table.bt th.n{text-align:right;white-space:nowrap}
   .noise{display:grid;gap:8px} .noise div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1rem;line-height:1.5}
   .noise b{display:block}
@@ -118,13 +128,16 @@
     <p class="muted small" id="beyondIntro"></p>
 
     <h3>Fine dust, PM2.5 <span class="muted small u">grams per person per year</span></h3>
-    <div class="legend"><span><i style="background:var(--accent2)"></i>From the exhaust</span><span><i style="background:var(--accent)"></i>From tyre, brake and road wear</span></div>
+    <div class="legend"><span><i style="background:var(--accent2)"></i>Exhaust</span><span><i style="background:#ff7fa8"></i>Brakes</span><span><i style="background:var(--accent)"></i>Tyres</span><span><i style="background:#8fd694"></i>Road wear</span><span><i style="background:#c7a4ff"></i>Rail wear</span></div>
     <div class="cmp" id="pmBars"></div>
+    <details class="pmd" open style="margin-top:1rem"><summary style="font-size:1.05rem">Where the fine dust comes from</summary>
+      <div id="pmParts"></div>
+    </details>
     <ul class="small">
-      <li><b>Electric cars: no exhaust dust.</b> Wear dust stays.</li>
-      <li><b>Regenerative braking cuts brake dust.</b> But EVs are heavier, which adds tyre wear.</li>
-      <li><b>Net result:</b> light EVs about 11 to 13% less wear dust than petrol cars, heavy long-range EVs 3 to 8% more (OECD 2020). Dutch figures count 25% less wear for EVs (CE Delft).</li>
-      <li><b>Robotaxis</b> add wear dust on empty km.</li>
+      <li><b>Electric cars: no exhaust dust.</b> An on-road study found 96 to 98% less brake dust from fully electric cars than from combustion cars, thanks to regenerative braking. This calculator uses 97% less. Other tests found smaller cuts (see below).</li>
+      <li><b>EVs are heavier.</b> That adds tyre wear. Tyres and road wear now make up almost all of an EV's fine dust.</li>
+      <li><b>Robotaxis</b> add dust on empty km. A Cybercab is lighter than an average EV, so it wears its tyres less. Smooth driving is assumed to cut tyre and brake dust by another 10% (own assumption).</li>
+      <li>Cars also lift dust that is already lying on the road. That dust is not in the totals, because comparable figures for bus, train and tram are missing. <span id="resusNote"></span></li>
     </ul>
 
     <h3>Nitrogen oxides, NOx <span class="muted small u">grams per person per year, from the exhaust</span></h3>
@@ -133,7 +146,7 @@
 
     <h3>All figures in one table <span class="muted small u">grams per person per year</span></h3>
     <table class="bt keep" id="beyondTable"></table>
-    <p class="muted small">Wear dust is measured as PM10. About half of it is small enough to be PM2.5, so the PM2.5 wear column is an estimate.</p>
+    <p class="muted small">Wear dust is published by CE Delft as PM10. Each part is converted to PM2.5 with the European guidebook shares: brakes 40%, tyres 70%, road wear 54%. Rails: about half (estimate).</p>
 
     <h3>Noise</h3>
     <div class="noise">
@@ -144,11 +157,17 @@
 
     <details style="margin-top:1rem"><summary style="font-size:1.05rem">Sources and uncertainty</summary>
       <ul class="small">
-        <li>Exhaust dust, wear dust and NOx: CE Delft, <a href="https://ce.nl/publicaties/stream-personenvervoer/" rel="noopener">STREAM Personenvervoer 2024</a> (Feb 2025), Dutch averages for 2022. Train = average Dutch train, which includes some diesel regional trains.</li>
-        <li>EV wear and weight: OECD, <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/12/non-exhaust-particulate-emissions-from-road-transport_707739b7/4a4dc6ca-en.pdf" rel="noopener">Non-exhaust Particulate Emissions from Road Transport</a> (2020). Regenerative braking cuts brake wear by about 83% for pure EVs: <a href="https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023" rel="noopener">EMEP/EEA guidebook</a>.</li>
+        <li>Exhaust dust, total wear dust and NOx: CE Delft, <a href="https://ce.nl/publicaties/stream-personenvervoer/" rel="noopener">STREAM Personenvervoer 2024</a> (Feb 2025), Dutch averages for 2022. Train = average Dutch train, which includes some diesel regional trains. CE Delft counts 25% less wear for all electric vehicles. Here, electric wear is rebuilt part by part from the petrol car and diesel bus figures.</li>
+        <li>Split into brakes, tyres and road wear: <a href="https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/1-energy/1-a-combustion/1-a-3-b-vi" rel="noopener">EMEP/EEA guidebook 2023</a> (update 2026), Tables 3-4 to 3-9. Cars use the medium passenger car shares. Buses use the heavy-duty formulas; own assumption: a two-axle bus, half loaded. Electric buses: 80% less brake wear, same tyre and road wear as diesel buses.</li>
+        <li>Brakes of electric cars: Woo et al., <a href="https://doi.org/10.1016/j.wear.2025.206392" rel="noopener">Wear (2026)</a>, on-road measurements: 96 to 98% less for pure EVs. Used here for EVs and robotaxis: 97% (middle of that range). Other studies measured smaller cuts in brake PM2.5: <a href="https://doi.org/10.1016/j.jhazmat.2025.137433" rel="noopener">Yin et al. (2025)</a> found 75 to 87%, and the EEA guidebook uses 83%. <span id="regenNote"></span></li>
+        <li>Weight: OECD, <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/12/non-exhaust-particulate-emissions-from-road-transport_707739b7/4a4dc6ca-en.pdf" rel="noopener">Non-exhaust Particulate Emissions from Road Transport</a> (2020). Tyre wear is scaled in proportion to weight (OECD's linear model). OECD uses 75% less brake wear for EVs and found: light EVs 11 to 13% less wear dust than petrol cars, heavy long-range EVs 3 to 8% more. Own derivation: EV = 24% heavier than a petrol car (EMEP/EEA, citing Timmers &amp; Achten 2016). Cybercab = 1,412 kg (<a href="https://electrek.co/2026/06/15/tesla-cybercab-epa-specs-curb-weight-battery-motor-power/" rel="noopener">EPA filing via Electrek</a>), plus 37.5 kg for a passenger to match the EEA average conventional car of 1,564 kg. Road wear is kept the same for all cars, as in OECD.</li>
+        <li>Smooth driving: own assumption, 10% less tyre and brake dust for robotaxis. EEA says smooth driving makes tyres last longer, without giving a number. <a href="https://doi.org/10.1016/j.trd.2025.105027" rel="noopener">Liu et al. (2025)</a> found 22.8% less brake PM2.5 with people trained to drive more smoothly. No measurement for robotaxis was found.</li>
+        <li>Lifted road dust: OECD 2020, Table 3.6, same per km for petrol cars and EVs. Shown separately above. European inventories leave it out to avoid counting dust twice (EMEP/EEA).</li>
+        <li>Trains and trams: brakes, wheels, rails and overhead lines together. CE Delft gives no split, and trams are not assumed to be the same as cars. Their Dutch totals stay as published.</li>
         <li>Warning sound (AVAS): EU Regulation 540/2014, mandatory for new electric and hybrid cars from 1 July 2021.</li>
         <li>Noise at low speed: Dahl et al., <a href="https://pub.dega-akustik.de/DAS-DAGA_2025/files/upload/paper/595.pdf" rel="noopener">Noise differences between electric and conventional cars at low speeds</a>, DAS/DAGA 2025.</li>
-        <li>Uncertain: wear dust varies a lot with weight, driving style, road and weather. Robotaxi figures assume an electric car with the empty-km share chosen above. Bus figures follow the scenario: 53% electric buses today, all electric in 2030-2035.</li>
+        <li>Uncertain: wear dust varies a lot with weight, driving style, road and weather. Robotaxi figures include the empty-km share chosen above; driving around to find a parking spot is not added for private cars. Bus figures follow the scenario: 53% electric buses today, all electric in 2030-2035.</li>
+      </ul>
       </ul>
     </details>
   </section>
@@ -172,6 +191,7 @@
     <p><b>g per person per km = (building ÷ lifetime km + energy per km × CO₂ per kWh + upkeep + roads or track) ÷ people in the vehicle.</b> For trains and trams, energy, vehicle and track are counted per seat-km and divided by the share of seats filled.
     For a robotaxi, this is multiplied by 1 ÷ (1 − share of empty km). Per year = g per km × km per year.</p>
     <p>Every input, its value and source is listed in <code>model.js</code> and on the Grok Bot page version. Own assumptions are marked there: Dutch and German 2030 grid (scaled from PBL and UBA projections), Cybercab +10% charging losses, Cybercab body CO₂ = average EU electric car, and the +10% / +35% extra-travel picks.</p>
+    <p><b>Fine dust (PM2.5):</b> exhaust plus brakes, tyres and road wear. Petrol car and diesel bus wear comes from CE Delft and is split with EMEP/EEA shares. Electric vehicle and robotaxi wear is then calculated from those parts. Trains and trams keep their combined Dutch rail figure. Details and assumptions are under "Sources and uncertainty" in the Beyond CO₂ panel and in <code>beyond.js</code>.</p>
     <p>Main sources: CE Delft STREAM 2024; UIC 2011 rail infrastructure; mobitool (ecoinvent); NS Jaarverslag 2025; ProRail scope 3 report 2025; ICCT 2025 EU car lifecycle study; Ember 2026 via Our World in Data; PBL KEV 2025; UBA Projektionsbericht 2025; co2emissiefactoren.nl (CE Delft STREAM); Schelte et al. 2021 (e-moped); Gawron et al. 2018; Henao &amp; Marshall 2019; California robotaxi study (Sustainability, 2026); Coimbra SAEV study 2024; ITF 2020; Wadud et al. 2016; ESB 2025; Tesla figures via Wikipedia, Not a Tesla App and InsideEVs.</p>
   </details>
 </main>
@@ -219,13 +239,25 @@
     const oo=Object.assign({},o,{rebound:isCab?rb:0});
     const modes=["petrol","bev","robotaxi","bus","train","tram"];
     const rows=modes.map(m=>Object.assign({m},beyondYear(m,oo,km)));
-    $("beyondIntro").textContent="For "+km.toLocaleString("en-GB")+" km per year, "+o.occ.toFixed(1)+" people per car trip. Robotaxi: "+Math.round(o.emptyShare*100)+"% empty km"+(isCab&&rb?", plus "+Math.round(rb*100)+"% extra travel.":".");
-    const pm=rows.map(r=>Object.assign({},r,{tot:r.ex+r.wear10*BEYOND.wearPm25Share}));
+    $("beyondIntro").textContent="For "+km.toLocaleString("en-GB")+" km per year, "+o.occ.toFixed(1)+" people per car trip. Robotaxi: "+(o.rtVehicle==="euev"?"average EU electric car":"Cybercab")+", "+Math.round(o.emptyShare*100)+"% empty km"+(isCab&&rb?", plus "+Math.round(rb*100)+"% extra travel.":".");
+    const pm=rows.map(r=>Object.assign({},r,{tot:r.ex+r.wear}));
     const maxPm=Math.max(...pm.map(r=>r.tot))||1;
-    $("pmBars").innerHTML=pm.map(r=>'<div class="r'+(r.m===vehicle?" mine":"")+'"><span class="nm">'+BL[r.m]+'</span><span class="track"><span class="ex" style="width:'+(r.ex/maxPm*100).toFixed(1)+'%"></span><span class="wr" style="width:'+(r.wear10*BEYOND.wearPm25Share/maxPm*100).toFixed(1)+'%"></span></span><span class="val">'+g1(r.tot)+'</span></div>').join("");
+    const gd=n=>n>0&&n<10?n.toLocaleString("en-GB",{maximumFractionDigits:1})+" g":g1(n);
+    const partsDef=[["ex","Exhaust","var(--accent2)"],["brake","Brakes","#ff7fa8"],["tyre","Tyres","var(--accent)"],["road","Road wear","#8fd694"],["rail","Rail wear","#c7a4ff"]];
+    const valOf=(r,k)=>k==="ex"?r.ex:r.parts[k];
+    $("pmBars").innerHTML=pm.map(r=>'<div class="r'+(r.m===vehicle?" mine":"")+'"><span class="nm">'+BL[r.m]+'</span><span class="track">'+partsDef.map(d=>'<span class="pmseg" style="background:'+d[2]+';width:'+(valOf(r,d[0])/maxPm*100).toFixed(2)+'%"></span>').join("")+'</span><span class="val">'+g1(r.tot)+'</span></div>').join("");
+    $("pmParts").innerHTML=pm.map(r=>{
+      const rail=r.m==="train"||r.m==="tram";
+      const ds=partsDef.filter(d=>rail?(d[0]==="ex"||d[0]==="rail"):d[0]!=="rail");
+      return '<div class="pr'+(r.m===vehicle?" mine":"")+'"><div class="ph"><span>'+BL[r.m]+'</span><span>'+g1(r.tot)+'</span></div><div class="pg'+(rail?" rail":"")+'">'+ds.map(d=>'<div><small><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;background:'+d[2]+'"></i>'+d[1]+'</small><b>'+gd(valOf(r,d[0]))+'</b></div>').join("")+'</div></div>';
+    }).join("");
+    const by=m=>pm.find(r=>r.m===m);
+    $("resusNote").textContent="Estimate for cars (OECD 2020): petrol "+g1(by("petrol").resus)+", electric "+g1(by("bev").resus)+", robotaxi "+g1(by("robotaxi").resus)+" per year.";
+    const extra=m=>by(m).parts.brake/(1-BEYOND.evBrakeCut)*(1-BEYOND.guidebookBrakeCut)-by(m).parts.brake;
+    $("regenNote").textContent="With 83% instead of 97%, the total would be about "+g1(by("bev").tot+extra("bev"))+" for the electric car and "+g1(by("robotaxi").tot+extra("robotaxi"))+" for the robotaxi.";
     const maxN=Math.max(...rows.map(r=>r.nox))||1;
     $("noxBars").innerHTML=rows.map(r=>'<div class="r'+(r.m===vehicle?" mine":"")+'"><span class="nm">'+BL[r.m]+'</span><span class="track"><span class="wr" style="width:'+(r.nox/maxN*100).toFixed(1)+'%"></span></span><span class="val">'+g1(r.nox)+'</span></div>').join("");
-    $("beyondTable").innerHTML='<tr><th>Mode</th><th class="n">Exhaust dust</th><th class="n">Wear dust PM2.5*</th><th class="n">NOx</th></tr>'+pm.map(r=>'<tr'+(r.m===vehicle?' style="font-weight:700"':"")+'><td>'+BL[r.m]+'</td><td class="n">'+g1(r.ex)+'</td><td class="n">'+g1(r.wear10*BEYOND.wearPm25Share)+'</td><td class="n">'+g1(r.nox)+'</td></tr>').join("");
+    $("beyondTable").innerHTML='<tr><th>Mode</th><th class="n">Exhaust dust</th><th class="n">Wear dust PM2.5</th><th class="n">NOx</th></tr>'+pm.map(r=>'<tr'+(r.m===vehicle?' style="font-weight:700"':"")+'><td>'+BL[r.m]+'</td><td class="n">'+g1(r.ex)+'</td><td class="n">'+g1(r.wear)+'</td><td class="n">'+g1(r.nox)+'</td></tr>').join("");
   }
   render();
 })();
