@@ -308,6 +308,12 @@ tr.row-projection th,tr.row-projection td{background:rgba(255,184,107,.05)}
 .callout.calc-note .callout-lead{color:var(--accent2)}
 .callout.calc-note ul{margin:.4rem 0 .6rem;padding-left:1.2rem}
 .callout.calc-note li{margin:.35rem 0}
+#co2-calculator-link p{margin:.65rem 0}
+#co2-calculator-link .callout-lead{margin:0}
+#co2-calculator-link a.co2-button{display:inline-block;max-width:100%;background:var(--accent2);color:#19130c;text-decoration:none;font-weight:700;line-height:1.35;padding:.65rem 1rem;border-radius:10px;margin:.35rem 0 .15rem}
+#co2-calculator-link a.co2-button:hover{background:#ffc98d;color:#19130c}
+#co2-calculator-link a.co2-button:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+#co2-calculator-link .co2-desc{color:#d9dee6;font-size:1rem;line-height:1.5;margin:0}
 .calc-sum{margin:.6rem 0 0}
 .calc-formula{font-size:.95rem;color:#d9dee6}
 table.calc-mini{width:100%;border-collapse:collapse;font-size:.92rem;margin:.5rem 0 .8rem}

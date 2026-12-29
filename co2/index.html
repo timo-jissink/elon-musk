@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CO₂ calculator: petrol, electric, robotaxi, bus and train | Elon Musk in context</title>
+<link rel="alternate" hreflang="en" href="https://muskincontext.nl/co2/">
+<link rel="alternate" hreflang="nl" href="https://muskincontext.nl/nl/co2/">
+<link rel="alternate" hreflang="x-default" href="https://muskincontext.nl/co2/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="preload" href="../fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=16.1.0">
+<meta name="description" content="Compare lifecycle CO2 of petrol, diesel, hybrid and electric cars, e-mopeds, public transport and robotaxis. Every number sourced.">
+<style>
+  [hidden]{display:none!important}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+  .back{display:inline-block;margin-bottom:.4rem;font-size:1rem}
+  h1{font-size:2rem;line-height:1.2;margin:.2em 0 .3em} h2{font-size:1.4rem;margin:1.6em 0 .5em}
+  .muted{color:var(--muted)} .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px} .tabs button{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  label{display:flex;flex-direction:column;gap:6px;color:var(--muted)} label b{color:var(--text)}
+  select,input[type=range]{font:inherit;width:100%} select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}
+  input[type=range]{accent-color:var(--accent);height:28px}
+  .take{font-size:1.25rem;font-weight:700;border-left:4px solid var(--accent);padding-left:14px}
+  .bar{margin:10px 0} .bar .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+  .bar .track{background:var(--line);border-radius:6px;height:16px;overflow:hidden;margin-top:4px}
+  .bar .fill{background:var(--accent);height:100%} .bar.mine .fill{background:var(--accent2)} .bar.mine .name{font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:1rem} td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top} td.n{text-align:right;white-space:nowrap}
+  details summary{cursor:pointer;font-weight:700;font-size:1.2rem}
+  ul{padding-left:1.2em}
+  .beyond{border-left:4px solid var(--accent2)}
+  .beyond h2{margin-top:0}
+  .beyond h3{font-size:1.12rem;margin:1.3em 0 .4em}
+  .beyond .lead{margin:.2rem 0 .6rem}
+  .cmp{display:grid;gap:8px}
+  .cmp .r{display:grid;grid-template-columns:8.2rem 1fr auto;align-items:center;gap:10px;font-size:1rem}
+  .cmp .r .nm{line-height:1.25}
+  .cmp .track{display:flex;background:var(--line);border-radius:6px;height:18px;overflow:hidden}
+  .cmp .ex{background:var(--accent2);height:100%} .cmp .wr{background:var(--accent);height:100%}
+  .cmp .val{white-space:nowrap;font-variant-numeric:tabular-nums;min-width:4.2rem;text-align:right}
+  .cmp .r.mine .nm{font-weight:700}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.95rem;color:var(--muted);margin:.2rem 0 .6rem}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+  .nox .wr{background:#c7a4ff}
+  .cmp .pmseg{height:100%;flex:none}
+  .pmd{margin:1rem 0 .8rem}
+  .pmd .pr{border-bottom:1px solid var(--line);padding:9px 0}
+  .pmd .ph{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .pmd .ph span{font-variant-numeric:tabular-nums} .pmd .ph span+span{font-weight:700}
+  .pmd .pr.mine .ph span:first-child{font-weight:700}
+  .pmd .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.92rem}
+  .pmd .pg.rail{grid-template-columns:repeat(2,1fr)}
+  .pmd .pg small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+  .pmd .pg b{font-weight:400;font-variant-numeric:tabular-nums}
+  table.bt{font-size:.98rem} table.bt td.n,table.bt th.n{text-align:right;white-space:nowrap}
+  .noise{display:grid;gap:8px} .noise div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1rem;line-height:1.5}
+  .noise b{display:block}
+  .small{font-size:.95rem}
+  .beyond h3 .u{display:block;font-weight:400;font-size:.92rem}
+  @media (max-width:640px){
+    table.keep{display:table;width:100%} table.keep tbody{display:table-row-group} table.keep thead{display:table-header-group}
+    table.keep tr{display:table-row;background:none;border:0;border-radius:0;margin:0;padding:0}
+    table.keep td,table.keep th{display:table-cell;border-bottom:1px solid var(--line)}
+    table.keep td::before{content:none}
+    table.bt{font-size:.86rem} table.bt td,table.bt th{padding:7px 4px}
+    table.bt th.n{white-space:normal;line-height:1.25;vertical-align:bottom}
+  }
+  @media (max-width:480px){
+    body{font-size:1.05rem}
+    h1{font-size:1.7rem}
+    .card{padding:14px}
+    .cmp .r{grid-template-columns:6.2rem 1fr auto;gap:8px;font-size:.95rem}
+    .cmp .val{min-width:3.6rem}
+    table.bt{font-size:.88rem} table.bt td,table.bt th{padding:6px 4px}
+  }
+  ul{padding-left:1.2em}
+
+  .tagk{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;font-size:.8125rem;font-weight:700;line-height:1.35;letter-spacing:0;word-spacing:0;white-space:nowrap;border:1px solid;border-radius:999px;padding:1px 7px;margin:1px 0}
+  .tagk.k-data{color:#8fd694;border-color:#3d6142;background:#142019}
+  .tagk.k-proj{color:#ffc46b;border-color:#70572e;background:#261f13}
+  .tagk.k-own{color:#d0b6ff;border-color:#5b487e;background:#211b2e}
+  .tagk.k-user{color:#9ccfff;border-color:#36536b;background:#14202a}
+  .keylegend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;font-size:.9rem;line-height:1.45;color:var(--muted);margin:12px 0}
+  .keylegend span.ki{display:inline-flex;align-items:center;gap:5px}
+  .primary .grid{margin-top:0}
+  label.range{display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:3px;align-items:baseline;line-height:1.35}
+  label.range input{grid-column:1/-1}
+  label.range .lt{grid-column:1;grid-row:1}
+  label.range b{grid-column:2;grid-row:1;white-space:nowrap}
+  label{min-width:0}
+  select{min-width:0;text-overflow:ellipsis}
+  .ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .ctl label{line-height:1.4}
+  .meta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;color:var(--muted);font-size:.9rem;line-height:1.4}
+  .avg{padding:12px 18px}
+  .avg>summary{font-size:1.05rem;line-height:1.4}
+  .avg>summary small{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-left:1.3em}
+  .avg>.tabs{margin-top:14px}
+  .rtbox{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+  .rtbox h3{font-size:1.1rem;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .rtbox p,.avg p{margin:.5rem 0 0}
+  .rt-summary{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:10px 14px;margin:12px 0;line-height:1.5;font-size:.95rem}
+  .rt-summary p{margin:3px 0 0}
+  .rt-summary a{white-space:nowrap}
+  .mini{font:inherit;font-size:.9rem;line-height:1.35;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left}
+  .mini:hover,.mini:focus-visible{border-color:var(--accent)}
+  #result-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+  #result-heading .tagk{align-self:center}
+  .take{line-height:1.4}
+  #parts td small{display:block}
+  #parts .tagk{margin-left:5px}
+  .bar .name{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .pmd .pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .pmd .pg.rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pmd .pg>div{display:flex;align-items:center;justify-content:space-between;gap:5px;background:var(--bg2);border-radius:7px;padding:6px 8px;min-width:0}
+  .pmd .pg small{display:flex;align-items:center;color:var(--muted);font-size:.8125rem;line-height:1.3;white-space:nowrap;letter-spacing:0;word-spacing:0}
+  .pmd .pg small i{flex:none}
+  .pmd .pg b{font-weight:400;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;margin-left:auto}
+  .pmd .ph{align-items:center}
+  .noise div{ }
+  #beyond-co2 li{margin:.5em 0}
+  .brakebox{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px;margin:1rem 0 .6rem}
+  .brakebox label{flex:1 1 260px;line-height:1.4}
+  .facts{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+  .facts li{line-height:1.5}
+  .cmp .r{grid-template-columns:8.2rem minmax(0,1fr) auto}
+  .cmp .nm small.tagk{font-size:.8125rem}
+  main{overflow-wrap:break-word}
+  @media (max-width:480px){
+    main{padding:10px 14px 40px}
+    .back{font-size:.92rem;line-height:1.4;margin:0 0 4px}
+
+    h1{font-size:1.55rem;line-height:1.2;margin:0 0 10px}
+    .intro{font-size:.95rem;line-height:1.4;margin:0 0 10px}
+    .card{padding:12px;margin:10px 0}
+    .grid{gap:12px;margin-top:12px}
+    .primary .grid{grid-template-columns:1fr;gap:10px}
+    .primary .grid{ }
+    label{font-size:1rem;gap:4px;line-height:1.4}
+    #result-heading{font-size:1.3rem;margin:14px 0 8px}
+    #result-heading .muted{font-size:.9rem!important}
+    .take{font-size:1.1rem;margin:0 0 12px}
+    .cmp .r{grid-template-columns:6.4rem minmax(0,1fr) auto;gap:7px;font-size:.95rem}
+    .cmp .val{min-width:4.1rem}
+    .pmd .pg{gap:5px}
+    .pmd .pg>div{padding:6px 6px;gap:3px}
+    .pmd .pg small{font-size:.78rem}
+    .pmd .pg b{font-size:.9rem}
+    .bar .row{gap:2px 8px}
+    .topbar-in{padding-right:.9rem}
+    .keylegend{font-size:.85rem;gap:5px 10px}
+    select{padding:7px 6px}
+    .tagk{font-size:.78rem;padding:1px 6px}
+  }
+
+  .tagk {margin-right:3px}
+  .pmd .ph{flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 6px}
+  .pmd .ph .total{margin-left:auto;font-weight:700}
+  .pmd .ph span+span{font-weight:400}
+  .pmd .ph .total{font-weight:700}
+  @media (max-width:480px){
+    .bar .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 6px;line-height:1.35}
+    .bar .row>span:last-child{white-space:nowrap;text-align:right;font-size:.92rem}
+    .bar .name{row-gap:3px}
+  }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../#tesla-and-the-ev-push">Elon Musk: a balanced sum-up</a>
+  <nav class="langswitch" aria-label="Language"><span aria-current="page" lang="en">EN</span><span class="sep" aria-hidden="true">|</span><a href="../nl/co2/" hreflang="nl" lang="nl" title="Lees deze pagina in het Nederlands">NL</a></nav>
+</div></header>
+<main>
+  <a class="back" href="../#tesla-and-the-ev-push">&larr; Back to Tesla and the EV push</a>
+  <h1>How much CO₂ does your travel cause?</h1>
+  <p class="muted intro">Building the vehicle, the fuel or power, upkeep, and roads, track and stations all count. By Timo Jissink. Data checked November 2026.</p>
+  <div class="keylegend" id="keylegend" aria-label="Legend"><span class="ki"><span class="tagk k-data">Data</span> published or measured</span><span class="ki"><span class="tagk k-proj">Projection</span> forecast, simulation or target</span><span class="ki"><span class="tagk k-own">Assumption</span> our own estimate</span></div>
+
+  <div class="card primary">
+    <div class="grid">
+      <label>Your vehicle <select id="vehicle"></select></label>
+      <label class="range"><span class="lt">Km per year <span id="kmTag"><span class="tagk k-own">Assumption</span></span></span><b id="kmv">13,000 km</b><input id="km" type="range" min="1000" max="40000" step="500" value="13000"></label>
+    </div>
+  </div>
+
+  <h2 id="result-heading">Result <span class="muted" style="font-size:1rem">kg CO₂ per person per year</span></h2>
+  <p class="take" id="take"></p>
+
+  <div class="rt-summary" id="rt-summary" aria-live="polite">
+    <div class="meta"><b id="rtTitle">Robotaxi defaults: Mature network (projection)</b></div>
+    <p id="rtSummary"></p>
+  </div>
+
+  <details class="card avg" id="averages">
+    <summary>Change the averages<small id="avgHint">Scenario, electricity, public transport and robotaxi</small></summary>
+    <div class="tabs" id="scenario">
+      <button data-v="today" aria-pressed="true">Today</button>
+      <button data-v="future" aria-pressed="false">2030–2035</button>
+      <button data-v="cybercab" aria-pressed="false">Robotaxi world</button>
+    </div>
+    <p class="muted small" id="scnote"></p>
+    <div class="meta" style="margin-top:8px" id="scenarioTags"></div>
+
+    <div class="grid">
+      <div class="ctl"><label>Electricity <select id="grid">
+        <option value="nl">Netherlands grid</option><option value="eu">EU average grid</option>
+        <option value="de">Germany grid</option><option value="solar">Solar panels</option></select></label><div class="meta" id="gridTag"></div></div>
+      <div class="ctl"><label class="range"><span class="lt">People per car trip</span><b id="occv">1.3</b><input id="occ" type="range" min="1" max="4" step="0.1" value="1.3"></label><div class="meta"><span class="tagk k-own">Assumption</span> starting value</div></div>
+    </div>
+    <div class="grid">
+      <div class="ctl"><label class="range"><span class="lt">Train: seats filled</span><b id="trainOccv">29%</b><input id="trainOcc" type="range" min="10" max="80" step="1" value="29"></label><div class="meta"><span class="tagk k-data">Data</span> Dutch average: 29%</div></div>
+      <div class="ctl"><label class="range"><span class="lt">Tram: seats filled</span><b id="tramOccv">35%</b><input id="tramOcc" type="range" min="10" max="90" step="1" value="35"></label><div class="meta"><span class="tagk k-data">Data</span> Dutch average: 35%</div></div>
+      <div class="ctl"><label class="range"><span class="lt">Bus: people on board</span><b id="busOccv">8.1</b><input id="busOcc" type="range" min="2" max="40" step="0.1" value="8.1"></label><div class="meta"><span class="tagk k-data">Data</span> Dutch average: 8.1</div></div>
+    </div>
+    <p class="muted small">Start values for public transport are the Dutch averages. Slide the train down to 20% to see a less full train.</p>
+
+    <div class="rtbox" id="rtopts">
+      <h3 id="rtHeading">Robotaxi defaults: Mature network (projection)</h3>
+      <p class="muted small">The robotaxi is judged as a fully working network, not as a start-up fleet. You can switch to today's early fleets below.</p>
+      <div class="grid">
+        <div class="ctl"><label>Robotaxi empty km <select id="empty"><option value="0.22" selected>22%: mature network (city simulation)</option><option value="0.41">41%: Uber/Lyft today</option><option value="0.45">Early fleets today: 45% empty km (California 2025)</option></select></label>
+          <div class="meta" id="emptyTag"></div>
+          <button type="button" class="mini" id="earlyBtn">Early fleets today: 45% empty km (California 2025)</button>
+        </div>
+        <div class="ctl"><label>Robotaxi lifetime <select id="rtLife"><option value="805000" selected>805,000 km: Tesla design target</option><option value="336000">336,000 km: ride-hail car today</option><option value="240000">240,000 km: average car (ICCT 2025)</option></select></label><div class="meta" id="lifeTag"></div></div>
+        <div class="ctl"><label>Robotaxi car <select id="rtCar"><option value="cybercab" selected>Cybercab (Tesla figures)</option><option value="euev">Average EU electric car</option></select></label><div class="meta" id="carTag"></div></div>
+        <div class="ctl"><label>Extra travel because it's easy <select id="rebound"><option value="0">None</option><option value="0.1" selected>+10%: small</option><option value="0.35">+35%: large</option></select></label><div class="meta"><span class="tagk k-own">Assumption</span> Counts in Robotaxi world only</div></div>
+      </div>
+      <ul class="facts small">
+        <li><span class="tagk k-own">Assumption</span> <b>Smooth driving:</b> 10% less tyre and brake dust.</li>
+        <li><span class="tagk k-data">Data</span> <b>Regenerative braking:</b> same reduction as the electric car; change it under Fine dust. Default is 83% (EEA guidebook).</li>
+        <li><span class="tagk k-own">Assumption</span> <b>Charging and body:</b> Cybercab energy use adds 10% for charging losses; its body CO₂ is taken as that of an average EU electric car.</li>
+      </ul>
+      <p class="muted small" id="rtScope"></p>
+    </div>
+  </details>
+
+  <div id="bars"></div>
+  <p class="muted">All bars include building and maintaining roads, track and stations. The results combine published data with the projections and assumptions marked on this page.</p>
+
+  <h2 id="partsh">Where your CO₂ comes from</h2>
+  <table id="parts" class="keep"></table>
+  <p class="muted small">Whole numbers per person per km. Rounded parts may differ slightly from the total.</p>
+
+  <section class="card beyond" id="beyond-co2">
+    <h2>Beyond CO₂: fine dust, NOx and noise</h2>
+    <p class="lead">CO₂ warms the climate. Fine dust (PM2.5) and nitrogen oxides (NOx) harm health in the street. Noise harms health too.</p>
+    <p class="muted small" id="beyondIntro"></p>
+
+    <h3>Fine dust, PM2.5 <span class="muted small u">grams per person per year</span></h3>
+    <div class="legend"><span><i style="background:var(--accent2)"></i>Exhaust</span><span><i style="background:#ff7fa8"></i>Brakes</span><span><i style="background:var(--accent)"></i>Tyres</span><span><i style="background:#8fd694"></i>Road wear</span><span><i style="background:#c7a4ff"></i>Rail wear</span></div>
+    <div class="cmp" id="pmBars"></div>
+    <p class="small" id="tramNote">Trams score highest because their fine dust includes wear from wheels, rails and overhead lines; we use the Dutch total as published. <span class="tagk k-data">Data</span></p>
+
+    <div class="brakebox">
+      <label>EV and robotaxi brake-dust reduction <select id="brakeCut">
+        <option value="0.83" selected>83% less: EEA guidebook (default)</option>
+        <option value="0.97">97% less: Woo 2026 on-road study</option>
+      </select></label>
+      <div class="meta"><span class="tagk k-data">Data</span> published factor or on-road measurement</div>
+    </div>
+
+    <details class="pmd" open style="margin-top:1rem"><summary style="font-size:1.05rem">Where the fine dust comes from</summary>
+      <div id="pmParts"></div>
+    </details>
+    <p class="meta">Fine dust: <span class="tagk k-data">Data</span> Dutch starting totals and published wear factors <span class="tagk k-own">Assumption</span> tyre wear scaled to weight, rail PM2.5 share and smooth driving.</p>
+    <ul class="small" id="dustPoints">
+      <li><b>Electric cars: no exhaust dust.</b> Default: 83% less brake dust (EEA guidebook). High end: 96–98% less (Woo 2026, on-road).</li>
+      <li><b>EVs are heavier.</b> <span class="tagk k-own">Assumption</span> Tyre wear rises with weight. Tyres and road wear now make up most EV fine dust.</li>
+      <li><b>Robotaxis add empty-km dust.</b> <span class="tagk k-proj">Projection</span> Mature network: 22% empty km. A lighter Cybercab wears tyres less.</li>
+      <li><b>Smooth driving is assumed.</b> <span class="tagk k-own">Assumption</span> Robotaxis: 10% less tyre and brake dust.</li>
+    </ul>
+
+    <h3>Nitrogen oxides, NOx <span class="muted small u">grams per person per year, from the exhaust</span></h3>
+    <div class="cmp nox" id="noxBars"></div>
+    <p class="meta" style="margin-top:8px" id="noxTag"></p>
+    <p class="muted small" style="margin-top:8px">Electric modes have no exhaust. Making the electricity still causes some NOx, but at the power plant, not in the street.</p>
+
+    <h3>Noise</h3>
+    <div class="noise">
+      <div><b>Below about 30 km/h</b>The engine is the main noise, so EVs are quieter. Since July 2021 new electric cars in the EU must make a warning sound below 20 km/h, so the gap is smaller now. <span class="tagk k-data">Data</span> A 2025 Danish test found EVs only about 1 dB quieter, but listeners still rated them as quieter.</div>
+      <div><b>Above about 50 km/h</b>Tyre and road noise dominate. EVs and petrol cars sound about the same.</div>
+      <div><b>Buses, trams and trains</b>Loud per vehicle, but they carry many people. Diesel buses are the noisiest to start and pull away. Electric buses are quieter in town.</div>
+    </div>
+
+    <details id="sources" style="margin-top:1rem"><summary style="font-size:1.05rem">Sources and uncertainty</summary>
+      <ul class="small">
+        <li><span class="tagk k-data">Data</span> Exhaust dust, total wear dust and NOx: CE Delft, <a href="https://ce.nl/publicaties/stream-personenvervoer/" rel="noopener">STREAM Personenvervoer 2024</a> (Feb 2025), Dutch averages for 2022. Train = average Dutch train, which includes some diesel regional trains. CE Delft counts 25% less wear for all electric vehicles. Here, electric wear is rebuilt part by part from the petrol car and diesel bus figures.</li>
+        <li><span class="tagk k-data">Data</span> Split into brakes, tyres and road wear: <a href="https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/1-energy/1-a-combustion/1-a-3-b-vi" rel="noopener">EMEP/EEA guidebook 2023</a> (update 2026), Tables 3-4 to 3-9. Cars use the medium passenger car shares. Buses use the heavy-duty formulas; <span class="tagk k-own">Assumption</span> own assumption: a two-axle bus, half loaded. Electric buses: 80% less brake wear, same tyre and road wear as diesel buses.</li>
+        <li><span class="tagk k-data">Data</span> From PM10 to PM2.5: wear dust is published by CE Delft as PM10. Each part is converted to PM2.5 with the European guidebook shares: brakes 40%, tyres 70%, road wear 54%. Rails: about half <span class="tagk k-own">Assumption</span> (estimate).</li>
+        <li>Brakes of electric cars: <span class="tagk k-data">Data</span> default for EVs and robotaxis: 83% less, from the EEA guidebook. <span class="tagk k-data">Data</span> High end: Woo et al., <a href="https://doi.org/10.1016/j.wear.2025.206392" rel="noopener">Wear (2026)</a>, on-road measurements: 96 to 98% less for pure EVs; the alternative setting uses 97%. Other studies measured smaller cuts in brake PM2.5: <a href="https://doi.org/10.1016/j.jhazmat.2025.137433" rel="noopener">Yin et al. (2025)</a> found 75 to 87%. <span id="regenNote"></span></li>
+        <li>Weight: OECD, <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/12/non-exhaust-particulate-emissions-from-road-transport_707739b7/4a4dc6ca-en.pdf" rel="noopener">Non-exhaust Particulate Emissions from Road Transport</a> (2020). <span class="tagk k-own">Assumption</span> Tyre wear is scaled in proportion to weight (OECD's linear model). OECD uses 75% less brake wear for EVs and found: light EVs 11 to 13% less wear dust than petrol cars, heavy long-range EVs 3 to 8% more. Own derivation: EV = 24% heavier than a petrol car (EMEP/EEA, citing Timmers &amp; Achten 2016). Cybercab = 1,412 kg (<a href="https://electrek.co/2026/06/15/tesla-cybercab-epa-specs-curb-weight-battery-motor-power/" rel="noopener">EPA filing via Electrek</a>), plus 37.5 kg for a passenger to match the EEA average conventional car of 1,564 kg. Road wear is kept the same for all cars, as in OECD.</li>
+        <li><span class="tagk k-own">Assumption</span> Smooth driving: own assumption, 10% less tyre and brake dust for robotaxis. EEA says smooth driving makes tyres last longer, without giving a number. <a href="https://doi.org/10.1016/j.trd.2025.105027" rel="noopener">Liu et al. (2025)</a> found 22.8% less brake PM2.5 with people trained to drive more smoothly. No measurement for robotaxis was found.</li>
+        <li><span class="tagk k-own">Assumption</span> Lifted road dust: cars also lift dust that is already lying on the road. That dust is not in the totals, because comparable figures for bus, train and tram are missing. OECD 2020, Table 3.6, same per km for petrol cars and EVs. <span id="resusNote"></span> European inventories leave it out to avoid counting dust twice (EMEP/EEA).</li>
+        <li><span class="tagk k-data">Data</span> Trains and trams: brakes, wheels, rails and overhead lines together. CE Delft gives no split, and trams are not assumed to be the same as cars. Their Dutch totals stay as published.</li>
+        <li><span class="tagk k-data">Data</span> Warning sound (AVAS): EU Regulation 540/2014, mandatory for new electric and hybrid cars from 1 July 2021.</li>
+        <li><span class="tagk k-data">Data</span> Noise at low speed: Dahl et al., <a href="https://pub.dega-akustik.de/DAS-DAGA_2025/files/upload/paper/595.pdf" rel="noopener">Noise differences between electric and conventional cars at low speeds</a>, DAS/DAGA 2025.</li>
+        <li>Uncertain: wear dust varies a lot with weight, driving style, road and weather. Robotaxi figures include the empty-km share chosen above; driving around to find a parking spot is not added for private cars. Bus figures follow the scenario: <span class="tagk k-data">Data</span> 53% electric buses today, <span class="tagk k-proj">Projection</span> all electric in 2030–2035.</li>
+      </ul>
+    </details>
+  </section>
+
+  <h2 id="robotaxis">Robotaxis: for and against</h2>
+  <div class="grid">
+    <div class="card"><b>Could lower CO₂</b><ul>
+      <li><span class="tagk k-proj">Projection</span> One car drives many more km, so fewer cars are built. Tesla's design target is 805,000 km per Cybercab.</li>
+      <li><span class="tagk k-data">Data</span> Small and efficient: about 10.6 kWh per 100 km by Tesla's own figures.</li>
+      <li><span class="tagk k-proj">Projection</span> Simulations that replace car trips find 75–91% less CO₂.</li>
+      <li><span class="tagk k-data">Data</span> Driving software can drive smoother: up to 9% less energy in one study.</li></ul></div>
+    <div class="card"><b>Could raise CO₂</b><ul>
+      <li><span class="tagk k-data">Data</span> <b>Early fleets today:</b> in California in 2025, 45% of robotaxi miles had no rider. <span class="tagk k-proj">Projection</span> The calculator starts with a mature network at 22% empty km, based on a city simulation. If a mature network still drives more empty km, it causes more CO₂.</li>
+      <li><span class="tagk k-proj">Projection</span> More travel: Dutch analysis expects 40–70% more car traffic with fully self-driving cars. About half is empty driving.</li>
+      <li>Self-driving computers and sensors add 3–20% to the car's CO₂.</li>
+      <li>Riders may leave the train, bus or bike, which are often cleaner.</li>
+      <li>If cars wear out fast, more cars get built: one study found +170% over 30 years.</li></ul></div>
+  </div>
+
+  <details class="card"><summary>How it's calculated</summary>
+    <p><b>g per person per km = (building ÷ lifetime km + energy per km × CO₂ per kWh + upkeep + roads or track) ÷ people in the vehicle.</b> For trains and trams, energy, vehicle and track are counted per seat-km and divided by the share of seats filled.
+    For a robotaxi, this is multiplied by 1 ÷ (1 − share of empty km). Per year = g per km × km per year.</p>
+    <p>Every input, its value and source is listed in <a href="model.js"><code>model.js</code></a> and on the Grok Bot page version. <span class="tagk k-own">Assumption</span> Own assumptions are marked there: Dutch and German 2030 grid (scaled from PBL and UBA projections), Cybercab +10% charging losses, Cybercab body CO₂ = average EU electric car, and the +10% / +35% extra-travel picks. The starting values are 13,000 km per year and 1.3 people per car trip; change them to match your own travel.</p>
+    <p><b>Fine dust (PM2.5):</b> exhaust plus brakes, tyres and road wear. Petrol car and diesel bus wear comes from CE Delft and is split with EMEP/EEA shares. Electric vehicle and robotaxi wear is then calculated from those parts. Trains and trams keep their combined Dutch rail figure. Details and assumptions are under "Sources and uncertainty" in the Beyond CO₂ panel and in <a href="beyond.js"><code>beyond.js</code></a>.</p>
+    <p>Main sources: CE Delft STREAM 2024; UIC 2011 rail infrastructure; mobitool (ecoinvent); NS Jaarverslag 2025; ProRail scope 3 report 2025; ICCT 2025 EU car lifecycle study; Ember 2026 via Our World in Data; PBL KEV 2025; UBA Projektionsbericht 2025; co2emissiefactoren.nl (CE Delft STREAM); Schelte et al. 2021 (e-moped); Gawron et al. 2018; Henao &amp; Marshall 2019; California robotaxi study (Sustainability, 2026); Coimbra SAEV study 2024; ITF 2020; Wadud et al. 2016; ESB 2025; Tesla figures via Wikipedia, Not a Tesla App and InsideEVs.</p>
+  </details>
+</main>
+<footer><div class="in">
+  <p>CO₂ calculator for <a href="../#tesla-and-the-ev-push">Elon Musk: a balanced sum-up</a>, by Timo Jissink. Preview, not yet published.</p>
+</div></footer>
+<script src="model.js"></script>
+<script src="beyond.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
