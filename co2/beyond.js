@@ -29,10 +29,12 @@ const BEYOND = {
     road:  0.0760,
   },
 
-  // Woo et al., Wear (2026): on-road measurements, pure EVs 96-98% less brake wear particles than ICE cars.
-  // OWN: midpoint. Other PM2.5 tests found smaller cuts (Yin et al. 2025: 75-87%); EEA guidebook: 83%.
-  evBrakeCut: 0.97,
+  // Default: EEA guidebook, 83% less brake wear for EVs. Yin et al. 2025: 75-87%.
+  // High end: Woo et al., Wear (2026): on-road measurements, pure EVs 96-98% less brake wear particles than ICE cars.
+  // OWN: 97% is the midpoint of that range; optional alternative.
+  evBrakeCut: 0.83,
   guidebookBrakeCut: 0.83,
+  onRoadBrakeCut: 0.97,
   busBrakeCut: 0.80,          // EEA: electric urban buses 80% less brake wear; same tyre and road wear as diesel buses
 
   // Tyre wear scales in proportion to vehicle weight: OECD 2020, Table 3.1, linear model; EEA (Oroumiyeh & Zhu 2021).
@@ -73,7 +75,7 @@ function wearParts(mode, o) {
   }
   const p = splitWear(B.petrol.wear10, B.carTsp);
   // Road wear: same for all passenger cars (OECD 2020).
-  const ev = { brake: p.brake * (1 - B.evBrakeCut), tyre: p.tyre * B.evWeight, road: p.road, rail: 0 };
+  const ev = { brake: p.brake * (1 - (o.brakeCut !== undefined ? o.brakeCut : B.evBrakeCut)), tyre: p.tyre * B.evWeight, road: p.road, rail: 0 };
   if (mode === 'bev') return ev;
   const tyre = o.rtVehicle === 'euev' ? ev.tyre : p.tyre * B.cybercabKg / B.petrolKg;
   const s = 1 - B.smoothCut;

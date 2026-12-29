@@ -9,3 +9,5 @@ Data checked 25 Nov 2026. v2 (25 Nov, 02:30): train/tram/bus occupancy sliders, 
 
 Site preview (29 Dec 2026): branch preview-co2-calculator, folder co2/ in timo-jissink/elon-musk. Adds beyond.js and the "Beyond CO2" panel (PM2.5 exhaust vs wear, NOx, noise). Beyond CO2 sources: OECD 2020 non-exhaust report, EMEP/EEA guidebook wear chapter, Dahl et al. DAS/DAGA 2025 (linked on the page).
 PM2.5 split (29 Dec 2026): brakes, tyres and road wear; trains and trams remain combined rail wear. Resuspended road dust is shown separately for cars.
+
+Review fixes (29 Dec 2026): shared English/Dutch UI in app.js; Dutch page at ../nl/co2/. Robotaxi defaults represent a mature network (projection): 22% empty km, Cybercab, 805,000 km Tesla design target. Early fleets (45%) are selectable. EV and robotaxi brake-dust reduction defaults to 83% (EEA); 97% (Woo 2026) is optional. Pages mark values as Data, Projection or Assumption.

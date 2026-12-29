@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>CO₂-rekenhulp: benzine, elektrisch, robotaxi, bus en trein | Elon Musk in context</title>
+<meta content="noindex" name="robots"/>
+<link href="https://muskincontext.nl/co2/" hreflang="en" rel="alternate"/>
+<link href="https://muskincontext.nl/nl/co2/" hreflang="nl" rel="alternate"/>
+<link href="https://muskincontext.nl/co2/" hreflang="x-default" rel="alternate"/>
+<link href="../../favicon.ico" rel="icon" sizes="48x48"/>
+<link as="font" crossorigin="" href="../../fonts/atkinson-hyperlegible-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="../../style.css?v=16.1.0" rel="stylesheet"/>
+<meta content="Vergelijk de CO₂ tijdens de hele levensduur van benzine-, diesel-, hybride en elektrische auto’s, elektrische scooters, openbaar vervoer en robotaxi’s. Elk cijfer met bron." name="description"/>
+<style>
+  [hidden]{display:none!important}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+  .back{display:inline-block;margin-bottom:.4rem;font-size:1rem}
+  h1{font-size:2rem;line-height:1.2;margin:.2em 0 .3em} h2{font-size:1.4rem;margin:1.6em 0 .5em}
+  .muted{color:var(--muted)} .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px} .tabs button{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  label{display:flex;flex-direction:column;gap:6px;color:var(--muted)} label b{color:var(--text)}
+  select,input[type=range]{font:inherit;width:100%} select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}
+  input[type=range]{accent-color:var(--accent);height:28px}
+  .take{font-size:1.25rem;font-weight:700;border-left:4px solid var(--accent);padding-left:14px}
+  .bar{margin:10px 0} .bar .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+  .bar .track{background:var(--line);border-radius:6px;height:16px;overflow:hidden;margin-top:4px}
+  .bar .fill{background:var(--accent);height:100%} .bar.mine .fill{background:var(--accent2)} .bar.mine .name{font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:1rem} td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top} td.n{text-align:right;white-space:nowrap}
+  details summary{cursor:pointer;font-weight:700;font-size:1.2rem}
+  ul{padding-left:1.2em}
+  .beyond{border-left:4px solid var(--accent2)}
+  .beyond h2{margin-top:0}
+  .beyond h3{font-size:1.12rem;margin:1.3em 0 .4em}
+  .beyond .lead{margin:.2rem 0 .6rem}
+  .cmp{display:grid;gap:8px}
+  .cmp .r{display:grid;grid-template-columns:8.2rem 1fr auto;align-items:center;gap:10px;font-size:1rem}
+  .cmp .r .nm{line-height:1.25}
+  .cmp .track{display:flex;background:var(--line);border-radius:6px;height:18px;overflow:hidden}
+  .cmp .ex{background:var(--accent2);height:100%} .cmp .wr{background:var(--accent);height:100%}
+  .cmp .val{white-space:nowrap;font-variant-numeric:tabular-nums;min-width:4.2rem;text-align:right}
+  .cmp .r.mine .nm{font-weight:700}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.95rem;color:var(--muted);margin:.2rem 0 .6rem}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+  .nox .wr{background:#c7a4ff}
+  .cmp .pmseg{height:100%;flex:none}
+  .pmd{margin:1rem 0 .8rem}
+  .pmd .pr{border-bottom:1px solid var(--line);padding:9px 0}
+  .pmd .ph{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .pmd .ph span{font-variant-numeric:tabular-nums} .pmd .ph span+span{font-weight:700}
+  .pmd .pr.mine .ph span:first-child{font-weight:700}
+  .pmd .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.92rem}
+  .pmd .pg.rail{grid-template-columns:repeat(2,1fr)}
+  .pmd .pg small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+  .pmd .pg b{font-weight:400;font-variant-numeric:tabular-nums}
+  table.bt{font-size:.98rem} table.bt td.n,table.bt th.n{text-align:right;white-space:nowrap}
+  .noise{display:grid;gap:8px} .noise div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1rem;line-height:1.5}
+  .noise b{display:block}
+  .small{font-size:.95rem}
+  .beyond h3 .u{display:block;font-weight:400;font-size:.92rem}
+  @media (max-width:640px){
+    table.keep{display:table;width:100%} table.keep tbody{display:table-row-group} table.keep thead{display:table-header-group}
+    table.keep tr{display:table-row;background:none;border:0;border-radius:0;margin:0;padding:0}
+    table.keep td,table.keep th{display:table-cell;border-bottom:1px solid var(--line)}
+    table.keep td::before{content:none}
+    table.bt{font-size:.86rem} table.bt td,table.bt th{padding:7px 4px}
+    table.bt th.n{white-space:normal;line-height:1.25;vertical-align:bottom}
+  }
+  @media (max-width:480px){
+    body{font-size:1.05rem}
+    h1{font-size:1.7rem}
+    .card{padding:14px}
+    .cmp .r{grid-template-columns:6.2rem 1fr auto;gap:8px;font-size:.95rem}
+    .cmp .val{min-width:3.6rem}
+    table.bt{font-size:.88rem} table.bt td,table.bt th{padding:6px 4px}
+  }
+  ul{padding-left:1.2em}
+
+  .tagk{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;font-size:.8125rem;font-weight:700;line-height:1.35;letter-spacing:0;word-spacing:0;white-space:nowrap;border:1px solid;border-radius:999px;padding:1px 7px;margin:1px 0}
+  .tagk.k-data{color:#8fd694;border-color:#3d6142;background:#142019}
+  .tagk.k-proj{color:#ffc46b;border-color:#70572e;background:#261f13}
+  .tagk.k-own{color:#d0b6ff;border-color:#5b487e;background:#211b2e}
+  .tagk.k-user{color:#9ccfff;border-color:#36536b;background:#14202a}
+  .keylegend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;font-size:.9rem;line-height:1.45;color:var(--muted);margin:12px 0}
+  .keylegend span.ki{display:inline-flex;align-items:center;gap:5px}
+  .primary .grid{margin-top:0}
+  label.range{display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:3px;align-items:baseline;line-height:1.35}
+  label.range input{grid-column:1/-1}
+  label.range .lt{grid-column:1;grid-row:1}
+  label.range b{grid-column:2;grid-row:1;white-space:nowrap}
+  label{min-width:0}
+  select{min-width:0;text-overflow:ellipsis}
+  .ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .ctl label{line-height:1.4}
+  .meta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;color:var(--muted);font-size:.9rem;line-height:1.4}
+  .avg{padding:12px 18px}
+  .avg>summary{font-size:1.05rem;line-height:1.4}
+  .avg>summary small{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-left:1.3em}
+  .avg>.tabs{margin-top:14px}
+  .rtbox{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+  .rtbox h3{font-size:1.1rem;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .rtbox p,.avg p{margin:.5rem 0 0}
+  .rt-summary{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:10px 14px;margin:12px 0;line-height:1.5;font-size:.95rem}
+  .rt-summary p{margin:3px 0 0}
+  .rt-summary a{white-space:nowrap}
+  .mini{font:inherit;font-size:.9rem;line-height:1.35;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left}
+  .mini:hover,.mini:focus-visible{border-color:var(--accent)}
+  #result-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+  #result-heading .tagk{align-self:center}
+  .take{line-height:1.4}
+  #parts td small{display:block}
+  #parts .tagk{margin-left:5px}
+  .bar .name{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .pmd .pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .pmd .pg.rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pmd .pg>div{display:flex;align-items:center;justify-content:space-between;gap:5px;background:var(--bg2);border-radius:7px;padding:6px 8px;min-width:0}
+  .pmd .pg small{display:flex;align-items:center;color:var(--muted);font-size:.8125rem;line-height:1.3;white-space:nowrap;letter-spacing:0;word-spacing:0}
+  .pmd .pg small i{flex:none}
+  .pmd .pg b{font-weight:400;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;margin-left:auto}
+  .pmd .ph{align-items:center}
+  .noise div{ }
+  #beyond-co2 li{margin:.5em 0}
+  .brakebox{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px;margin:1rem 0 .6rem}
+  .brakebox label{flex:1 1 260px;line-height:1.4}
+  .facts{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+  .facts li{line-height:1.5}
+  .cmp .r{grid-template-columns:8.2rem minmax(0,1fr) auto}
+  .cmp .nm small.tagk{font-size:.8125rem}
+  main{overflow-wrap:break-word}
+  @media (max-width:480px){
+    main{padding:10px 14px 40px}
+    .back{font-size:.92rem;line-height:1.4;margin:0 0 4px}
+
+    h1{font-size:1.55rem;line-height:1.2;margin:0 0 10px}
+    .intro{font-size:.95rem;line-height:1.4;margin:0 0 10px}
+    .card{padding:12px;margin:10px 0}
+    .grid{gap:12px;margin-top:12px}
+    .primary .grid{grid-template-columns:1fr;gap:10px}
+    .primary .grid{ }
+    label{font-size:1rem;gap:4px;line-height:1.4}
+    #result-heading{font-size:1.3rem;margin:14px 0 8px}
+    #result-heading .muted{font-size:.9rem!important}
+    .take{font-size:1.1rem;margin:0 0 12px}
+    .cmp .r{grid-template-columns:6.4rem minmax(0,1fr) auto;gap:7px;font-size:.95rem}
+    .cmp .val{min-width:4.1rem}
+    .pmd .pg{gap:5px}
+    .pmd .pg>div{padding:6px 6px;gap:3px}
+    .pmd .pg small{font-size:.78rem}
+    .pmd .pg b{font-size:.9rem}
+    .bar .row{gap:2px 8px}
+    .topbar-in{padding-right:.9rem}
+    .keylegend{font-size:.85rem;gap:5px 10px}
+    select{padding:7px 6px}
+    .tagk{font-size:.78rem;padding:1px 6px}
+  }
+
+  .tagk {margin-right:3px}
+  .pmd .ph{flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 6px}
+  .pmd .ph .total{margin-left:auto;font-weight:700}
+  .pmd .ph span+span{font-weight:400}
+  .pmd .ph .total{font-weight:700}
+  @media (max-width:480px){
+    .bar .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 6px;line-height:1.35}
+    .bar .row>span:last-child{white-space:nowrap;text-align:right;font-size:.92rem}
+    .bar .name{row-gap:3px}
+  }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../#tesla-and-the-ev-push">Elon Musk: evenwichtig overzicht</a>
+<nav aria-label="Taal" class="langswitch"><a href="../../co2/" hreflang="en" lang="en" title="Read this page in English">EN</a><span aria-hidden="true" class="sep">|</span><span aria-current="page" lang="nl">NL</span></nav>
+</div></header>
+<main>
+<a class="back" href="../#tesla-and-the-ev-push">← Terug naar Tesla en de elektrische auto</a>
+<h1>Hoeveel CO₂ veroorzaken jouw reizen?</h1>
+<p class="muted intro">De bouw van het voertuig, brandstof of stroom, onderhoud, wegen, spoor en stations tellen allemaal mee. Door Timo Jissink. Gegevens gecontroleerd in november 2026.</p>
+<div aria-label="Legenda" class="keylegend" id="keylegend"><span class="ki"><span class="tagk k-data">Gegevens</span> gepubliceerd of gemeten</span><span class="ki"><span class="tagk k-proj">Verwachting</span> prognose, simulatie of doel</span><span class="ki"><span class="tagk k-own">Aanname</span> onze eigen schatting</span></div>
+<div class="card primary">
+<div class="grid">
+<label>Je voertuig <select id="vehicle"></select></label>
+<label class="range"><span class="lt">Km per jaar <span id="kmTag"><span class="tagk k-own">Aanname</span></span></span><b id="kmv">13.000 km</b><input id="km" max="40000" min="1000" step="500" type="range" value="13000"/></label>
+</div>
+</div>
+<h2 id="result-heading">Resultaat <span class="muted" style="font-size:1rem">kg CO₂ per persoon per jaar</span></h2>
+<p class="take" id="take"></p>
+<div aria-live="polite" class="rt-summary" id="rt-summary">
+<div class="meta"><b id="rtTitle">Standaardwaarden robotaxi: volwassen netwerk (verwachting)</b></div>
+<p id="rtSummary"></p>
+</div>
+<details class="card avg" id="averages">
+<summary>Pas de gemiddelden aan<small id="avgHint">Scenario, stroom, openbaar vervoer en robotaxi</small></summary>
+<div class="tabs" id="scenario">
+<button aria-pressed="true" data-v="today">Nu</button>
+<button aria-pressed="false" data-v="future">2030–2035</button>
+<button aria-pressed="false" data-v="cybercab">Robotaxiwereld</button>
+</div>
+<p class="muted small" id="scnote"></p>
+<div class="meta" id="scenarioTags" style="margin-top:8px"></div>
+<div class="grid">
+<div class="ctl"><label>Stroom <select id="grid">
+<option value="nl">Nederlands stroomnet</option><option value="eu">Europees gemiddeld stroomnet</option>
+<option value="de">Duits stroomnet</option><option value="solar">Zonnepanelen</option></select></label><div class="meta" id="gridTag"></div></div>
+<div class="ctl"><label class="range"><span class="lt">Mensen per autorit</span><b id="occv">1,3</b><input id="occ" max="4" min="1" step="0.1" type="range" value="1.3"/></label><div class="meta"><span class="tagk k-own">Aanname</span> beginwaarde</div></div>
+</div>
+<div class="grid">
+<div class="ctl"><label class="range"><span class="lt">Trein: bezette zitplaatsen</span><b id="trainOccv">29%</b><input id="trainOcc" max="80" min="10" step="1" type="range" value="29"/></label><div class="meta"><span class="tagk k-data">Gegevens</span> Nederlands gemiddelde: 29%</div></div>
+<div class="ctl"><label class="range"><span class="lt">Tram: bezette zitplaatsen</span><b id="tramOccv">35%</b><input id="tramOcc" max="90" min="10" step="1" type="range" value="35"/></label><div class="meta"><span class="tagk k-data">Gegevens</span> Nederlands gemiddelde: 35%</div></div>
+<div class="ctl"><label class="range"><span class="lt">Bus: mensen aan boord</span><b id="busOccv">8,1</b><input id="busOcc" max="40" min="2" step="0.1" type="range" value="8.1"/></label><div class="meta"><span class="tagk k-data">Gegevens</span> Nederlands gemiddelde: 8,1</div></div>
+</div>
+<p class="muted small">De beginwaarden voor openbaar vervoer zijn de Nederlandse gemiddelden. Zet de trein op 20% om een minder volle trein te zien.</p>
+<div class="rtbox" id="rtopts">
+<h3 id="rtHeading">Standaardwaarden robotaxi: volwassen netwerk (verwachting)</h3>
+<p class="muted small">We beoordelen de robotaxi als een volledig werkend netwerk, niet als een beginnende vloot. Hieronder kun je overschakelen naar de eerste vloten van nu.</p>
+<div class="grid">
+<div class="ctl"><label>Lege kilometers robotaxi <select id="empty"><option selected="" value="0.22">22%: volwassen netwerk (simulatie van een stad)</option><option value="0.41">41%: Uber/Lyft nu</option><option value="0.45">Eerste vloten nu: 45% lege kilometers (Californië 2025)</option></select></label>
+<div class="meta" id="emptyTag"></div>
+<button class="mini" id="earlyBtn" type="button">Eerste vloten nu: 45% lege kilometers (Californië 2025)</button>
+</div>
+<div class="ctl"><label>Levensduur robotaxi <select id="rtLife"><option selected="" value="805000">805.000 km: ontwerpdoel van Tesla</option><option value="336000">336.000 km: taxi via een app nu</option><option value="240000">240.000 km: gemiddelde auto (ICCT 2025)</option></select></label><div class="meta" id="lifeTag"></div></div>
+<div class="ctl"><label>Voertuig robotaxi <select id="rtCar"><option selected="" value="cybercab">Cybercab (cijfers van Tesla)</option><option value="euev">Gemiddelde Europese elektrische auto</option></select></label><div class="meta" id="carTag"></div></div>
+<div class="ctl"><label>Extra reizen omdat het zo makkelijk is <select id="rebound"><option value="0">Geen</option><option selected="" value="0.1">+10%: weinig</option><option value="0.35">+35%: veel</option></select></label><div class="meta"><span class="tagk k-own">Aanname</span> Telt alleen mee in Robotaxiwereld</div></div>
+</div>
+<ul class="facts small">
+<li><span class="tagk k-own">Aanname</span> <b>Gelijkmatig rijden:</b> 10% minder fijnstof door banden en remmen.</li>
+<li><span class="tagk k-data">Gegevens</span> <b>Regeneratief remmen:</b> dezelfde vermindering als bij de elektrische auto; pas dit aan onder Fijnstof. Standaard is 83% (handboek van het EEA).</li>
+<li><span class="tagk k-own">Aanname</span> <b>Laden en carrosserie:</b> Bij het energieverbruik van de Cybercab tellen we 10% laadverlies op. Voor de CO₂ van de carrosserie nemen we dezelfde waarde als voor een gemiddelde Europese elektrische auto.</li>
+</ul>
+<p class="muted small" id="rtScope"></p>
+</div>
+</details>
+<div id="bars"></div>
+<p class="muted">Alle balken omvatten de aanleg en het onderhoud van wegen, spoor, tramlijnen en stations. De resultaten combineren gepubliceerde gegevens met de verwachtingen en aannames die op deze pagina zijn gemarkeerd.</p>
+<h2 id="partsh">Waar je CO₂ vandaan komt</h2>
+<table class="keep" id="parts"></table>
+<p class="muted small">Afgeronde getallen per persoon per km. Door het afronden kunnen de opgetelde onderdelen iets afwijken van het totaal.</p>
+<section class="card beyond" id="beyond-co2">
+<h2>Meer dan CO₂: fijnstof, NOx en geluid</h2>
+<p class="lead">CO₂ warmt het klimaat op. Fijnstof (PM2.5) en stikstofoxiden (NOx) zijn schadelijk voor de gezondheid op straat. Ook geluid is slecht voor de gezondheid.</p>
+<p class="muted small" id="beyondIntro"></p>
+<h3>Fijnstof, PM2.5 <span class="muted small u">gram per persoon per jaar</span></h3>
+<div class="legend"><span><i style="background:var(--accent2)"></i>Uitlaat</span><span><i style="background:#ff7fa8"></i>Remmen</span><span><i style="background:var(--accent)"></i>Banden</span><span><i style="background:#8fd694"></i>Wegslijtage</span><span><i style="background:#c7a4ff"></i>Railslijtage</span></div>
+<div class="cmp" id="pmBars"></div>
+<p class="small" id="tramNote">De tram scoort het hoogst omdat het fijnstof ook slijtage van wielen, rails en bovenleidingen omvat; we gebruiken het Nederlandse totaal zoals het is gepubliceerd. <span class="tagk k-data">Gegevens</span></p>
+<div class="brakebox">
+<label>Minder remstof bij elektrische auto's en robotaxi's <select id="brakeCut">
+<option selected="" value="0.83">83% minder: EEA-handboek (standaard)</option>
+<option value="0.97">97% minder: onderzoek op de weg, Woo 2026</option>
+</select></label>
+<div class="meta"><span class="tagk k-data">Gegevens</span> gepubliceerde waarde of meting op de weg</div>
+</div>
+<details class="pmd" open="" style="margin-top:1rem"><summary style="font-size:1.05rem">Waar het fijnstof vandaan komt</summary>
+<div id="pmParts"></div>
+</details>
+<p class="meta">Fijnstof: <span class="tagk k-data">Gegevens</span> Nederlandse basiswaarden en gepubliceerde slijtagecijfers <span class="tagk k-own">Aanname</span> bandenslijtage naar gewicht, aandeel PM2.5 bij railverkeer en gelijkmatig rijden.</p>
+<ul class="small" id="dustPoints">
+<li><b>Elektrische auto's: geen fijnstof uit de uitlaat.</b> Standaard: 83% minder remstof (EEA-handboek). Hoogste waarde: 96–98% minder (Woo 2026, op de weg).</li>
+<li><b>Elektrische auto's zijn zwaarder.</b> <span class="tagk k-own">Aanname</span> Zwaardere auto's slijten hun banden sneller. Het grootste deel van het fijnstof van een elektrische auto komt nu van banden en wegdek.</li>
+<li><b>Lege kilometers van robotaxi's geven extra fijnstof.</b> <span class="tagk k-proj">Verwachting</span> Volwassen netwerk: 22% lege kilometers. Een lichtere Cybercab slijt zijn banden minder.</li>
+<li><b>Gelijkmatig rijden is een aanname.</b> <span class="tagk k-own">Aanname</span> Robotaxi's: 10% minder fijnstof door banden en remmen.</li>
+</ul>
+<h3>Stikstofoxiden, NOx <span class="muted small u">gram per persoon per jaar, uit de uitlaat</span></h3>
+<div class="cmp nox" id="noxBars"></div>
+<p class="meta" id="noxTag" style="margin-top:8px"></p>
+<p class="muted small" style="margin-top:8px">Elektrisch vervoer heeft geen uitlaat. Bij het opwekken van stroom komt nog wel NOx vrij, maar bij de elektriciteitscentrale, niet op straat.</p>
+<h3>Geluid</h3>
+<div class="noise">
+<div><b>Onder ongeveer 30 km/u</b>De motor maakt het meeste geluid, dus elektrische auto's zijn stiller. Sinds juli 2021 moeten nieuwe elektrische auto's in de EU onder 20 km/u een waarschuwingsgeluid maken, waardoor het verschil nu kleiner is. <span class="tagk k-data">Gegevens</span> Een Deense test uit 2025 mat slechts ongeveer 1 dB minder geluid bij elektrische auto's, maar luisteraars vonden ze toch stiller.</div>
+<div><b>Boven ongeveer 50 km/u</b>Het geluid van banden en wegdek overheerst. Elektrische auto's en benzineauto's klinken ongeveer hetzelfde.</div>
+<div><b>Bussen, trams en treinen</b>Luid per voertuig, maar ze vervoeren veel mensen. Dieselbussen maken het meeste lawaai bij het optrekken. Elektrische bussen zijn stiller in de stad.</div>
+</div>
+<details id="sources" style="margin-top:1rem"><summary style="font-size:1.05rem">Bronnen en onzekerheid</summary>
+<ul class="small">
+<li><span class="tagk k-data">Gegevens</span> Fijnstof uit de uitlaat, totaal fijnstof door slijtage en NOx: CE Delft, <a href="https://ce.nl/publicaties/stream-personenvervoer/" rel="noopener">STREAM Personenvervoer 2024</a> (feb 2025), Nederlandse gemiddelden voor 2022. Trein = gemiddelde Nederlandse trein, inclusief enkele regionale dieseltreinen. CE Delft rekent voor alle elektrische voertuigen met 25% minder slijtage. Hier berekenen we de slijtage van elektrische voertuigen per onderdeel op basis van de cijfers voor benzineauto's en dieselbussen.</li>
+<li><span class="tagk k-data">Gegevens</span> Verdeling over remmen, banden en wegdek: <a href="https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/1-energy/1-a-combustion/1-a-3-b-vi" rel="noopener">EMEP/EEA-handboek 2023</a> (update 2026), tabellen 3-4 tot en met 3-9. Voor auto's gebruiken we de verdeling van een middelgrote personenauto. Voor bussen gebruiken we de formules voor zwaar verkeer; <span class="tagk k-own">Aanname</span> eigen aanname: een bus met twee assen, voor de helft bezet. Elektrische bussen: 80% minder remslijtage, dezelfde slijtage van banden en wegdek als dieselbussen.</li>
+<li><span class="tagk k-data">Gegevens</span> Van PM10 naar PM2.5: CE Delft publiceert fijnstof door slijtage als PM10. Elk onderdeel wordt omgerekend naar PM2.5 met de aandelen uit het Europese handboek: remmen 40%, banden 70%, wegdek 54%. Railverkeer: ongeveer de helft <span class="tagk k-own">Aanname</span> (schatting).</li>
+<li>Remmen van elektrische auto's: <span class="tagk k-data">Gegevens</span> standaard voor elektrische auto's en robotaxi's: 83% minder, volgens het EEA-handboek. <span class="tagk k-data">Gegevens</span> Hoogste waarde: Woo et al., <a href="https://doi.org/10.1016/j.wear.2025.206392" rel="noopener">Wear (2026)</a>, metingen op de weg: 96 tot 98% minder voor volledig elektrische auto's; de andere instelling gebruikt 97%. Andere onderzoeken maten een kleinere afname van remstof (PM2.5): <a href="https://doi.org/10.1016/j.jhazmat.2025.137433" rel="noopener">Yin et al. (2025)</a> vonden 75 tot 87%. <span id="regenNote"></span></li>
+<li>Gewicht: OESO, <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/12/non-exhaust-particulate-emissions-from-road-transport_707739b7/4a4dc6ca-en.pdf" rel="noopener">Non-exhaust Particulate Emissions from Road Transport</a> (2020). <span class="tagk k-own">Aanname</span> De bandenslijtage neemt evenredig toe met het gewicht (het lineaire model van de OESO). De OESO rekent voor elektrische auto's met 75% minder remslijtage en vond: lichte elektrische auto's 11 tot 13% minder fijnstof door slijtage dan benzineauto's, zware elektrische auto's met een groot bereik 3 tot 8% meer. Eigen afleiding: een elektrische auto = 24% zwaarder dan een benzineauto (EMEP/EEA, onder verwijzing naar Timmers &amp; Achten 2016). Cybercab = 1.412 kg (<a href="https://electrek.co/2026/06/15/tesla-cybercab-epa-specs-curb-weight-battery-motor-power/" rel="noopener">EPA-document via Electrek</a>), plus 37,5 kg voor een passagier, om aan te sluiten bij de gemiddelde conventionele auto van 1.564 kg van het EEA. De slijtage van het wegdek houden we voor alle auto's gelijk, net als de OESO.</li>
+<li><span class="tagk k-own">Aanname</span> Gelijkmatig rijden: eigen aanname, 10% minder fijnstof door banden en remmen bij robotaxi's. Het EEA zegt dat banden langer meegaan als je gelijkmatig rijdt, maar noemt geen getal. <a href="https://doi.org/10.1016/j.trd.2025.105027" rel="noopener">Liu et al. (2025)</a> vonden 22,8% minder remstof (PM2.5) bij mensen die leerden gelijkmatiger te rijden. Er zijn geen metingen voor robotaxi's gevonden.</li>
+<li><span class="tagk k-own">Aanname</span> Opwaaiend stof van de weg: auto's doen ook stof opwaaien dat al op de weg ligt. Dat stof zit niet in de totalen, omdat vergelijkbare cijfers voor bus, trein en tram ontbreken. OESO 2020, tabel 3.6, gelijk per km voor benzineauto's en elektrische auto's. <span id="resusNote"></span> Europese emissieoverzichten laten dit weg om te voorkomen dat stof dubbel wordt geteld (EMEP/EEA).</li>
+<li><span class="tagk k-data">Gegevens</span> Treinen en trams: remmen, wielen, rails en bovenleidingen samen. CE Delft geeft geen verdeling en we gaan er niet van uit dat trams hetzelfde zijn als auto's. Hun Nederlandse totalen blijven zoals gepubliceerd.</li>
+<li><span class="tagk k-data">Gegevens</span> Waarschuwingsgeluid (AVAS): EU-verordening 540/2014, verplicht voor nieuwe elektrische en hybride auto's vanaf 1 juli 2021.</li>
+<li><span class="tagk k-data">Gegevens</span> Geluid bij lage snelheid: Dahl et al., <a href="https://pub.dega-akustik.de/DAS-DAGA_2025/files/upload/paper/595.pdf" rel="noopener">Noise differences between electric and conventional cars at low speeds</a>, DAS/DAGA 2025.</li>
+<li>Onzeker: fijnstof door slijtage verschilt sterk per gewicht, rijstijl, weg en weersomstandigheden. De cijfers voor robotaxi's omvatten het hierboven gekozen aandeel lege kilometers; rondrijden om een parkeerplaats te zoeken tellen we niet mee voor privéauto's. De cijfers voor bussen volgen het scenario: <span class="tagk k-data">Gegevens</span> 53% elektrische bussen nu, <span class="tagk k-proj">Verwachting</span> alle bussen elektrisch in 2030–2035.</li>
+</ul>
+</details>
+</section>
+<h2 id="robotaxis">Robotaxi's: voor en tegen</h2>
+<div class="grid">
+<div class="card"><b>Kan CO₂ verlagen</b><ul>
+<li><span class="tagk k-proj">Verwachting</span> Eén auto rijdt veel meer kilometers, waardoor er minder auto's worden gebouwd. Het ontwerpdoel van Tesla is 805.000 km per Cybercab.</li>
+<li><span class="tagk k-data">Gegevens</span> Klein en zuinig: ongeveer 10,6 kWh per 100 km volgens de eigen cijfers van Tesla.</li>
+<li><span class="tagk k-proj">Verwachting</span> Simulaties waarin robotaxi's autoritten vervangen, vinden 75–91% minder CO₂.</li>
+<li><span class="tagk k-data">Gegevens</span> Zelfrijdende software kan gelijkmatiger rijden: in één onderzoek tot 9% minder energie.</li></ul></div>
+<div class="card"><b>Kan CO₂ verhogen</b><ul>
+<li><span class="tagk k-data">Gegevens</span> <b>Eerste vloten nu:</b> in Californië werd in 2025 45% van de kilometers van robotaxi's zonder passagier gereden. <span class="tagk k-proj">Verwachting</span> De rekenhulp begint met een volwassen netwerk met 22% lege kilometers, gebaseerd op een simulatie van een stadsnetwerk. Als ook een volwassen netwerk meer lege kilometers rijdt, veroorzaakt het meer CO₂.</li>
+<li><span class="tagk k-proj">Verwachting</span> Meer reizen: een Nederlandse analyse verwacht 40–70% meer autoverkeer met volledig zelfrijdende auto's. Ongeveer de helft daarvan zijn ritten zonder passagiers.</li>
+<li>Computers en sensoren voor zelfrijden voegen 3–20% toe aan de CO₂ van de auto.</li>
+<li>Reizigers kunnen de trein, bus of fiets laten staan, terwijl die vaak schoner zijn.</li>
+<li>Als auto's snel verslijten, worden er meer auto's gebouwd: één onderzoek vond +170% over 30 jaar.</li></ul></div>
+</div>
+<details class="card"><summary>Zo wordt het berekend</summary>
+<p><b>gram per persoon per km = (bouw ÷ kilometers tijdens de levensduur + energie per km × CO₂ per kWh + onderhoud + wegen of spoor) ÷ mensen in het voertuig.</b> Voor treinen en trams worden energie, voertuig en spoor per zitplaatskilometer berekend en gedeeld door het aandeel bezette zitplaatsen. Voor een robotaxi wordt dit vermenigvuldigd met 1 ÷ (1 − aandeel lege kilometers). Per jaar = gram per km × km per jaar.</p>
+<p>Elke invoerwaarde staat met de bijbehorende bron in <a href="../../co2/model.js"><code>model.js</code></a> en in de versie op de Grok Bot-pagina. <span class="tagk k-own">Aanname</span> Eigen aannames zijn daar aangegeven: het Nederlandse en Duitse stroomnet in 2030 (omgerekend uit prognoses van PBL en UBA), Cybercab +10% laadverlies, CO₂ van de Cybercab-carrosserie = gemiddelde Europese elektrische auto, en de keuzes van +10% / +35% extra reizen. De beginwaarden zijn 13.000 km per jaar en 1,3 mensen per autorit; pas ze aan je eigen reizen aan.</p>
+<p><b>Fijnstof (PM2.5):</b> uitlaat plus remmen, banden en wegdek. De slijtagecijfers voor benzineauto's en dieselbussen komen van CE Delft en zijn verdeeld met de aandelen van EMEP/EEA. De slijtage van elektrische voertuigen en robotaxi's wordt vervolgens uit die onderdelen berekend. Treinen en trams houden hun gezamenlijke Nederlandse cijfer voor railverkeer. Details en aannames staan onder "Bronnen en onzekerheid" bij Meer dan CO₂ en in <a href="../../co2/beyond.js"><code>beyond.js</code></a>.</p>
+<p>Belangrijkste bronnen: CE Delft STREAM 2024; UIC 2011 railinfrastructuur; mobitool (ecoinvent); NS Jaarverslag 2025; ProRail scope 3-rapport 2025; ICCT 2025 onderzoek naar de levenscyclus van auto's in de EU; Ember 2026 via Our World in Data; PBL KEV 2025; UBA Projektionsbericht 2025; co2emissiefactoren.nl (CE Delft STREAM); Schelte et al. 2021 (elektrische scooter); Gawron et al. 2018; Henao &amp; Marshall 2019; onderzoek naar robotaxi's in Californië (Sustainability, 2026); Coimbra SAEV-onderzoek 2024; ITF 2020; Wadud et al. 2016; ESB 2025; cijfers van Tesla via Wikipedia, Not a Tesla App en InsideEVs.</p>
+</details>
+</main>
+<footer><div class="in">
+<p>CO₂-rekenhulp bij <a href="../#tesla-and-the-ev-push">Elon Musk: evenwichtig overzicht</a>, door Timo Jissink. Voorbeeld, nog niet gepubliceerd.</p>
+</div></footer>
+<script src="../../co2/model.js"></script>
+<script src="../../co2/beyond.js"></script>
+<script src="../../co2/app.js"></script>
+</body>
+</html>
+
