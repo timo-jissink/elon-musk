@@ -192,58 +192,58 @@
   }
 
   /* Fine dust overview */
-  .dust{margin-top:1.3em}
+  .dust{margin:1.3em 0 12px;--dust-total-space:4.5rem;font-family:var(--font);font-variant-numeric:normal;font-feature-settings:"zero" 0}
   .dust>h3{margin-top:0}
-  .dust-take{font-size:1.08rem;font-weight:700;line-height:1.4;margin:0 0 6px}
-  .dust-basis{color:var(--muted);font-size:.92rem;line-height:1.45;margin:0 0 14px}
-  .dust .legend{margin:0 0 8px;gap:6px 16px}
-  .dust-row{display:grid;grid-template-columns:8.4rem minmax(0,1fr) 4.6rem;align-items:center;gap:12px;width:100%;min-height:44px;margin:0;padding:7px 4px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .dust-take{font-size:1.03rem;font-weight:400;line-height:1.5;margin:0 0 14px}
+  .dust-basis{color:var(--muted);font-size:.92rem;line-height:1.45;margin:10px 0 0}
+  .dust .legend{margin:0 0 8px;gap:6px 16px;line-height:1.4}
+  .dust-rail-key{flex-basis:100%}
+  .dust-row{-webkit-tap-highlight-color:transparent;box-sizing:border-box;display:grid;grid-template-columns:13.2rem minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:44px;margin:0;padding:7px 4px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
   .dust-row:hover{background:var(--bg2)}
   .dust-row:focus-visible{outline:2px solid var(--muted);outline-offset:1px}
-  .dust-row[aria-expanded=true]{background:var(--bg2)}
-  .dust-row .dn{line-height:1.3;overflow-wrap:break-word}
-  .dust-row.mine .dn{font-weight:700}
-  .dust-track{display:flex;height:22px;background:var(--bg2);border-radius:4px;overflow:hidden;min-width:0}
-  .dust-seg{display:block;height:100%;flex:none;box-sizing:border-box}
+  .dust-row[aria-expanded=true]{background:var(--line)}
+  .dust-row .dn,.dust-row.mine .dn{font-weight:400;line-height:1.3;overflow-wrap:break-word}
+  .dust .tagk{color:var(--muted);font-weight:400;white-space:nowrap;word-spacing:0}
+  .dust-plot{display:flex;align-items:center;min-width:0;width:100%}
+  .dust-track{display:flex;flex:none;height:22px;border-radius:3px;overflow:hidden;min-width:0}
+  .dust-seg{display:block;height:100%;flex:none;box-sizing:border-box;background:var(--c)}
   .dust-seg+.dust-seg{border-left:1px solid var(--card)}
-  .dust-row strong{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .dust-detail{margin:0 4px 6px;padding:8px 10px;background:var(--bg2);border-radius:0 0 8px 8px;color:var(--text);font-size:.95rem;line-height:1.6}
-  .dust-detail span{display:inline-block;margin-right:14px;white-space:nowrap}
-  .dust-detail b{font-weight:400;font-variant-numeric:tabular-nums}
+  .dust i.dust-swatch{background:var(--c)}
+  .dust .dust-seg.rail,.dust i.dust-swatch.rail{background:repeating-linear-gradient(135deg,var(--c) 0 5px,#526b58 5px 7px)}
+  .dust-total{margin-left:8px;font-family:var(--font);font-variant-numeric:normal;font-weight:400;white-space:nowrap}
+  .dust .dust-detail,.dust table.dust-table{font-family:var(--font);font-variant-numeric:normal;font-feature-settings:"zero" 0}
+  .dust-detail{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 4px 6px;padding:8px 10px;background:var(--bg2);border-radius:0 0 8px 8px;color:var(--text);font-size:.95rem;line-height:1.5}
+  .dust-detail b{font-weight:400;white-space:nowrap;flex:none}
+  .dust-detail b,.dust-total,.dust-cell-value{font-family:var(--font);font-variant-numeric:normal}
   .dust-hint{color:var(--muted);font-size:.9rem;margin:8px 0}
   .dust-numbers{margin:10px 0 12px}
   .dust-numbers>summary{font-size:1rem}
-  table.dust-table{margin-top:10px;font-size:.9rem;font-variant-numeric:tabular-nums}
+  table.dust-table{margin-top:10px;font-size:.9rem;line-height:1.4;table-layout:fixed;width:100%}
   table.dust-table th,table.dust-table td{padding:7px 5px;text-align:right;vertical-align:middle}
-  table.dust-table th:first-child{text-align:left}
+  table.dust-table th:first-child{text-align:left;width:31%}
+  table.dust-table th:nth-child(5){width:21%}
+  table.dust-table th:nth-child(6){width:12%}
   table.dust-table tbody th{font-weight:400}
-  @media (max-width:560px){
-    .dust-row{grid-template-columns:6.5rem minmax(0,1fr) 3.8rem;gap:7px;padding:7px 0;min-height:46px;font-size:.93rem}
-    .dust-row strong{font-size:.95rem}
-    .dust .legend{font-size:.9rem;gap:5px 12px}
-    .dust-take{font-size:1.02rem}
+  table.dust-table th{text-transform:none;letter-spacing:normal}
+  .dust-cell-label,.dust-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:-1px}
+  @media (max-width:640px){
+    .dust{--dust-total-space:4rem}
+    .dust-row{grid-template-columns:minmax(0,1fr);gap:5px;padding:8px 0;min-height:46px;font-size:.97rem}
+    .dust .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.9rem;gap:5px 12px}
+    .dust-rail-key{grid-column:1/-1}
+    .dust-take{font-size:1rem}
+    .dust-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+    .dust-detail>span{display:flex;justify-content:space-between;gap:12px}
     table.dust-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     table.dust-table,table.dust-table tbody{display:block;width:100%}
-    table.dust-table tr{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;padding:9px 0;border-bottom:1px solid var(--line);background:none}
-    table.dust-table tbody th{grid-column:1/-1;padding:0 0 2px;font-weight:700;border:0;color:var(--text)}
-    table.dust-table td{display:flex;justify-content:space-between;gap:5px;padding:1px 0;border:0;text-align:right;white-space:normal;font-size:.9rem;line-height:1.4}
-    table.dust-table td::before{content:attr(data-label);display:block;color:var(--muted);text-align:left;font-weight:400}
+    table.dust-table tr{display:block;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;line-height:1.6}
+    table.dust-table th:first-child{width:auto}
+    table.dust-table tbody th{display:block;width:auto;padding:0;font-size:1rem;line-height:1.4;border:0}
+    table.dust-table td{display:inline-block;max-width:100%;padding:0;margin-right:14px;border:0;text-align:left;white-space:normal;font-size:.92rem;line-height:1.6}
+    table.dust-table .dust-cell-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:0;color:var(--muted);text-align:left}
+    table.dust-table .dust-cell-value{white-space:nowrap}
+    table.dust-table th:nth-child(n){width:auto}
     table.dust-table td.na{display:none}
-    table.dust-table tbody th::before{content:none}
-  }
-
-  .dust{margin-bottom:12px}
-  .dust-row{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-  .dust-row[aria-expanded=true]{background:var(--line)}
-  table.dust-table th{text-transform:none;letter-spacing:normal}
-  @media (max-width:640px){
-    .dust-row{grid-template-columns:8.1rem minmax(0,1fr) 3.7rem;gap:6px}
-    table.dust-table tr{display:block;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;line-height:1.6}
-    table.dust-table tbody th{display:block;padding:0;font-size:1rem;line-height:1.4}
-    table.dust-table td{display:inline-block;padding:0;margin-right:12px;font-size:.92rem;white-space:nowrap}
-    table.dust-table td::before{display:inline;content:attr(data-label) ": ";text-transform:none;letter-spacing:normal;font-size:inherit}
-    table.dust-table td.na{display:none}
-    .dust-numbers{margin-top:10px}
   }
   #dust-breakdown+.small{margin-top:10px}
 </style>
@@ -333,13 +333,13 @@
     <div class="dust" id="dust-breakdown" aria-labelledby="dust-heading">
       <h3 id="dust-heading">Where the fine dust comes from <span class="muted small u">PM2.5, grams per person per year</span></h3>
       <p class="dust-take" id="dustTake"></p>
-      <p class="dust-basis" id="dustBasis"></p>
       <div class="legend" id="dustLegend"></div>
       <div id="pmBars"></div>
+      <p class="dust-basis" id="dustBasis"></p>
       <p class="dust-hint">Tap or click a bar to see that vehicle's numbers.</p>
       <details class="dust-numbers" id="dust-numbers"><summary>Show the numbers</summary><div id="pmParts"></div></details>
     </div>
-    <p class="small" id="tramNote">Trams score highest because their fine dust includes wear from wheels, rails and overhead lines; we use the Dutch total as published.</p>
+    <p class="small" id="tramNote">Tram and train figures combine wear from rails, wheels and overhead lines; we use the Dutch totals as published.</p>
 
     <div class="brakebox" id="brake-control">
       <label>EV and robotaxi brake-dust reduction <select id="brakeCut">
