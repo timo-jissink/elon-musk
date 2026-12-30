@@ -1360,3 +1360,7 @@ details.watch-fold > summary .watch-sub{margin-left:auto;font-size:.8rem;font-we
 .watch-short-hint{display:none}
 html.sf-short .watch-short-hint{display:block;margin:.9rem 0 .3rem;padding:.65rem .9rem;border-left:3px solid var(--accent);background:rgba(124,183,255,.06);border-radius:0 8px 8px 0;font-size:.92rem;color:#cfd6e2;max-width:var(--measure)}
 html.sf-short details.watch-fold{display:none}
+
+/* Quiet markers for our judgements and Musk's outstanding promises */
+.tagk{display:inline;vertical-align:baseline;font:inherit;font-size:1.15rem;font-weight:400;font-style:normal;color:var(--muted);background:none;border:0;border-radius:0;padding:0;margin:0;white-space:nowrap;line-height:inherit;letter-spacing:normal;word-spacing:normal;text-transform:none}
+@media (max-width:640px){.tagk{font-size:1.08rem}}
