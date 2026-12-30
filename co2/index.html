@@ -190,6 +190,62 @@
   @media (max-width:480px){
     .keylegend{font-size:.95rem;line-height:1.4;margin:0 0 10px}
   }
+
+  /* Fine dust overview */
+  .dust{margin-top:1.3em}
+  .dust>h3{margin-top:0}
+  .dust-take{font-size:1.08rem;font-weight:700;line-height:1.4;margin:0 0 6px}
+  .dust-basis{color:var(--muted);font-size:.92rem;line-height:1.45;margin:0 0 14px}
+  .dust .legend{margin:0 0 8px;gap:6px 16px}
+  .dust-row{display:grid;grid-template-columns:8.4rem minmax(0,1fr) 4.6rem;align-items:center;gap:12px;width:100%;min-height:44px;margin:0;padding:7px 4px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .dust-row:hover{background:var(--bg2)}
+  .dust-row:focus-visible{outline:2px solid var(--muted);outline-offset:1px}
+  .dust-row[aria-expanded=true]{background:var(--bg2)}
+  .dust-row .dn{line-height:1.3;overflow-wrap:break-word}
+  .dust-row.mine .dn{font-weight:700}
+  .dust-track{display:flex;height:22px;background:var(--bg2);border-radius:4px;overflow:hidden;min-width:0}
+  .dust-seg{display:block;height:100%;flex:none;box-sizing:border-box}
+  .dust-seg+.dust-seg{border-left:1px solid var(--card)}
+  .dust-row strong{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dust-detail{margin:0 4px 6px;padding:8px 10px;background:var(--bg2);border-radius:0 0 8px 8px;color:var(--text);font-size:.95rem;line-height:1.6}
+  .dust-detail span{display:inline-block;margin-right:14px;white-space:nowrap}
+  .dust-detail b{font-weight:400;font-variant-numeric:tabular-nums}
+  .dust-hint{color:var(--muted);font-size:.9rem;margin:8px 0}
+  .dust-numbers{margin:10px 0 12px}
+  .dust-numbers>summary{font-size:1rem}
+  table.dust-table{margin-top:10px;font-size:.9rem;font-variant-numeric:tabular-nums}
+  table.dust-table th,table.dust-table td{padding:7px 5px;text-align:right;vertical-align:middle}
+  table.dust-table th:first-child{text-align:left}
+  table.dust-table tbody th{font-weight:400}
+  @media (max-width:560px){
+    .dust-row{grid-template-columns:6.5rem minmax(0,1fr) 3.8rem;gap:7px;padding:7px 0;min-height:46px;font-size:.93rem}
+    .dust-row strong{font-size:.95rem}
+    .dust .legend{font-size:.9rem;gap:5px 12px}
+    .dust-take{font-size:1.02rem}
+    table.dust-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    table.dust-table,table.dust-table tbody{display:block;width:100%}
+    table.dust-table tr{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;padding:9px 0;border-bottom:1px solid var(--line);background:none}
+    table.dust-table tbody th{grid-column:1/-1;padding:0 0 2px;font-weight:700;border:0;color:var(--text)}
+    table.dust-table td{display:flex;justify-content:space-between;gap:5px;padding:1px 0;border:0;text-align:right;white-space:normal;font-size:.9rem;line-height:1.4}
+    table.dust-table td::before{content:attr(data-label);display:block;color:var(--muted);text-align:left;font-weight:400}
+    table.dust-table td.na{display:none}
+    table.dust-table tbody th::before{content:none}
+  }
+
+  .dust{margin-bottom:12px}
+  .dust-row{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+  .dust-row[aria-expanded=true]{background:var(--line)}
+  table.dust-table th{text-transform:none;letter-spacing:normal}
+  @media (max-width:640px){
+    .dust-row{grid-template-columns:8.1rem minmax(0,1fr) 3.7rem;gap:6px}
+    table.dust-table tr{display:block;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;line-height:1.6}
+    table.dust-table tbody th{display:block;padding:0;font-size:1rem;line-height:1.4}
+    table.dust-table td{display:inline-block;padding:0;margin-right:12px;font-size:.92rem;white-space:nowrap}
+    table.dust-table td::before{display:inline;content:attr(data-label) ": ";text-transform:none;letter-spacing:normal;font-size:inherit}
+    table.dust-table td.na{display:none}
+    .dust-numbers{margin-top:10px}
+  }
+  #dust-breakdown+.small{margin-top:10px}
 </style>
 </head>
 <body>
@@ -274,9 +330,15 @@
     <p class="lead">CO₂ warms the climate. Fine dust (PM2.5) and nitrogen oxides (NOx) harm health in the street. Noise harms health too.</p>
     <p class="muted small" id="beyondIntro"></p>
 
-    <h3>Fine dust, PM2.5 <span class="muted small u">grams per person per year</span></h3>
-    <div class="legend"><span><i style="background:var(--accent2)"></i>Exhaust</span><span><i style="background:#ff7fa8"></i>Brakes</span><span><i style="background:var(--accent)"></i>Tyres</span><span><i style="background:#8fd694"></i>Road wear</span><span><i style="background:#c7a4ff"></i>Rail wear</span></div>
-    <div class="cmp" id="pmBars"></div>
+    <div class="dust" id="dust-breakdown" aria-labelledby="dust-heading">
+      <h3 id="dust-heading">Where the fine dust comes from <span class="muted small u">PM2.5, grams per person per year</span></h3>
+      <p class="dust-take" id="dustTake"></p>
+      <p class="dust-basis" id="dustBasis"></p>
+      <div class="legend" id="dustLegend"></div>
+      <div id="pmBars"></div>
+      <p class="dust-hint">Tap or click a bar to see that vehicle's numbers.</p>
+      <details class="dust-numbers" id="dust-numbers"><summary>Show the numbers</summary><div id="pmParts"></div></details>
+    </div>
     <p class="small" id="tramNote">Trams score highest because their fine dust includes wear from wheels, rails and overhead lines; we use the Dutch total as published.</p>
 
     <div class="brakebox" id="brake-control">
@@ -287,9 +349,6 @@
       <div class="meta">Published factor or on-road measurement</div>
     </div>
 
-    <details class="pmd" open style="margin-top:1rem"><summary style="font-size:1.05rem">Where the fine dust comes from</summary>
-      <div id="pmParts"></div>
-    </details>
     <p class="meta" id="dust-note">Fine dust uses Dutch starting totals and published wear factors. Tyre wear scaled to weight, the rail PM2.5 share and smooth driving are our assumptions.</p>
     <ul class="small" id="dustPoints">
       <li><b>Electric cars: no exhaust dust.</b> Default: 83% less brake dust (EEA guidebook). High end: 96–98% less (Woo 2026, on-road).</li>

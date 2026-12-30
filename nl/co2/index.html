@@ -191,6 +191,62 @@
   @media (max-width:480px){
     .keylegend{font-size:.95rem;line-height:1.4;margin:0 0 10px}
   }
+
+  /* Fine dust overview */
+  .dust{margin-top:1.3em}
+  .dust>h3{margin-top:0}
+  .dust-take{font-size:1.08rem;font-weight:700;line-height:1.4;margin:0 0 6px}
+  .dust-basis{color:var(--muted);font-size:.92rem;line-height:1.45;margin:0 0 14px}
+  .dust .legend{margin:0 0 8px;gap:6px 16px}
+  .dust-row{display:grid;grid-template-columns:8.4rem minmax(0,1fr) 4.6rem;align-items:center;gap:12px;width:100%;min-height:44px;margin:0;padding:7px 4px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .dust-row:hover{background:var(--bg2)}
+  .dust-row:focus-visible{outline:2px solid var(--muted);outline-offset:1px}
+  .dust-row[aria-expanded=true]{background:var(--bg2)}
+  .dust-row .dn{line-height:1.3;overflow-wrap:break-word}
+  .dust-row.mine .dn{font-weight:700}
+  .dust-track{display:flex;height:22px;background:var(--bg2);border-radius:4px;overflow:hidden;min-width:0}
+  .dust-seg{display:block;height:100%;flex:none;box-sizing:border-box}
+  .dust-seg+.dust-seg{border-left:1px solid var(--card)}
+  .dust-row strong{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dust-detail{margin:0 4px 6px;padding:8px 10px;background:var(--bg2);border-radius:0 0 8px 8px;color:var(--text);font-size:.95rem;line-height:1.6}
+  .dust-detail span{display:inline-block;margin-right:14px;white-space:nowrap}
+  .dust-detail b{font-weight:400;font-variant-numeric:tabular-nums}
+  .dust-hint{color:var(--muted);font-size:.9rem;margin:8px 0}
+  .dust-numbers{margin:10px 0 12px}
+  .dust-numbers>summary{font-size:1rem}
+  table.dust-table{margin-top:10px;font-size:.9rem;font-variant-numeric:tabular-nums}
+  table.dust-table th,table.dust-table td{padding:7px 5px;text-align:right;vertical-align:middle}
+  table.dust-table th:first-child{text-align:left}
+  table.dust-table tbody th{font-weight:400}
+  @media (max-width:560px){
+    .dust-row{grid-template-columns:6.5rem minmax(0,1fr) 3.8rem;gap:7px;padding:7px 0;min-height:46px;font-size:.93rem}
+    .dust-row strong{font-size:.95rem}
+    .dust .legend{font-size:.9rem;gap:5px 12px}
+    .dust-take{font-size:1.02rem}
+    table.dust-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    table.dust-table,table.dust-table tbody{display:block;width:100%}
+    table.dust-table tr{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;padding:9px 0;border-bottom:1px solid var(--line);background:none}
+    table.dust-table tbody th{grid-column:1/-1;padding:0 0 2px;font-weight:700;border:0;color:var(--text)}
+    table.dust-table td{display:flex;justify-content:space-between;gap:5px;padding:1px 0;border:0;text-align:right;white-space:normal;font-size:.9rem;line-height:1.4}
+    table.dust-table td::before{content:attr(data-label);display:block;color:var(--muted);text-align:left;font-weight:400}
+    table.dust-table td.na{display:none}
+    table.dust-table tbody th::before{content:none}
+  }
+
+  .dust{margin-bottom:12px}
+  .dust-row{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+  .dust-row[aria-expanded=true]{background:var(--line)}
+  table.dust-table th{text-transform:none;letter-spacing:normal}
+  @media (max-width:640px){
+    .dust-row{grid-template-columns:8.1rem minmax(0,1fr) 3.7rem;gap:6px}
+    table.dust-table tr{display:block;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;line-height:1.6}
+    table.dust-table tbody th{display:block;padding:0;font-size:1rem;line-height:1.4}
+    table.dust-table td{display:inline-block;padding:0;margin-right:12px;font-size:.92rem;white-space:nowrap}
+    table.dust-table td::before{display:inline;content:attr(data-label) ": ";text-transform:none;letter-spacing:normal;font-size:inherit}
+    table.dust-table td.na{display:none}
+    .dust-numbers{margin-top:10px}
+  }
+  #dust-breakdown+.small{margin-top:10px}
 </style>
 </head>
 <body>
@@ -266,9 +322,15 @@
 <h2>Meer dan CO₂: fijnstof, NOx en geluid</h2>
 <p class="lead">CO₂ warmt het klimaat op. Fijnstof (PM2.5) en stikstofoxiden (NOx) zijn schadelijk voor de gezondheid op straat. Ook geluid is slecht voor de gezondheid.</p>
 <p class="muted small" id="beyondIntro"></p>
-<h3>Fijnstof, PM2.5 <span class="muted small u">gram per persoon per jaar</span></h3>
-<div class="legend"><span><i style="background:var(--accent2)"></i>Uitlaat</span><span><i style="background:#ff7fa8"></i>Remmen</span><span><i style="background:var(--accent)"></i>Banden</span><span><i style="background:#8fd694"></i>Wegslijtage</span><span><i style="background:#c7a4ff"></i>Railslijtage</span></div>
-<div class="cmp" id="pmBars"></div>
+<div class="dust" id="dust-breakdown" aria-labelledby="dust-heading">
+<h3 id="dust-heading">Waar het fijnstof vandaan komt <span class="muted small u">PM2.5, gram per persoon per jaar</span></h3>
+<p class="dust-take" id="dustTake"></p>
+<p class="dust-basis" id="dustBasis"></p>
+<div class="legend" id="dustLegend"></div>
+<div id="pmBars"></div>
+<p class="dust-hint">Tik of klik op een balk om de cijfers te zien.</p>
+<details class="dust-numbers" id="dust-numbers"><summary>Toon de cijfers</summary><div id="pmParts"></div></details>
+</div>
 <p class="small" id="tramNote">De tram scoort het hoogst omdat het fijnstof ook slijtage van wielen, rails en bovenleidingen omvat; we gebruiken het Nederlandse totaal zoals het is gepubliceerd.</p>
 <div class="brakebox" id="brake-control">
 <label>Minder remstof bij elektrische auto's en robotaxi's <select id="brakeCut">
@@ -277,9 +339,6 @@
 </select></label>
 <div class="meta">Gepubliceerde waarde of meting op de weg</div>
 </div>
-<details class="pmd" open="" style="margin-top:1rem"><summary style="font-size:1.05rem">Waar het fijnstof vandaan komt</summary>
-<div id="pmParts"></div>
-</details>
 <p class="meta" id="dust-note">Fijnstof gebruikt Nederlandse basiswaarden en gepubliceerde slijtagecijfers. Bandenslijtage naar gewicht, het aandeel PM2.5 bij railverkeer en gelijkmatig rijden zijn onze aannames.</p>
 <ul class="small" id="dustPoints">
 <li><b>Elektrische auto's: geen fijnstof uit de uitlaat.</b> Standaard: 83% minder remstof (EEA-handboek). Hoogste waarde: 96–98% minder (Woo 2026, op de weg).</li>

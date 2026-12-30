@@ -22,7 +22,7 @@
     const m=text.match(/^(.*?)(\S+)$/);
     return (m?m[1]:'')+'<span class="tagk">'+(m?m[2]:"")+(m?"\u00a0":"")+'·\u00a0'+words+'</span>';
   };
-  const $=id=>document.getElementById(id); let scenario="today", vehicle="petrol";
+  const $=id=>document.getElementById(id); let scenario="today", vehicle="petrol", dustOpen=null;
   const kg=n=>fmt(Math.round(n/10)*10);
   document.querySelectorAll("#scenario button").forEach(b=>b.onclick=()=>{scenario=b.dataset.v;document.querySelectorAll("#scenario button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
   ["grid","km","occ","trainOcc","tramOcc","busOcc","empty","rtLife","rtCar","rebound","brakeCut"].forEach(id=>{$(id).oninput=render;$(id).onchange=render;});
@@ -165,15 +165,51 @@
     const pm=rows.map(r=>Object.assign({},r,{tot:r.ex+r.wear}));
     const maxPm=Math.max(...pm.map(r=>r.tot))||1;
     const gd=n=>n>0&&n<10?fmt(n,{maximumFractionDigits:1})+" g":g1(n);
-    const partsDef=[["ex",t("Exhaust","Uitlaat"),"var(--accent2)"],["brake",t("Brakes","Remmen"),"#ff7fa8"],["tyre",t("Tyres","Banden"),"var(--accent)"],["road",t("Road wear","Wegslijtage"),"#8fd694"],["rail",t("Rail wear","Railslijtage"),"#c7a4ff"]];
-    const valOf=(r,k)=>k==="ex"?r.ex:r.parts[k];
-    const dustTags=m=>m==="petrol"?"":m==="robotaxi"?mark([o.emptyShare===.22?"P":"D","A"]):m==="bus"&&scenario!=="today"?mark(["P","A"]):mark(["A"]);
-    $("pmBars").innerHTML=pm.map(r=>'<div class="r'+(r.m===vehicle?" mine":"")+'"><span class="nm">'+BL[r.m]+'</span><span class="track">'+partsDef.map(d=>'<span class="pmseg" style="background:'+d[2]+';width:'+(valOf(r,d[0])/maxPm*100).toFixed(2)+'%"></span>').join("")+'</span><span class="val">'+g1(r.tot)+'</span></div>').join("");
-    $("pmParts").innerHTML=pm.map(r=>{
-      const rail=r.m==="train"||r.m==="tram";
-      const ds=partsDef.filter(d=>rail?(d[0]==="ex"||d[0]==="rail"):d[0]!=="rail");
-      return '<div class="pr'+(r.m===vehicle?" mine":"")+'"><div class="ph"><span>'+BL[r.m]+'</span><span class="tags">'+dustTags(r.m)+'</span><span class="total">'+g1(r.tot)+'</span></div><div class="pg'+(rail?" rail":"")+'">'+ds.map(d=>'<div><small><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;background:'+d[2]+'"></i>'+d[1]+'</small><b>'+gd(valOf(r,d[0]))+'</b></div>').join("")+'</div></div>';
+    const partsDef=[["ex",t("Exhaust","Uitlaat"),"#b99c78"],["brake",t("Brakes","Remmen"),"#bd8797"],["tyre",t("Tyres","Banden"),"#7fa3c2"],["road",t("Road wear","Wegslijtage"),"#88ac91"],["rail",t("Rail wear","Railslijtage"),"#aa95c2"]];
+    const valOf=(r,k)=>k==="ex"?r.ex:(r.parts[k]||0);
+    const isRail=r=>r.m==="train"||r.m==="tram";
+    const sorted=pm.slice().sort((a,b)=>b.tot-a.tot);
+    const cars=pm.filter(r=>["petrol","bev","robotaxi"].includes(r.m));
+    const tyreRoad=r=>(r.parts.tyre||0)+(r.parts.road||0);
+    let dustTake;
+    if(cars.every(r=>tyreRoad(r)>r.tot/2))
+      dustTake=t("For every car here, most fine dust comes from tyres and road wear.","Bij elke auto hier komt het meeste fijnstof van banden en wegslijtage.");
+    else if(cars.every(r=>tyreRoad(r)>(r.tot-r.ex)/2))
+      dustTake=t("Without exhaust, most fine dust from cars comes from tyres and road wear.","Zonder de uitlaat komt het meeste fijnstof van auto's van banden en wegslijtage.");
+    else{
+      const top=sorted[0];
+      dustTake=t(BL[top.m]+" causes the most fine dust per person here.",BL[top.m]+" veroorzaakt hier het meeste fijnstof per persoon.");
+    }
+    $("dustTake").textContent=dustTake;
+
+    const projected=sorted.filter(r=>(r.m==="robotaxi"&&o.emptyShare===.22)||(r.m==="bus"&&scenario!=="today"));
+    const pNames=projected.map(r=>BL[r.m].toLowerCase()).join(t(" and the "," en de "));
+    $("dustBasis").textContent=
+      t("Petrol car: published data. All other vehicles: assumptions.","Benzineauto: gepubliceerde gegevens. Alle andere soorten vervoer: aannames.")+
+      (projected.length?t(" The "+pNames+(projected.length>1?" also use projections.":" also uses projections.")," De "+pNames+(projected.length>1?" gebruiken ook verwachtingen.":" gebruikt ook verwachtingen.")):"");
+
+    $("dustLegend").innerHTML=partsDef.map(d=>'<span><i style="background:'+d[2]+'"></i>'+d[1]+'</span>').join("");
+    const focused=document.activeElement&&document.activeElement.closest("#pmBars .dust-row");
+    const focusMode=focused?focused.dataset.dust:null;
+    $("pmBars").innerHTML=sorted.map(r=>{
+      const open=dustOpen===r.m;
+      const ds=partsDef.filter(d=>isRail(r)?(d[0]==="ex"||d[0]==="rail"):d[0]!=="rail");
+      return '<div class="dust-item"><button type="button" class="dust-row'+(r.m===vehicle?" mine":"")+'" data-dust="'+r.m+'" aria-expanded="'+open+'" aria-controls="dust-detail-'+r.m+'">'+
+        '<span class="dn">'+BL[r.m]+'</span><span class="dust-track" aria-hidden="true">'+
+        partsDef.filter(d=>valOf(r,d[0])>0).map(d=>'<span class="dust-seg" style="background:'+d[2]+';width:'+(valOf(r,d[0])/maxPm*100).toFixed(2)+'%"></span>').join("")+
+        '</span><strong>'+g1(r.tot)+'</strong></button>'+
+        '<div class="dust-detail" id="dust-detail-'+r.m+'"'+(open?"":" hidden")+'>'+
+        ds.map(d=>'<span>'+d[1]+': <b>'+gd(valOf(r,d[0]))+'</b></span>').join("")+'</div></div>';
     }).join("");
+    if(focusMode){const el=$("pmBars").querySelector('[data-dust="'+focusMode+'"]');if(el)el.focus({preventScroll:true});}
+
+    $("pmParts").innerHTML='<table class="dust-table"><thead><tr><th scope="col">'+t("Vehicle","Vervoer")+'</th>'+
+      [partsDef[0][1],partsDef[1][1],partsDef[2][1],t("Road or rail wear","Weg- of railslijtage")].map(h=>'<th scope="col">'+h+'</th>').join("")+
+      '</tr></thead><tbody>'+sorted.map(r=>{
+        const ds=[partsDef[0],partsDef[1],partsDef[2],isRail(r)?partsDef[4]:partsDef[3]].filter(d=>!isRail(r)||d[0]==="ex"||d[0]==="rail");
+        const cells=[partsDef[0],...(isRail(r)?[null,null]:partsDef.slice(1,3)),isRail(r)?partsDef[4]:partsDef[3]];
+        return '<tr><th scope="row">'+BL[r.m]+'</th>'+cells.map(d=>d?'<td data-label="'+d[1]+'"><span>'+gd(valOf(r,d[0]))+'</span></td>':'<td class="na">—</td>').join("")+'</tr>';
+      }).join("")+'</tbody></table>';
     const by=m=>pm.find(r=>r.m===m);
     $("resusNote").textContent=t("Estimate for cars (OECD 2020): petrol ","Schatting voor auto's (OESO 2020): benzine ")+g1(by("petrol").resus)+t(", electric ",", elektrisch ")+g1(by("bev").resus)+t(", robotaxi ", ", robotaxi ")+g1(by("robotaxi").resus)+t(" per year."," per jaar.");
     const other=o.brakeCut===BEYOND.guidebookBrakeCut?BEYOND.onRoadBrakeCut:BEYOND.guidebookBrakeCut;
@@ -183,6 +219,16 @@
     $("noxBars").innerHTML=rows.map(r=>'<div class="r'+(r.m===vehicle?" mine":"")+'"><span class="nm">'+BL[r.m]+'</span><span class="track"><span class="wr" style="width:'+(r.nox/maxN*100).toFixed(1)+'%"></span></span><span class="val">'+grams(r.nox)+'</span></div>').join("");
     $("noxTag").innerHTML=t("Dutch emission data","Nederlandse emissiegegevens")+(scenario!=="today"?". "+note(t("Buses: 100% electric","Bussen: 100% elektrisch"),"P"):"");
   }
+  $("pmBars").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-dust]");
+    if(!b)return;
+    dustOpen=dustOpen===b.dataset.dust?null:b.dataset.dust;
+    $("pmBars").querySelectorAll("button[data-dust]").forEach(x=>{
+      const open=x.dataset.dust===dustOpen;
+      x.setAttribute("aria-expanded",String(open));
+      $("dust-detail-"+x.dataset.dust).hidden=!open;
+    });
+  });
   function openLinkedSection(){
     if(!location.hash)return;
     let el=null;
