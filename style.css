@@ -1360,3 +1360,6 @@ details.watch-fold > summary .watch-sub{margin-left:auto;font-size:.8rem;font-we
 .watch-short-hint{display:none}
 html.sf-short .watch-short-hint{display:block;margin:.9rem 0 .3rem;padding:.65rem .9rem;border-left:3px solid var(--accent);background:rgba(124,183,255,.06);border-radius:0 8px 8px 0;font-size:.92rem;color:#cfd6e2;max-width:var(--measure)}
 html.sf-short details.watch-fold{display:none}
+
+#optimus{scroll-margin-top:5rem;margin:1.6rem 0;display:flow-root}
+#optimus h3{margin-top:0}
